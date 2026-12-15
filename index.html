@@ -1087,7 +1087,7 @@
 
       <!-- IT1 ADMIN CONTROL BAR -->
       <div class="it1-switcher-bar" id="it1-switcher-bar" hidden>
-        <span class="it1-switcher-label">IT1 Admin Access · Portal &amp; Editor Controls:</span>
+        <span class="it1-switcher-label" id="it1-bar-label">IT1 Admin Access · Portal &amp; Editor Controls:</span>
         <div class="it1-switcher-btns" role="group" aria-label="Portal and Editor Switcher">
           <button type="button" class="ctrl-btn active" id="it1-btn-it-portal" title="Switch to IT Service Desk tickets and queue">
             <span>🖥</span><span class="btn-label">IT Portal</span>
@@ -1334,6 +1334,43 @@
                 </label>
                 <label>Role Pill Text
                   <input id="cfg-role-tag" type="text" placeholder="IT1 ADMIN">
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-card full">
+              <h3>IT Staff &amp; HR Portal Banners</h3>
+              <p>Edit what it2, it3 and HR users see in their portal header, plus the admin button and admin bar text. Leave a field blank to restore its default.</p>
+              <div class="form-grid two">
+                <label>IT Staff · Banner Badge
+                  <input id="cfg-staff-badge" type="text" placeholder="IT PORTAL ONLY · STAFF">
+                </label>
+                <label>IT Staff · Main Heading
+                  <input id="cfg-staff-heading" type="text" placeholder="IT Support Queue">
+                </label>
+              </div>
+              <div class="form-grid two">
+                <label>IT Staff · Role Pill (blank = "staff")
+                  <input id="cfg-staff-role" type="text" placeholder="STAFF">
+                </label>
+                <label>HR Portal · Banner Badge
+                  <input id="cfg-hr-badge" type="text" placeholder="HR Portal · Edit & Manage">
+                </label>
+              </div>
+              <div class="form-grid two">
+                <label>HR Portal · Main Heading
+                  <input id="cfg-hr-heading" type="text" placeholder="HR Portal · Employee Lifecycle">
+                </label>
+                <label>HR Portal · Role Pill
+                  <input id="cfg-hr-role" type="text" placeholder="hr portal">
+                </label>
+              </div>
+              <div class="form-grid two">
+                <label>Top-right Admin Button Text
+                  <input id="cfg-admin-button" type="text" placeholder="IT1 Admin">
+                </label>
+                <label>Yellow Admin Bar Label
+                  <input id="cfg-admin-bar" type="text" placeholder="IT1 Admin Access · Portal & Editor Controls:">
                 </label>
               </div>
             </div>
@@ -1730,6 +1767,14 @@
       portal_heading: "IT Service Desk Command Center",
       operator_override: "",
       role_tag: "IT1 ADMIN",
+      staff_badge: "IT PORTAL ONLY · STAFF",
+      staff_heading: "IT Support Queue",
+      staff_role_tag: "",
+      hr_badge: "HR Portal · Edit & Manage",
+      hr_heading: "HR Portal · Employee Lifecycle",
+      hr_role_tag: "hr portal",
+      admin_button_label: "IT1 Admin",
+      admin_bar_label: "IT1 Admin Access · Portal & Editor Controls:",
       btn_nav_it_label: "IT Portal",
       btn_nav_it_title: "Switch to IT Service Desk tickets and queue",
       btn_nav_it_enabled: true,
@@ -2096,47 +2141,58 @@
       }
     }
 
-    function applyPortalPermissions() {
+    function applyBannerText() {
+      if (!currentUser) return;
+      const S = portalSettings, D = DEFAULT_PORTAL_SETTINGS;
       const isHrPortal = activePortalMode === "hr";
       const canEditPortal = !isHrPortal && (currentRole === "admin" || isIt1Admin);
+      const operatorText = (S.operator_override || "").trim() || currentUser?.email || "user";
+
+      const barLabel = document.querySelector("#it1-bar-label");
+      if (barLabel) barLabel.textContent = (S.admin_bar_label || "").trim() || D.admin_bar_label;
+      if (isIt1Admin) teamSigninBtn.textContent = (S.admin_button_label || "").trim() || D.admin_button_label;
+
+      if (isHrPortal) {
+        portalBadge.textContent = (S.hr_badge || "").trim() || D.hr_badge;
+        dashboardHeading.textContent = (S.hr_heading || "").trim() || D.hr_heading;
+      } else if (isIt1Admin) {
+        portalBadge.textContent = (S.portal_badge || "").trim() || D.portal_badge;
+        dashboardHeading.textContent = (S.portal_heading || "").trim() || D.portal_heading;
+      } else {
+        portalBadge.textContent = (S.staff_badge || "").trim() || D.staff_badge;
+        dashboardHeading.textContent = (S.staff_heading || "").trim() || D.staff_heading;
+      }
+
+      let roleLabel;
+      if (isHrPortal) roleLabel = (S.hr_role_tag || "").trim() || D.hr_role_tag;
+      else if (isIt1Admin) roleLabel = (S.role_tag || "").trim() || D.role_tag;
+      else roleLabel = (S.staff_role_tag || "").trim() || currentRole;
+
+      const roleBadgeClass = canEditPortal ? "admin" : (isHrPortal ? "hr" : "");
+      staffUserLabel.innerHTML =
+        `Operator: <strong>${escapeHtml(operatorText)}</strong>` +
+        `<span class="role-tag ${roleBadgeClass}">${escapeHtml(roleLabel)}</span>`;
+    }
+
+    function applyPortalPermissions() {
+      const isHrPortal = activePortalMode === "hr";
       const canDeleteTickets = !isHrPortal && (currentRole === "admin" || isIt1Admin);
 
       it1SwitcherBar.hidden = !isIt1Admin;
       portalBanner.classList.toggle("hr-theme", isHrPortal);
       detailDeleteBtn.hidden = !canDeleteTickets;
 
-      const operatorText = (portalSettings.operator_override || "").trim() || currentUser?.email || "user";
-
       if (isHrPortal) {
-        portalBadge.textContent = isIt1Admin
-          ? (portalSettings.portal_badge || "IT1 ADMIN · FULL PORTAL ACCESS")
-          : "HR Portal · Edit & Manage";
-        dashboardHeading.textContent = isIt1Admin
-          ? (portalSettings.portal_heading || "HR Portal · Employee Lifecycle")
-          : "HR Portal · Employee Lifecycle";
         dashTabs.hidden = true;
         switchDashboardTab("hrit");
       } else {
-        portalBadge.textContent = isIt1Admin
-          ? (portalSettings.portal_badge || "IT1 ADMIN · FULL PORTAL ACCESS")
-          : (currentRole === "admin" ? "IT Portal Only · Admin" : "IT Portal Only · Staff");
-        dashboardHeading.textContent = isIt1Admin
-          ? (portalSettings.portal_heading || "IT Service Desk Command Center")
-          : (canEditPortal ? "IT Service Desk Command Center" : "IT Support Queue");
         dashTabs.hidden = false;
         tabOverviewBtn.hidden = false;
         switchDashboardTab("overview");
       }
 
       applyButtonConfigurations();
-
-      const roleLabel = isIt1Admin
-        ? ((portalSettings.role_tag || "").trim() || "IT1 ADMIN")
-        : (isHrPortal ? "hr portal" : currentRole);
-      const roleBadgeClass = canEditPortal ? "admin" : (isHrPortal ? "hr" : "");
-      staffUserLabel.innerHTML =
-        `Operator: <strong>${escapeHtml(operatorText)}</strong>` +
-        `<span class="role-tag ${roleBadgeClass}">${escapeHtml(roleLabel)}</span>`;
+      applyBannerText();
     }
 
     /* Returns true when the user was admitted, false when denied / signed out. */
@@ -2229,6 +2285,7 @@
         if (!error && data) {
           portalSettings = {
             ...portalSettings,
+            ...(data.extra && typeof data.extra === "object" ? data.extra : {}),
             serving_badge: data.serving_badge || portalSettings.serving_badge,
             hero_subtitle: data.hero_subtitle || portalSettings.hero_subtitle,
             departments: Array.isArray(data.departments) && data.departments.length ? data.departments : portalSettings.departments,
@@ -2243,6 +2300,7 @@
       applyHrFormCustomization();
       populateHrFormSelects();
       applyButtonConfigurations();
+      applyBannerText();
     }
 
     function applyPortalSettingsToPublicForm() {
@@ -2312,6 +2370,14 @@
       document.querySelector("#cfg-portal-heading").value = portalSettings.portal_heading ?? DEFAULT_PORTAL_SETTINGS.portal_heading;
       document.querySelector("#cfg-operator-override").value = portalSettings.operator_override ?? "";
       document.querySelector("#cfg-role-tag").value = portalSettings.role_tag ?? DEFAULT_PORTAL_SETTINGS.role_tag;
+      document.querySelector("#cfg-staff-badge").value = portalSettings.staff_badge ?? DEFAULT_PORTAL_SETTINGS.staff_badge;
+      document.querySelector("#cfg-staff-heading").value = portalSettings.staff_heading ?? DEFAULT_PORTAL_SETTINGS.staff_heading;
+      document.querySelector("#cfg-staff-role").value = portalSettings.staff_role_tag ?? "";
+      document.querySelector("#cfg-hr-badge").value = portalSettings.hr_badge ?? DEFAULT_PORTAL_SETTINGS.hr_badge;
+      document.querySelector("#cfg-hr-heading").value = portalSettings.hr_heading ?? DEFAULT_PORTAL_SETTINGS.hr_heading;
+      document.querySelector("#cfg-hr-role").value = portalSettings.hr_role_tag ?? DEFAULT_PORTAL_SETTINGS.hr_role_tag;
+      document.querySelector("#cfg-admin-button").value = portalSettings.admin_button_label ?? DEFAULT_PORTAL_SETTINGS.admin_button_label;
+      document.querySelector("#cfg-admin-bar").value = portalSettings.admin_bar_label ?? DEFAULT_PORTAL_SETTINGS.admin_bar_label;
 
       document.querySelector("#cfg-btn-nav-it-label").value = portalSettings.btn_nav_it_label ?? DEFAULT_PORTAL_SETTINGS.btn_nav_it_label;
       document.querySelector("#cfg-btn-nav-it-title").value = portalSettings.btn_nav_it_title ?? DEFAULT_PORTAL_SETTINGS.btn_nav_it_title;
@@ -2410,6 +2476,14 @@
         portalSettings.portal_heading = document.querySelector("#cfg-portal-heading").value.trim() || DEFAULT_PORTAL_SETTINGS.portal_heading;
         portalSettings.operator_override = document.querySelector("#cfg-operator-override").value.trim();
         portalSettings.role_tag = document.querySelector("#cfg-role-tag").value.trim() || DEFAULT_PORTAL_SETTINGS.role_tag;
+        portalSettings.staff_badge = document.querySelector("#cfg-staff-badge").value.trim() || DEFAULT_PORTAL_SETTINGS.staff_badge;
+        portalSettings.staff_heading = document.querySelector("#cfg-staff-heading").value.trim() || DEFAULT_PORTAL_SETTINGS.staff_heading;
+        portalSettings.staff_role_tag = document.querySelector("#cfg-staff-role").value.trim();
+        portalSettings.hr_badge = document.querySelector("#cfg-hr-badge").value.trim() || DEFAULT_PORTAL_SETTINGS.hr_badge;
+        portalSettings.hr_heading = document.querySelector("#cfg-hr-heading").value.trim() || DEFAULT_PORTAL_SETTINGS.hr_heading;
+        portalSettings.hr_role_tag = document.querySelector("#cfg-hr-role").value.trim() || DEFAULT_PORTAL_SETTINGS.hr_role_tag;
+        portalSettings.admin_button_label = document.querySelector("#cfg-admin-button").value.trim() || DEFAULT_PORTAL_SETTINGS.admin_button_label;
+        portalSettings.admin_bar_label = document.querySelector("#cfg-admin-bar").value.trim() || DEFAULT_PORTAL_SETTINGS.admin_bar_label;
 
         portalSettings.btn_nav_it_label = document.querySelector("#cfg-btn-nav-it-label").value.trim() || DEFAULT_PORTAL_SETTINGS.btn_nav_it_label;
         portalSettings.btn_nav_it_title = document.querySelector("#cfg-btn-nav-it-title").value.trim();
@@ -2471,18 +2545,28 @@
         }
 
         statusEl.textContent = "Saving settings…";
-        const { error } = await sbClient
+        const baseRow = {
+          id: 1,
+          serving_badge: portalSettings.serving_badge,
+          hero_subtitle: portalSettings.hero_subtitle,
+          departments: portalSettings.departments,
+          locations: portalSettings.locations,
+          categories: portalSettings.categories,
+          priorities: portalSettings.priorities,
+          updated_at: new Date().toISOString()
+        };
+        let { error } = await sbClient
           .from("portal_settings")
-          .upsert({
-            id: 1,
-            serving_badge: portalSettings.serving_badge,
-            hero_subtitle: portalSettings.hero_subtitle,
-            departments: portalSettings.departments,
-            locations: portalSettings.locations,
-            categories: portalSettings.categories,
-            priorities: portalSettings.priorities,
-            updated_at: new Date().toISOString()
-          });
+          .upsert({ ...baseRow, extra: portalSettings });
+
+        if (error && /extra/i.test(String(error.message || ""))) {
+          const retry = await sbClient.from("portal_settings").upsert(baseRow);
+          if (!retry.error) {
+            statusEl.textContent = "Saved lists, but banner/button text only on this browser. Run the SQL to add the 'extra' column.";
+            return;
+          }
+          error = retry.error;
+        }
 
         if (error) {
           statusEl.textContent = "Saved locally & updated UI (" + error.message + ").";
