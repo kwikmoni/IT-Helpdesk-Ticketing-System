@@ -1109,6 +1109,9 @@
           <button type="button" class="tab-btn active" id="tab-overview-btn" data-tab="overview" role="tab" aria-selected="true">
             <span>🎫</span><span>Support Tickets</span>
           </button>
+          <button type="button" class="tab-btn" id="tab-activity-btn" data-tab="activity" role="tab" aria-selected="false" hidden>
+            <span>🕘</span><span>Activity Log</span>
+          </button>
         </div>
 
         <!-- IT PORTAL: SUPPORT TICKETS & ANALYTICS -->
@@ -1210,6 +1213,39 @@
               </thead>
               <tbody id="staff-tickets-body">
                 <tr><td colspan="9">Loading tickets…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ACTIVITY LOG (ADMIN ONLY): who changed which ticket and when -->
+        <div id="tab-activity" hidden>
+          <div class="filter-bar">
+            <div class="filter-inputs">
+              <input type="search" id="activity-search" placeholder="Search ticket ref, person, old/new value...">
+              <select id="activity-field-filter" aria-label="Filter by change type">
+                <option value="ALL">All changes</option>
+                <option value="status">Status changes</option>
+                <option value="priority">Priority changes</option>
+                <option value="assigned_to">Owner changes</option>
+                <option value="created">New tickets</option>
+              </select>
+            </div>
+            <div class="queue-count-badge tabular-nums" id="activity-count-label">0 shown</div>
+          </div>
+          <div id="activity-msg" class="form-message" role="status" aria-live="polite"></div>
+          <div class="ticket-table-wrap">
+            <table class="tickets-table">
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Ticket</th>
+                  <th>Change</th>
+                  <th>Updated by</th>
+                </tr>
+              </thead>
+              <tbody id="activity-body">
+                <tr><td colspan="4">Open this tab to load activity…</td></tr>
               </tbody>
             </table>
           </div>
@@ -1318,28 +1354,7 @@
         <div id="tab-settings" hidden>
           <div class="settings-grid">
             <div class="settings-card full">
-              <h3>Header Banner &amp; Operator Identity</h3>
-              <p>Customize the top status badge, portal title, operator name/email, and role pill shown in the portal header.</p>
-              <div class="form-grid two">
-                <label>Banner Badge Text
-                  <input id="cfg-portal-badge" type="text" placeholder="IT1 ADMIN · FULL PORTAL ACCESS">
-                </label>
-                <label>Main Portal Heading
-                  <input id="cfg-portal-heading" type="text" placeholder="IT Service Desk Command Center">
-                </label>
-              </div>
-              <div class="form-grid two">
-                <label>Operator Label (leave blank to use signed-in email)
-                  <input id="cfg-operator-override" type="text" placeholder="e.g. it1@kwikmoni.com.pg">
-                </label>
-                <label>Role Pill Text
-                  <input id="cfg-role-tag" type="text" placeholder="IT1 ADMIN">
-                </label>
-              </div>
-            </div>
-
-            <div class="settings-card full">
-              <h3>IT Staff &amp; HR Portal Banners</h3>
+              <h3>★ Edit what IT Staff (it2, it3) and HR see</h3>
               <p>Edit what it2, it3 and HR users see in their portal header, plus the admin button and admin bar text. Leave a field blank to restore its default.</p>
               <div class="form-grid two">
                 <label>IT Staff · Banner Badge
@@ -1371,6 +1386,43 @@
                 </label>
                 <label>Yellow Admin Bar Label
                   <input id="cfg-admin-bar" type="text" placeholder="IT1 Admin Access · Portal & Editor Controls:">
+                </label>
+              </div>
+              <div class="detail-box-label" style="margin-top:6px;">Live preview · IT staff view (it2 / it3)</div>
+              <div class="staff-banner" style="border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+                <div>
+                  <span class="staff-badge" id="pv-staff-badge"></span>
+                  <h2 id="pv-staff-heading" style="font-size:18px;"></h2>
+                  <div class="staff-meta">Operator: <strong>it2@kwikmoni.com.pg</strong><span class="role-tag" id="pv-staff-role"></span></div>
+                </div>
+              </div>
+              <div class="detail-box-label">Live preview · HR portal view</div>
+              <div class="staff-banner hr-theme" style="border-radius:10px;padding:16px 18px;">
+                <div>
+                  <span class="staff-badge" id="pv-hr-badge"></span>
+                  <h2 id="pv-hr-heading" style="font-size:18px;"></h2>
+                  <div class="staff-meta">Operator: <strong>hr@kwikmoni.com.pg</strong><span class="role-tag hr" id="pv-hr-role"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-card full">
+              <h3>Header Banner &amp; Operator Identity</h3>
+              <p>Customize the top status badge, portal title, operator name/email, and role pill shown in the portal header.</p>
+              <div class="form-grid two">
+                <label>Banner Badge Text
+                  <input id="cfg-portal-badge" type="text" placeholder="IT1 ADMIN · FULL PORTAL ACCESS">
+                </label>
+                <label>Main Portal Heading
+                  <input id="cfg-portal-heading" type="text" placeholder="IT Service Desk Command Center">
+                </label>
+              </div>
+              <div class="form-grid two">
+                <label>Operator Label (leave blank to use signed-in email)
+                  <input id="cfg-operator-override" type="text" placeholder="e.g. it1@kwikmoni.com.pg">
+                </label>
+                <label>Role Pill Text
+                  <input id="cfg-role-tag" type="text" placeholder="IT1 ADMIN">
                 </label>
               </div>
             </div>
@@ -1652,6 +1704,10 @@
     <div class="detail-box">
       <span class="detail-box-label">Business Impact &amp; Description</span>
       <div id="detail-description"></div>
+    </div>
+    <div class="detail-box" style="white-space:normal;">
+      <span class="detail-box-label">Activity History</span>
+      <div id="detail-history">—</div>
     </div>
     <form id="detail-form" class="detail-controls">
       <div class="form-grid two">
@@ -2003,6 +2059,7 @@
       if (activePortalMode === "hr") {
         document.querySelector("#tab-overview").hidden = true;
         document.querySelector("#tab-settings").hidden = true;
+        document.querySelector("#tab-activity").hidden = true;
         document.querySelector("#tab-hrit").hidden = false;
         if (isIt1Admin) updateIt1SwitcherActive("hr");
         loadHrRequests();
@@ -2010,7 +2067,7 @@
       }
 
       const canEditPortal = currentRole === "admin" || isIt1Admin;
-      if (tab === "settings" && !canEditPortal) tab = "overview";
+      if ((tab === "settings" || tab === "activity") && !canEditPortal) tab = "overview";
 
       document.querySelectorAll(".tab-btn").forEach((b) => {
         const isActive = b.dataset.tab === tab;
@@ -2020,12 +2077,16 @@
       document.querySelector("#tab-overview").hidden = tab !== "overview";
       document.querySelector("#tab-hrit").hidden = true;
       document.querySelector("#tab-settings").hidden = tab !== "settings";
+      document.querySelector("#tab-activity").hidden = tab !== "activity";
 
       if (isIt1Admin) {
         updateIt1SwitcherActive(tab === "settings" ? "client_edit" : "it");
       }
       if (tab === "settings" && canEditPortal) {
         renderSettingsEditor();
+      }
+      if (tab === "activity" && canEditPortal) {
+        loadActivity();
       }
     }
 
@@ -2179,6 +2240,8 @@
       const canDeleteTickets = !isHrPortal && (currentRole === "admin" || isIt1Admin);
 
       it1SwitcherBar.hidden = !isIt1Admin;
+      const activityTabBtn = document.querySelector("#tab-activity-btn");
+      if (activityTabBtn) activityTabBtn.hidden = !(currentRole === "admin" || isIt1Admin);
       portalBanner.classList.toggle("hr-theme", isHrPortal);
       detailDeleteBtn.hidden = !canDeleteTickets;
 
@@ -2425,7 +2488,21 @@
       document.querySelector("#cfg-subtitle").value = portalSettings.hero_subtitle;
 
       ["hr_actions", "departments", "categories", "locations", "priorities"].forEach(renderChipList);
+      updateBannerPreviews();
     }
+
+    function updateBannerPreviews() {
+      const D = DEFAULT_PORTAL_SETTINGS;
+      const v = (id, fb) => (document.querySelector(id)?.value || "").trim() || fb;
+      document.querySelector("#pv-staff-badge").textContent = v("#cfg-staff-badge", D.staff_badge);
+      document.querySelector("#pv-staff-heading").textContent = v("#cfg-staff-heading", D.staff_heading);
+      document.querySelector("#pv-staff-role").textContent = v("#cfg-staff-role", "staff");
+      document.querySelector("#pv-hr-badge").textContent = v("#cfg-hr-badge", D.hr_badge);
+      document.querySelector("#pv-hr-heading").textContent = v("#cfg-hr-heading", D.hr_heading);
+      document.querySelector("#pv-hr-role").textContent = v("#cfg-hr-role", D.hr_role_tag);
+    }
+    ["#cfg-staff-badge", "#cfg-staff-heading", "#cfg-staff-role", "#cfg-hr-badge", "#cfg-hr-heading", "#cfg-hr-role"]
+      .forEach((id) => document.querySelector(id).addEventListener("input", updateBannerPreviews));
 
     function renderChipList(key) {
       const container = document.querySelector(`#chips-${key}`);
@@ -3155,6 +3232,7 @@
 
       if (typeof detailDialog.showModal === "function") detailDialog.showModal();
       else detailDialog.setAttribute("open", "");
+      loadTicketHistory(ref);
     });
 
     detailForm.addEventListener("submit", async (event) => {
@@ -3263,6 +3341,90 @@
       return `"${s}"`;
     }
 
+    /* Activity log: who changed which ticket (recorded by a database trigger) */
+    let cachedActivity = [];
+    const activityBody = document.querySelector("#activity-body");
+    const activityMsg = document.querySelector("#activity-msg");
+    const activitySearch = document.querySelector("#activity-search");
+    const activityFieldFilter = document.querySelector("#activity-field-filter");
+    const activityCountLabel = document.querySelector("#activity-count-label");
+
+    function activityFieldLabel(f) {
+      return ({ status: "Status", priority: "Priority", assigned_to: "Owner", created: "Created" })[f] || f;
+    }
+
+    function describeChange(a) {
+      if (a.field === "created") return `<strong>Ticket created</strong>`;
+      return `<strong>${escapeHtml(activityFieldLabel(a.field))}</strong>: ` +
+        `${escapeHtml(a.old_value || "—")} → ${escapeHtml(a.new_value || "—")}`;
+    }
+
+    async function loadActivity() {
+      if (!sbClient || !(currentRole === "admin" || isIt1Admin)) return;
+      activityMsg.textContent = "Loading activity…";
+      const { data, error } = await sbClient
+        .from("ticket_activity")
+        .select("*")
+        .order("changed_at", { ascending: false })
+        .limit(500);
+
+      if (error) {
+        activityMsg.textContent = "Could not load activity: " + error.message;
+        activityBody.innerHTML = `<tr><td colspan="4">Run the activity-log SQL in Supabase first.</td></tr>`;
+        return;
+      }
+      cachedActivity = Array.isArray(data) ? data : [];
+      activityMsg.textContent = "";
+      renderActivity();
+    }
+
+    function renderActivity() {
+      const q = (activitySearch.value || "").trim().toLowerCase();
+      const f = activityFieldFilter.value;
+      const rows = cachedActivity.filter((a) => {
+        if (f !== "ALL" && a.field !== f) return false;
+        if (!q) return true;
+        return [a.ticket_reference, a.changed_by, a.old_value, a.new_value, a.field]
+          .filter(Boolean).join(" ").toLowerCase().includes(q);
+      });
+      activityCountLabel.textContent = `${rows.length} of ${cachedActivity.length} shown`;
+      if (!rows.length) {
+        activityBody.innerHTML = `<tr><td colspan="4">No activity found.</td></tr>`;
+        return;
+      }
+      activityBody.innerHTML = rows.map((a) => `
+        <tr>
+          <td><span class="sub-muted tabular-nums" style="margin:0;">${escapeHtml(new Date(a.changed_at).toLocaleString())}</span></td>
+          <td><span class="ref-code">${escapeHtml(a.ticket_reference)}</span></td>
+          <td>${describeChange(a)}</td>
+          <td><strong>${escapeHtml(a.changed_by || "system")}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    async function loadTicketHistory(ref) {
+      const box = document.querySelector("#detail-history");
+      box.textContent = "Loading…";
+      if (!sbClient) { box.textContent = "—"; return; }
+      const { data, error } = await sbClient
+        .from("ticket_activity")
+        .select("*")
+        .eq("ticket_reference", ref)
+        .order("changed_at", { ascending: false })
+        .limit(25);
+      if (error) { box.textContent = "History unavailable (run the activity-log SQL in Supabase)."; return; }
+      if (!data || !data.length) { box.textContent = "No changes recorded yet."; return; }
+      box.innerHTML = data.map((a) => `
+        <div style="padding:6px 0;border-top:1px solid var(--line-soft);">
+          ${describeChange(a)}
+          <span class="sub-muted">${escapeHtml(a.changed_by || "system")} · ${escapeHtml(new Date(a.changed_at).toLocaleString())}</span>
+        </div>
+      `).join("");
+    }
+
+    activitySearch.addEventListener("input", renderActivity);
+    activityFieldFilter.addEventListener("change", renderActivity);
+
     staffSearch.addEventListener("input", renderStaffTickets);
     staffStatusFilter.addEventListener("change", renderStaffTickets);
     staffPriorityFilter.addEventListener("change", renderStaffTickets);
@@ -3270,8 +3432,10 @@
     staffCatFilter.addEventListener("change", renderStaffTickets);
     refreshTicketsBtn.addEventListener("click", async () => {
       await runGuardedAction(refreshTicketsBtn, async () => {
-        if (activePortalMode === "it") await loadStaffTickets();
-        else if (activePortalMode === "hr") await loadHrRequests();
+        if (activePortalMode === "it") {
+          await loadStaffTickets();
+          if (!document.querySelector("#tab-activity").hidden) await loadActivity();
+        } else if (activePortalMode === "hr") await loadHrRequests();
       });
     });
 
