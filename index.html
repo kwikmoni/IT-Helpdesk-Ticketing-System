@@ -1855,10 +1855,11 @@
     let activeHrEditRef = null;
     let currentUser = null;
     let currentRole = "staff";
-    let isIt1Admin = false;
+    let isIt1Admin = false;          // true when the user holds the "admin" role
     let activePortalMode = "it";
     let activePreset = "ALL";
     let signinMode = "it";
+    let signingIn = false;           // blocks the auth-state listener while the sign-in form is checking roles
 
     const HR_ACTION_HINTS = {
       Onboarding: "<strong>Onboarding:</strong> Prepare account, email, workstation/device, VPN/network access, and required apps.",
@@ -1946,11 +1947,6 @@
     wireDialogBackdropClose(detailDialog, closeDetailDialog);
     wireDialogBackdropClose(hrEditDialog, closeHrEditDialog);
 
-    function detectIt1Admin(user) {
-      const email = String(user?.email || "").toLowerCase();
-      return email.includes("it1") || email.startsWith("it1@") || email.includes("it1.");
-    }
-
     function updateIt1SwitcherActive(activeKey) {
       it1BtnItPortal.classList.toggle("active", activeKey === "it");
       it1BtnHrPortal.classList.toggle("active", activeKey === "hr");
@@ -1990,6 +1986,7 @@
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (!currentUser) return;
         activePortalMode = "it";
         publicView.hidden = true;
         staffShell.hidden = false;
@@ -1999,6 +1996,7 @@
     });
 
     it1BtnItPortal.addEventListener("click", async () => {
+      if (!isIt1Admin) return;
       activePortalMode = "it";
       publicView.hidden = true;
       staffShell.hidden = false;
@@ -2008,6 +2006,7 @@
     });
 
     it1BtnHrPortal.addEventListener("click", async () => {
+      if (!isIt1Admin) return;
       activePortalMode = "hr";
       publicView.hidden = true;
       staffShell.hidden = false;
@@ -2017,6 +2016,7 @@
     });
 
     it1BtnEditClient.addEventListener("click", () => {
+      if (!isIt1Admin) return;
       activePortalMode = "it";
       publicView.hidden = true;
       staffShell.hidden = false;
@@ -2025,6 +2025,7 @@
     });
 
     it1BtnViewClient.addEventListener("click", () => {
+      if (!isIt1Admin) return;
       activePortalMode = "client_preview";
       publicView.hidden = false;
       staffShell.hidden = true;
@@ -2041,19 +2042,15 @@
       renderStaffTickets();
     });
 
-    async function resolveUserRole(user) {
-      if (!user || !sbClient) return "staff";
+    /* ROLE LOOKUP — roles come ONLY from the staff_roles table (no email guessing). */
+    async function getUserRoles(user) {
+      if (!user || !sbClient) return [];
       const { data, error } = await sbClient
         .from("staff_roles")
         .select("role")
-        .eq("user_id", user.id)
-        .maybeSingle();
-
-      if (!error && data?.role) return data.role;
-      const email = String(user.email || "").toLowerCase();
-      if (email.includes("it1")) return "admin";
-      if (email.includes("hr")) return "hr";
-      return "staff";
+        .eq("user_id", user.id);
+      if (error || !Array.isArray(data)) return [];
+      return data.map((r) => r.role);
     }
 
     function applyButtonConfigurations() {
@@ -2142,24 +2139,47 @@
         `<span class="role-tag ${roleBadgeClass}">${escapeHtml(roleLabel)}</span>`;
     }
 
+    /* Returns true when the user was admitted, false when denied / signed out. */
     async function syncStaffUI(session, requestedMode = null) {
       const user = session?.user || null;
       if (user) {
-        currentUser = user;
-        currentRole = await resolveUserRole(user);
-        isIt1Admin = detectIt1Admin(user);
+        const roles = await getUserRoles(user);
+        const isAdmin = roles.includes("admin");
+        const canIt = isAdmin || roles.includes("it");
+        // HR sign-in door = hr role only. Admin (it1) can still open HR from the admin bar after IT sign-in.
+        const canHr = roles.includes("hr") || (isAdmin && requestedMode !== "hr");
 
-        if (requestedMode === "hr" || requestedMode === "it") {
-          activePortalMode = requestedMode;
-        } else {
-          activePortalMode = currentRole === "hr" ? "hr" : "it";
+        // Which portal is being opened? (IT sign-in -> it, HR sign-in -> hr, page reload -> first allowed)
+        let mode = requestedMode;
+        if (mode !== "it" && mode !== "hr") mode = canIt ? "it" : "hr";
+
+        const allowed = (mode === "it" && canIt) || (mode === "hr" && canHr);
+        if (!allowed) {
+          await sbClient.auth.signOut();
+          currentUser = null;
+          currentRole = "staff";
+          isIt1Admin = false;
+          staffShell.hidden = true;
+          publicView.hidden = false;
+          jumpTrackBtn.hidden = false;
+          hrSigninBtn.hidden = false;
+          teamSigninBtn.textContent = "IT Signin";
+          signinMsg.textContent = mode === "hr"
+            ? "This account is not authorised for the HR portal."
+            : "This account is not authorised for the IT portal.";
+          return false;
         }
+
+        currentUser = user;
+        currentRole = isAdmin ? "admin" : (canIt ? "staff" : "hr");
+        isIt1Admin = isAdmin;
+        activePortalMode = mode;
 
         staffShell.hidden = false;
         publicView.hidden = true;
         jumpTrackBtn.hidden = true;
         hrSigninBtn.hidden = true;
-        teamSigninBtn.textContent = isIt1Admin
+        teamSigninBtn.textContent = isAdmin
           ? "IT1 Admin"
           : (activePortalMode === "hr" ? "HR Portal" : "IT Portal");
 
@@ -2171,6 +2191,7 @@
         } else {
           await loadHrRequests();
         }
+        return true;
       } else {
         currentUser = null;
         currentRole = "staff";
@@ -2186,6 +2207,7 @@
         const qc = document.querySelector("#queue-count");
         if (qc) qc.textContent = "Ready";
         teamSigninBtn.textContent = "IT Signin";
+        return false;
       }
     }
 
@@ -3177,6 +3199,7 @@
       });
     });
 
+    /* SIGN-IN: IT button -> only "it"/"admin" accounts; HR button -> only "hr"/"admin" accounts */
     signinForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const submitBtn = document.querySelector("#signin-submit-btn");
@@ -3188,20 +3211,27 @@
         }
         const chosenMode = signinMode;
         const { email, password } = Object.fromEntries(new FormData(signinForm));
-        const { data, error } = await sbClient.auth.signInWithPassword({
-          email: String(email).trim().toLowerCase(),
-          password: String(password)
-        });
-        if (error) {
-          signinMsg.textContent = error.message || "Sign-in failed.";
-          return;
+
+        signingIn = true;
+        try {
+          const { data, error } = await sbClient.auth.signInWithPassword({
+            email: String(email).trim().toLowerCase(),
+            password: String(password)
+          });
+          if (error) {
+            signinMsg.textContent = error.message || "Sign-in failed.";
+            return;
+          }
+          const ok = await syncStaffUI(data.session, chosenMode);
+          if (!ok) return; // denial message already shown and the user was signed out
+          signinMsg.textContent = "Signed in.";
+          setTimeout(() => {
+            closeTeamSignin();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }, 250);
+        } finally {
+          signingIn = false;
         }
-        signinMsg.textContent = "Signed in to Supabase Auth.";
-        await syncStaffUI(data.session, chosenMode);
-        setTimeout(() => {
-          closeTeamSignin();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }, 250);
       });
     });
 
@@ -3210,7 +3240,9 @@
     if (sbClient) {
       sbClient.auth.getSession().then(({ data }) => syncStaffUI(data.session));
       sbClient.auth.onAuthStateChange((_event, session) => {
-        syncStaffUI(session);
+        if (signingIn) return; // the sign-in form handles this itself
+        // setTimeout avoids a Supabase deadlock when querying inside this callback
+        setTimeout(() => syncStaffUI(session), 0);
       });
     }
 
@@ -3293,5 +3325,3 @@
   </script>
 </body>
 </html>
-
-```
