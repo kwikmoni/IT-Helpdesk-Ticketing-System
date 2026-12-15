@@ -21,7 +21,7 @@
       --mint: #e8ebe3;
       --white: #fff;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -474,7 +474,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // Replace these two placeholders with your NEW Supabase project credentials
     const KML_CONFIG = {
       supabaseUrl: "https://lbvzqjqcxbahazrqbviy.supabase.co",
       supabaseAnonKey: "sb_publishable_6gz0nQ5e9q-kd2oGQMdGMw_jfVwXOFq"
@@ -486,7 +485,7 @@
       Boolean(KML_CONFIG.supabaseAnonKey) &&
       !KML_CONFIG.supabaseAnonKey.includes("YOUR_NEW_SUPABASE_ANON_KEY");
 
-    const supabase = hasSupabase && window.supabase
+    const sbClient = hasSupabase && window.supabase
       ? window.supabase.createClient(KML_CONFIG.supabaseUrl, KML_CONFIG.supabaseAnonKey)
       : null;
 
@@ -519,12 +518,12 @@
     signinForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       signinMsg.textContent = "Signing in…";
-      if (!supabase) {
+      if (!sbClient) {
         signinMsg.textContent = "Add your new Supabase URL and anon key in KML_CONFIG first.";
         return;
       }
       const { email, password } = Object.fromEntries(new FormData(signinForm));
-      const { error } = await supabase.auth.signInWithPassword({
+      const { error } = await sbClient.auth.signInWithPassword({
         email: String(email).trim().toLowerCase(),
         password: String(password)
       });
@@ -538,13 +537,13 @@
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       msg.textContent = "Sending your request…";
-      if (!supabase) {
+      if (!sbClient) {
         msg.textContent = "Update KML_CONFIG with your new Supabase URL and anon key first.";
         return;
       }
 
       const data = Object.fromEntries(new FormData(form));
-      const { data: ticket, error } = await supabase.rpc("submit_ticket", {
+      const { data: ticket, error } = await sbClient.rpc("submit_ticket", {
         p_full_name: String(data.full_name).trim(),
         p_email: String(data.email).trim().toLowerCase(),
         p_department: String(data.department),
@@ -570,13 +569,13 @@
       event.preventDefault();
       lookupMsg.textContent = "Checking…";
       result.innerHTML = "";
-      if (!supabase) {
+      if (!sbClient) {
         lookupMsg.textContent = "Update KML_CONFIG with your new Supabase URL and anon key first.";
         return;
       }
 
       const data = Object.fromEntries(new FormData(lookupForm));
-      const { data: ticket, error } = await supabase
+      const { data: ticket, error } = await sbClient
         .rpc("lookup_ticket", {
           p_reference: String(data.reference).trim().toUpperCase(),
           p_email: String(data.email).trim().toLowerCase()
