@@ -11,13 +11,21 @@
   <style>
     :root {
       --ink: #16241f;
-      --muted: #7d8d87;
+      --muted: #697a73;
       --cream: #f5f4ee;
       --dark: #14231e;
-      --dark2: #1c2b25;
+      --dark2: #1c2f28;
       --line: #d7ddd6;
       --yellow: #f2c84b;
+      --yellow-soft: #fdf4d2;
       --green: #24463a;
+      --green-soft: #e6efe9;
+      --red: #9e2a2b;
+      --red-soft: #fde8e8;
+      --amber: #8a5a00;
+      --amber-soft: #fff3d6;
+      --blue: #1b4f8c;
+      --blue-soft: #e3effc;
       --mint: #e8ebe3;
       --white: #fff;
     }
@@ -29,6 +37,8 @@
       color: var(--ink);
       font-family: Manrope, Arial, sans-serif;
     }
+    [hidden] { display: none !important; }
+
     .site-header {
       height: 64px;
       padding: 0 max(6vw, 32px);
@@ -37,6 +47,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid #243831;
     }
     .brand {
       display: flex;
@@ -59,27 +73,30 @@
     .brand small, .brand strong { display: block; }
     .brand small { font-size: 8px; line-height: 1.1; color: #aab8b1; }
     .brand strong { font-size: 11px; line-height: 1.2; }
-    .site-header nav { display: flex; gap: 12px; align-items: center; }
+    .site-header nav { display: flex; gap: 10px; align-items: center; }
     .text-button, .light-button {
       border: 1px solid transparent;
       background: transparent;
       color: inherit;
       font: 600 11px Manrope;
       padding: 9px 14px;
-      border-radius: 4px;
+      border-radius: 5px;
       cursor: pointer;
     }
-    .text-button { border-color: #e3ebdf; }
-    .light-button { background: #f6f7ef; color: var(--ink); }
-    button { transition: transform .15s, opacity .15s; }
+    .text-button { border-color: #394e46; }
+    .text-button:hover { border-color: #6b857b; }
+    .light-button { background: var(--yellow); color: var(--ink); font-weight: 700; }
+    button { transition: transform .14s ease, opacity .14s ease, background .14s ease, border-color .14s ease; }
     button:active { transform: scale(.97); }
+
+    /* Public View */
     .hero {
       background: var(--dark);
       color: white;
       padding: 0 max(6vw, 32px) 67px;
     }
     .hero-inner {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: auto;
       display: grid;
       grid-template-columns: 1.1fr .9fr;
@@ -164,8 +181,9 @@
       font: 500 9px 'DM Mono';
       flex: none;
     }
+
     .workspace {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: auto;
       padding: 45px 0 72px;
       display: grid;
@@ -203,32 +221,33 @@
     input, select, textarea {
       width: 100%;
       border: 1px solid #d6dcd4;
-      border-radius: 4px;
+      border-radius: 5px;
       background: #fff;
       color: var(--ink);
       font: 500 11px Manrope;
-      padding: 11px 12px;
+      padding: 10px 12px;
       outline: none;
     }
     select { appearance: auto; }
     textarea { min-height: 88px; resize: vertical; }
     input:focus, select:focus, textarea:focus {
-      border-color: #8bab99;
+      border-color: #5b8272;
       box-shadow: 0 0 0 3px #e3eee6;
     }
     .request-card > form > label { margin: 12px 0; }
     .privacy-note { color: var(--muted); font-size: 9px; margin: 16px 0; }
     .submit-button {
       border: 0;
-      border-radius: 4px;
+      border-radius: 5px;
       background: var(--green);
       color: white;
-      padding: 12px 15px;
+      padding: 12px 16px;
       cursor: pointer;
-      font: 700 10px Manrope;
+      font: 700 11px Manrope;
     }
+    .submit-button:hover { background: #1c382e; }
     .submit-button span { float: right; font-size: 14px; margin-left: 24px; }
-    .form-message { min-height: 17px; color: #397657; font-size: 10px; margin-top: 8px; }
+    .form-message { min-height: 17px; color: #2b6447; font-size: 11px; font-weight: 600; margin-top: 8px; }
     .side-stack { display: grid; gap: 14px; align-content: start; }
     .lookup-card { min-height: 159px; }
     .lookup-card p { margin-bottom: 15px; }
@@ -279,20 +298,414 @@
       line-height: 1.5;
     }
     #ticket-result:empty { display: none; }
-    footer {
-      background: var(--cream);
-      border-top: 1px solid var(--line);
-      padding: 19px max(6vw, 32px) 30px;
-      color: #84918a;
-      font: 500 9px 'DM Mono';
+
+    /* Impressive Staff Command Dashboard */
+    .staff-shell {
+      max-width: 1260px;
+      margin: 24px auto 56px;
+      padding: 0 20px;
     }
+    .staff-panel {
+      background: #fff;
+      border: 1px solid #cbd5cc;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px #09130f14;
+    }
+    .staff-banner {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+      color: #fff;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .staff-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(242, 200, 75, 0.16);
+      border: 1px solid rgba(242, 200, 75, 0.45);
+      color: var(--yellow);
+      font: 500 10px 'DM Mono';
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .staff-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+    .staff-banner h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      margin: 0;
+    }
+    .staff-meta {
+      font: 500 11px 'DM Mono';
+      color: #b2c2ba;
+      margin-top: 5px;
+    }
+    .staff-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .small-btn {
+      border: 1px solid #d6dcd4;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 8px 13px;
+      font: 700 11px Manrope;
+      cursor: pointer;
+    }
+    .small-btn:hover { filter: brightness(0.97); }
+    .small-btn.primary {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--ink);
+    }
+    .small-btn.emerald {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .small-btn.danger {
+      background: var(--red-soft);
+      border-color: #eab5b5;
+      color: var(--red);
+    }
+    .staff-banner .small-btn:not(.primary) {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.2);
+      color: #f3f7f4;
+    }
+
+    .staff-body {
+      padding: 22px 28px 30px;
+    }
+
+    .dash-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e7ece6;
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      border: 1px solid #e1e6df;
+      background: #f6f8f5;
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 8px 15px;
+      font: 700 11px Manrope;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: #f8faf7;
+      border: 1px solid #e2e7e0;
+      border-top: 3px solid var(--green);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-card.gold { border-top-color: #d9a41c; }
+    .kpi-card.alert {
+      background: #fff8f8;
+      border-color: #f1d4d4;
+      border-top-color: var(--red);
+    }
+    .kpi-card.blue { border-top-color: var(--blue); }
+    .kpi-label {
+      font: 700 9px 'DM Mono';
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      margin-top: 4px;
+      color: var(--ink);
+    }
+    .kpi-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .breakdown-box {
+      border: 1px solid #e3e7e1;
+      border-radius: 12px;
+      padding: 15px 17px;
+      background: #fcfdfb;
+    }
+    .breakdown-box h3 {
+      margin: 0 0 12px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .breakdown-box h3 span {
+      font: 500 9px 'DM Mono';
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 112px 1fr 48px;
+      gap: 10px;
+      align-items: center;
+      font-size: 11px;
+      margin-bottom: 9px;
+    }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .bar-track {
+      height: 8px;
+      background: #e9eee7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      min-width: 4px;
+    }
+    .bar-fill.alt { background: #d4a62a; }
+    .bar-fill.blue { background: var(--blue); }
+    .bar-count {
+      text-align: right;
+      font: 600 10px 'DM Mono';
+      color: var(--muted);
+    }
+
+    /* Quick Filter Chips + Search Bar */
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .q-pill {
+      border: 1px solid #d7ddd6;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font: 700 10px Manrope;
+      cursor: pointer;
+    }
+    .q-pill.active {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: var(--yellow);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .filter-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+    }
+    .filter-inputs input, .filter-inputs select {
+      width: auto;
+      min-width: 140px;
+      padding: 8px 11px;
+      font-size: 11px;
+    }
+    .filter-inputs input[type="search"] {
+      min-width: 220px;
+      flex: 1;
+      max-width: 320px;
+    }
+    .queue-count-badge {
+      font: 600 10px 'DM Mono';
+      color: var(--muted);
+    }
+
+    .ticket-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e3e7e1;
+      border-radius: 12px;
+    }
+    table.tickets-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .tickets-table th, .tickets-table td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid #ebeee9;
+      vertical-align: top;
+    }
+    .tickets-table th {
+      background: #f5f7f3;
+      font: 700 9px 'DM Mono';
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+    }
+    .tickets-table tbody tr:hover { background: #f8faf7; }
+    .tickets-table tr:last-child td { border-bottom: 0; }
+    .ref-code { font: 700 10px 'DM Mono'; color: var(--green); }
+    .sub-muted { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .sla-warn { color: var(--red); font-weight: 700; }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font: 700 9px 'DM Mono';
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+    .pill-critical, .pill-high { background: var(--red-soft); color: var(--red); }
+    .pill-normal { background: var(--mint); color: var(--green); }
+    .pill-low { background: #eef1f3; color: #485650; }
+    .pill-open { background: var(--amber-soft); color: var(--amber); }
+    .pill-progress { background: var(--blue-soft); color: var(--blue); }
+    .pill-resolved, .pill-closed { background: var(--green-soft); color: var(--green); }
+    .row-actions {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .inspect-btn {
+      border: 1px solid #cfd8cf;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 5px;
+      padding: 5px 9px;
+      font: 700 10px Manrope;
+      cursor: pointer;
+    }
+    .inspect-btn:hover { background: var(--cream); }
+    .inspect-btn.resolve-quick {
+      background: var(--green-soft);
+      border-color: #b7d1c1;
+      color: var(--green);
+    }
+
+    /* Form & Portal Settings Editor inside Dashboard */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .settings-card {
+      background: #fcfdfb;
+      border: 1px solid #e3e7e1;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .settings-card.full { grid-column: 1 / -1; }
+    .settings-card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+    .settings-card p {
+      margin: 0 0 12px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+      min-height: 30px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #cfd8cf;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .chip button {
+      border: 0;
+      background: none;
+      color: var(--red);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .add-option-row {
+      display: flex;
+      gap: 8px;
+    }
+    .add-option-row input {
+      padding: 8px 10px;
+      font-size: 11px;
+    }
+
+    /* Dialogs */
     dialog {
       border: 0;
-      border-radius: 10px;
+      border-radius: 12px;
       width: min(400px, calc(100% - 30px));
       padding: 27px;
       box-shadow: 0 20px 80px #09130f55;
       color: var(--ink);
+    }
+    dialog.detail-dialog {
+      width: min(580px, calc(100% - 28px));
+      padding: 26px 28px;
     }
     dialog::backdrop { background: #09130f99; }
     .dialog-close {
@@ -318,14 +731,79 @@
       margin: 12px 0;
     }
     .check input { width: auto; }
+    .detail-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #f8f9f5;
+      border: 1px solid #e3e7e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0 14px;
+      font-size: 11px;
+    }
+    .detail-meta-item b {
+      display: block;
+      font: 700 9px 'DM Mono';
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .detail-box {
+      background: #fcfdfb;
+      border: 1px solid #e3e7e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 11px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      white-space: pre-wrap;
+    }
+    .detail-box-label {
+      display: block;
+      font: 700 9px 'DM Mono';
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .detail-controls {
+      display: grid;
+      gap: 10px;
+    }
+    .detail-footer {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+    .detail-footer-right {
+      display: flex;
+      gap: 8px;
+    }
+
+    footer {
+      background: var(--cream);
+      border-top: 1px solid var(--line);
+      padding: 19px max(6vw, 32px) 30px;
+      color: #84918a;
+      font: 500 9px 'DM Mono';
+    }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .analytics-grid, .settings-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 780px) {
       .site-header { padding: 0 20px; }
       .text-button { display: none; }
       .hero { padding: 0 20px 45px; }
       .hero-inner { grid-template-columns: 1fr; gap: 34px; }
       .hero h1 { font-size: 52px; }
+      .staff-shell { margin: 18px auto 40px; padding: 0 14px; }
+      .staff-banner, .staff-body { padding: 18px; }
       .workspace { padding: 25px 20px 55px; grid-template-columns: 1fr; }
-      .form-grid.two { grid-template-columns: 1fr; }
+      .form-grid.two, .detail-meta-grid { grid-template-columns: 1fr; }
       .request-card, .lookup-card, .next-card { padding: 23px 20px; }
       .before-card { max-width: 520px; }
       footer { padding-left: 20px; padding-right: 20px; }
@@ -344,13 +822,207 @@
     </nav>
   </header>
 
-  <main id="top">
-    <section class="hero">
+  <!-- STAFF COMMAND DASHBOARD (Visible when signed in) -->
+  <div class="staff-shell" id="staff-shell" hidden>
+    <section class="staff-panel" id="staff-panel" aria-label="Team Command Dashboard">
+      <div class="staff-banner">
+        <div>
+          <span class="staff-badge">Live Operations · KML IT</span>
+          <h2>IT Service Desk Command Center</h2>
+          <div class="staff-meta" id="staff-user-label">Signed in</div>
+        </div>
+        <div class="staff-actions">
+          <button type="button" class="small-btn primary" id="refresh-tickets-btn">↻ Refresh Queue</button>
+          <button type="button" class="small-btn" id="export-csv-btn">↓ Export CSV</button>
+          <button type="button" class="small-btn" id="staff-signout-btn">Sign out</button>
+        </div>
+      </div>
+
+      <div class="staff-body">
+        <div class="dash-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="overview">Queue &amp; Analytics</button>
+          <button type="button" class="tab-btn" data-tab="settings">Edit Form &amp; Portal Options</button>
+        </div>
+
+        <!-- TAB 1: QUEUE & ANALYTICS -->
+        <div id="tab-overview">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Logged</div>
+              <div class="kpi-val" id="kpi-total">0</div>
+              <div class="kpi-sub">All support requests</div>
+            </div>
+            <div class="kpi-card gold">
+              <div class="kpi-label">Active Queue</div>
+              <div class="kpi-val" id="kpi-active">0</div>
+              <div class="kpi-sub">Open &amp; In Progress</div>
+            </div>
+            <div class="kpi-card alert">
+              <div class="kpi-label">Critical / High</div>
+              <div class="kpi-val" id="kpi-urgent">0</div>
+              <div class="kpi-sub">Active urgent issues</div>
+            </div>
+            <div class="kpi-card blue">
+              <div class="kpi-label">Unassigned</div>
+              <div class="kpi-val" id="kpi-unassigned">0</div>
+              <div class="kpi-sub">Awaiting owner</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Resolved / Closed</div>
+              <div class="kpi-val" id="kpi-resolved">0</div>
+              <div class="kpi-sub" id="kpi-rate">0% resolved</div>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="breakdown-box">
+              <h3>By Department <span>Volume</span></h3>
+              <div id="dept-breakdown"></div>
+            </div>
+            <div class="breakdown-box">
+              <h3>By Support Category <span>Breakdown</span></h3>
+              <div id="cat-breakdown"></div>
+            </div>
+            <div class="breakdown-box">
+              <h3>By Location / Site <span>Distribution</span></h3>
+              <div id="loc-breakdown"></div>
+            </div>
+          </div>
+
+          <div class="quick-pills" id="quick-pills">
+            <button type="button" class="q-pill active" data-preset="ALL">All Tickets</button>
+            <button type="button" class="q-pill" data-preset="OPEN_ACTIVE">Open &amp; In Progress</button>
+            <button type="button" class="q-pill" data-preset="URGENT">Critical / High</button>
+            <button type="button" class="q-pill" data-preset="UNASSIGNED">Unassigned</button>
+            <button type="button" class="q-pill" data-preset="RESOLVED">Resolved / Closed</button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-inputs">
+              <input type="search" id="staff-search" placeholder="Search ref, requestor, email, subject, owner...">
+              <select id="staff-status-filter" aria-label="Filter by status">
+                <option value="ALL">All statuses</option>
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Closed">Closed</option>
+              </select>
+              <select id="staff-priority-filter" aria-label="Filter by priority">
+                <option value="ALL">All priorities</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Normal">Normal</option>
+                <option value="Low">Low</option>
+              </select>
+              <select id="staff-dept-filter" aria-label="Filter by department">
+                <option value="ALL">All departments</option>
+              </select>
+              <select id="staff-cat-filter" aria-label="Filter by category">
+                <option value="ALL">All categories</option>
+              </select>
+            </div>
+            <div class="queue-count-badge" id="filtered-count-label">0 shown</div>
+          </div>
+
+          <div id="staff-status-msg" class="form-message" role="status" aria-live="polite"></div>
+
+          <div class="ticket-table-wrap">
+            <table class="tickets-table">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Requestor</th>
+                  <th>Dept &amp; Location</th>
+                  <th>Category &amp; Subject</th>
+                  <th>Owner</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Age / Created</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staff-tickets-body">
+                <tr><td colspan="9">Loading tickets…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: EDIT FORM DROPDOWNS & PORTAL COPY -->
+        <div id="tab-settings" hidden>
+          <div class="settings-grid">
+            <div class="settings-card full">
+              <h3>Portal Banner &amp; Hero Text</h3>
+              <p>Customize the top announcement pill and welcome description shown on the public request page.</p>
+              <div class="form-grid two">
+                <label>Top Status Pill
+                  <input id="cfg-serving" type="text" placeholder="Now serving — calm support, clear next steps">
+                </label>
+                <label>Hero Intro Paragraph
+                  <input id="cfg-subtitle" type="text" placeholder="Tell us what's going on...">
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h3>Departments</h3>
+              <p>Add or remove departments shown in the "Tell us what you need" form.</p>
+              <div class="chip-list" id="chips-departments"></div>
+              <div class="add-option-row">
+                <input type="text" id="add-departments-input" placeholder="e.g. IT Security, Legal, Branch Ops">
+                <button type="button" class="small-btn emerald" data-add-list="departments">+ Add</button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h3>Support Categories</h3>
+              <p>Add or remove issue categories (e.g. Finpower, Starlink, CCTV, ERP).</p>
+              <div class="chip-list" id="chips-categories"></div>
+              <div class="add-option-row">
+                <input type="text" id="add-categories-input" placeholder="e.g. VPN / Remote Access">
+                <button type="button" class="small-btn emerald" data-add-list="categories">+ Add</button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h3>Office Locations</h3>
+              <p>Add or remove floors, buildings, or regional branches.</p>
+              <div class="chip-list" id="chips-locations"></div>
+              <div class="add-option-row">
+                <input type="text" id="add-locations-input" placeholder="e.g. POM HQ, Madang, Mt Hagen">
+                <button type="button" class="small-btn emerald" data-add-list="locations">+ Add</button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h3>Priority Levels</h3>
+              <p>Manage urgency choices available to users when submitting a ticket.</p>
+              <div class="chip-list" id="chips-priorities"></div>
+              <div class="add-option-row">
+                <input type="text" id="add-priorities-input" placeholder="e.g. Urgent">
+                <button type="button" class="small-btn emerald" data-add-list="priorities">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="small-btn emerald" id="save-portal-settings-btn">Save Form &amp; Portal Settings</button>
+            <button type="button" class="small-btn" id="reset-portal-settings-btn">Reset to Defaults</button>
+            <span id="settings-save-msg" class="form-message" style="margin:0;" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PUBLIC TICKETING PORTAL (Hidden automatically when staff signs in) -->
+  <main id="public-view">
+    <section class="hero" id="top">
       <div class="hero-inner">
         <div class="hero-copy">
-          <div class="serving">Now serving — calm support, clear next steps</div>
+          <div class="serving" id="hero-serving-badge">Now serving — calm support, clear next steps</div>
           <h1>Get back to<br>doing your<br><em>best work.</em></h1>
-          <p>Tell us what's going on and our IT team takes it from here — with a clear owner, a real timeline, and a number you can check anytime.</p>
+          <p id="hero-subtitle-text">Tell us what's going on and our IT team takes it from here — with a clear owner, a real timeline, and a number you can check anytime.</p>
         </div>
         <aside class="before-card">
           <div class="queue-line"><span>Support queue</span><strong id="queue-count">Ready</strong></div>
@@ -378,7 +1050,7 @@
           </div>
           <div class="form-grid two">
             <label>Department
-              <select name="department">
+              <select name="department" id="form-department">
                 <option>Frontdesk</option>
                 <option>Sales</option>
                 <option>Ops</option>
@@ -390,7 +1062,7 @@
               </select>
             </label>
             <label>Location
-              <select name="location">
+              <select name="location" id="form-location">
                 <option>Level 1</option>
                 <option>Level 2</option>
                 <option>Level 3</option>
@@ -403,7 +1075,7 @@
           </div>
           <div class="form-grid two">
             <label>Support category
-              <select name="category">
+              <select name="category" id="form-category">
                 <option>Hardware</option>
                 <option>Software</option>
                 <option>Network</option>
@@ -416,7 +1088,7 @@
               </select>
             </label>
             <label>Priority
-              <select name="priority">
+              <select name="priority" id="form-priority">
                 <option>Normal</option>
                 <option>Critical</option>
                 <option>High</option>
@@ -459,8 +1131,9 @@
 
   <footer>KML IT Service Desk. Clear ownership, calm resolution.</footer>
 
+  <!-- TEAM SIGN-IN DIALOG -->
   <dialog id="signin-dialog">
-    <button type="button" class="dialog-close" aria-label="Close">×</button>
+    <button type="button" class="dialog-close" id="signin-close" aria-label="Close">×</button>
     <h2>Team sign-in</h2>
     <p>Sign in with your Supabase IT staff account.</p>
     <form id="signin-form">
@@ -472,12 +1145,69 @@
     </form>
   </dialog>
 
+  <!-- TICKET DETAIL & EDIT DIALOG -->
+  <dialog id="detail-dialog" class="detail-dialog">
+    <button type="button" class="dialog-close" id="detail-close" aria-label="Close">×</button>
+    <h2 id="detail-title">Ticket Details</h2>
+    <p id="detail-subtitle">Full ticket record and staff update controls.</p>
+    <div class="detail-meta-grid" id="detail-meta"></div>
+    <div class="detail-box">
+      <span class="detail-box-label">Business Impact &amp; Description</span>
+      <div id="detail-description"></div>
+    </div>
+    <form id="detail-form" class="detail-controls">
+      <div class="form-grid two">
+        <label>Status
+          <select id="detail-status" name="status">
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </label>
+        <label>Priority
+          <select id="detail-priority" name="priority">
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Normal">Normal</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+      </div>
+      <label>Assigned Technician / Owner
+        <input id="detail-owner" name="assigned_to" type="text" placeholder="e.g. Mark John Santos / IT Support 1">
+      </label>
+      <label>Staff / Resolution Notes
+        <textarea id="detail-notes" name="resolution_notes" placeholder="Add troubleshooting steps, findings, or resolution summary..."></textarea>
+      </label>
+      <div id="detail-message" class="form-message" role="status" aria-live="polite"></div>
+      <div class="detail-footer">
+        <button type="button" class="small-btn danger" id="detail-delete-btn">Delete Ticket</button>
+        <div class="detail-footer-right">
+          <button type="button" class="small-btn" id="detail-cancel">Close</button>
+          <button type="submit" class="small-btn emerald">Save Changes</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const KML_CONFIG = {
       supabaseUrl: "https://lbvzqjqcxbahazrqbviy.supabase.co",
       supabaseAnonKey: "sb_publishable_6gz0nQ5e9q-kd2oGQMdGMw_jfVwXOFq"
     };
+
+    const DEFAULT_PORTAL_SETTINGS = {
+      serving_badge: "Now serving — calm support, clear next steps",
+      hero_subtitle: "Tell us what's going on and our IT team takes it from here — with a clear owner, a real timeline, and a number you can check anytime.",
+      departments: ["Frontdesk", "Sales", "Ops", "Collections", "Finance", "HR", "ARC", "Other"],
+      locations: ["Level 1", "Level 2", "Level 3", "Remote", "Bldg. 2", "Lae", "Kokopo"],
+      categories: ["Hardware", "Software", "Network", "Email", "Printer & Consumables", "Telephone", "Finpower", "Accounts & access", "Other IT support"],
+      priorities: ["Normal", "Critical", "High", "Low"]
+    };
+
+    let portalSettings = structuredClone(DEFAULT_PORTAL_SETTINGS);
 
     const hasSupabase =
       Boolean(KML_CONFIG.supabaseUrl) &&
@@ -489,6 +1219,11 @@
       ? window.supabase.createClient(KML_CONFIG.supabaseUrl, KML_CONFIG.supabaseAnonKey)
       : null;
 
+    const publicView = document.querySelector("#public-view");
+    const staffShell = document.querySelector("#staff-shell");
+    const jumpTrackBtn = document.querySelector("#jump-track");
+    const teamSigninBtn = document.querySelector("#team-signin");
+
     const form = document.querySelector("#ticket-form");
     const msg = document.querySelector("#form-message");
     const lookupForm = document.querySelector("#lookup-form");
@@ -498,21 +1233,613 @@
     const signinForm = document.querySelector("#signin-form");
     const signinMsg = document.querySelector("#signin-message");
 
-    document.querySelector("#jump-track").addEventListener("click", () => {
+    const staffUserLabel = document.querySelector("#staff-user-label");
+    const staffSearch = document.querySelector("#staff-search");
+    const staffStatusFilter = document.querySelector("#staff-status-filter");
+    const staffPriorityFilter = document.querySelector("#staff-priority-filter");
+    const staffDeptFilter = document.querySelector("#staff-dept-filter");
+    const staffCatFilter = document.querySelector("#staff-cat-filter");
+    const staffStatusMsg = document.querySelector("#staff-status-msg");
+    const staffTicketsBody = document.querySelector("#staff-tickets-body");
+    const filteredCountLabel = document.querySelector("#filtered-count-label");
+    const refreshTicketsBtn = document.querySelector("#refresh-tickets-btn");
+    const exportCsvBtn = document.querySelector("#export-csv-btn");
+    const staffSignoutBtn = document.querySelector("#staff-signout-btn");
+
+    const detailDialog = document.querySelector("#detail-dialog");
+    const detailTitle = document.querySelector("#detail-title");
+    const detailSubtitle = document.querySelector("#detail-subtitle");
+    const detailMeta = document.querySelector("#detail-meta");
+    const detailDescription = document.querySelector("#detail-description");
+    const detailForm = document.querySelector("#detail-form");
+    const detailStatus = document.querySelector("#detail-status");
+    const detailPriority = document.querySelector("#detail-priority");
+    const detailOwner = document.querySelector("#detail-owner");
+    const detailNotes = document.querySelector("#detail-notes");
+    const detailMsg = document.querySelector("#detail-message");
+    const detailDeleteBtn = document.querySelector("#detail-delete-btn");
+
+    let cachedTickets = [];
+    let activeDetailRef = null;
+    let currentUserEmail = "";
+    let activePreset = "ALL";
+
+    jumpTrackBtn.addEventListener("click", () => {
       document.querySelector("#track").scrollIntoView({ behavior: "smooth" });
     });
 
     function openTeamSignin(event) {
       if (event) event.preventDefault();
+      if (!staffShell.hidden) {
+        staffShell.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      signinMsg.textContent = "";
       if (!signinDialog) return;
       if (typeof signinDialog.showModal === "function") signinDialog.showModal();
       else signinDialog.setAttribute("open", "");
     }
 
-    document.querySelector(".dialog-close").addEventListener("click", () => {
+    function closeTeamSignin() {
       if (!signinDialog) return;
       if (typeof signinDialog.close === "function") signinDialog.close();
       else signinDialog.removeAttribute("open");
+    }
+
+    function closeDetailDialog() {
+      activeDetailRef = null;
+      if (!detailDialog) return;
+      if (typeof detailDialog.close === "function") detailDialog.close();
+      else detailDialog.removeAttribute("open");
+    }
+
+    document.querySelector("#signin-close").addEventListener("click", closeTeamSignin);
+    document.querySelector("#detail-close").addEventListener("click", closeDetailDialog);
+    document.querySelector("#detail-cancel").addEventListener("click", closeDetailDialog);
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.querySelector("#tab-overview").hidden = tab !== "overview";
+        document.querySelector("#tab-settings").hidden = tab !== "settings";
+        if (tab === "settings") renderSettingsEditor();
+      });
+    });
+
+    document.querySelector("#quick-pills").addEventListener("click", (event) => {
+      const pill = event.target.closest(".q-pill");
+      if (!pill) return;
+      document.querySelectorAll(".q-pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      activePreset = pill.dataset.preset || "ALL";
+      renderStaffTickets();
+    });
+
+    function syncStaffUI(session) {
+      const user = session?.user || null;
+      if (user) {
+        currentUserEmail = user.email || "";
+        staffShell.hidden = false;
+        publicView.hidden = true;
+        jumpTrackBtn.hidden = true;
+        staffUserLabel.textContent = `Operator: ${currentUserEmail || "staff"} · Supabase Connected`;
+        teamSigninBtn.textContent = "Command Center";
+        loadStaffTickets();
+      } else {
+        currentUserEmail = "";
+        staffShell.hidden = true;
+        publicView.hidden = false;
+        jumpTrackBtn.hidden = false;
+        cachedTickets = [];
+        const qc = document.querySelector("#queue-count");
+        if (qc) qc.textContent = "Ready";
+        teamSigninBtn.textContent = "Team sign-in";
+      }
+    }
+
+    /* Portal & Form Settings Loader + Editor */
+    async function loadPortalSettings() {
+      if (!sbClient) {
+        applyPortalSettingsToPublicForm();
+        return;
+      }
+      const { data, error } = await sbClient
+        .from("portal_settings")
+        .select("*")
+        .eq("id", 1)
+        .maybeSingle();
+
+      if (!error && data) {
+        portalSettings = {
+          serving_badge: data.serving_badge || DEFAULT_PORTAL_SETTINGS.serving_badge,
+          hero_subtitle: data.hero_subtitle || DEFAULT_PORTAL_SETTINGS.hero_subtitle,
+          departments: Array.isArray(data.departments) && data.departments.length ? data.departments : [...DEFAULT_PORTAL_SETTINGS.departments],
+          locations: Array.isArray(data.locations) && data.locations.length ? data.locations : [...DEFAULT_PORTAL_SETTINGS.locations],
+          categories: Array.isArray(data.categories) && data.categories.length ? data.categories : [...DEFAULT_PORTAL_SETTINGS.categories],
+          priorities: Array.isArray(data.priorities) && data.priorities.length ? data.priorities : [...DEFAULT_PORTAL_SETTINGS.priorities]
+        };
+      }
+      applyPortalSettingsToPublicForm();
+    }
+
+    function applyPortalSettingsToPublicForm() {
+      const badgeEl = document.querySelector("#hero-serving-badge");
+      const subEl = document.querySelector("#hero-subtitle-text");
+      if (badgeEl) badgeEl.textContent = portalSettings.serving_badge;
+      if (subEl) subEl.textContent = portalSettings.hero_subtitle;
+
+      fillSelectOptions("#form-department", portalSettings.departments);
+      fillSelectOptions("#form-location", portalSettings.locations);
+      fillSelectOptions("#form-category", portalSettings.categories);
+      fillSelectOptions("#form-priority", portalSettings.priorities);
+    }
+
+    function fillSelectOptions(selector, list) {
+      const select = document.querySelector(selector);
+      if (!select) return;
+      select.innerHTML = list.map((item) => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`).join("");
+    }
+
+    function renderSettingsEditor() {
+      document.querySelector("#cfg-serving").value = portalSettings.serving_badge;
+      document.querySelector("#cfg-subtitle").value = portalSettings.hero_subtitle;
+      ["departments", "categories", "locations", "priorities"].forEach(renderChipList);
+    }
+
+    function renderChipList(key) {
+      const container = document.querySelector(`#chips-${key}`);
+      if (!container) return;
+      const items = portalSettings[key] || [];
+      container.innerHTML = items.map((val, idx) => `
+        <span class="chip">
+          ${escapeHtml(val)}
+          <button type="button" data-remove-list="${key}" data-remove-idx="${idx}" aria-label="Remove ${escapeHtml(val)}">×</button>
+        </span>
+      `).join("");
+    }
+
+    document.querySelector("#tab-settings").addEventListener("click", (event) => {
+      const removeBtn = event.target.closest("[data-remove-list]");
+      if (removeBtn) {
+        const key = removeBtn.dataset.removeList;
+        const idx = Number(removeBtn.dataset.removeIdx);
+        if (portalSettings[key] && portalSettings[key].length > 1) {
+          portalSettings[key].splice(idx, 1);
+          renderChipList(key);
+        }
+        return;
+      }
+
+      const addBtn = event.target.closest("[data-add-list]");
+      if (addBtn) {
+        const key = addBtn.dataset.addList;
+        const input = document.querySelector(`#add-${key}-input`);
+        const val = (input?.value || "").trim();
+        if (!val) return;
+        if (!portalSettings[key].some((x) => x.toLowerCase() === val.toLowerCase())) {
+          portalSettings[key].push(val);
+          renderChipList(key);
+        }
+        input.value = "";
+      }
+    });
+
+    document.querySelector("#save-portal-settings-btn").addEventListener("click", async () => {
+      const statusEl = document.querySelector("#settings-save-msg");
+      portalSettings.serving_badge = document.querySelector("#cfg-serving").value.trim() || DEFAULT_PORTAL_SETTINGS.serving_badge;
+      portalSettings.hero_subtitle = document.querySelector("#cfg-subtitle").value.trim() || DEFAULT_PORTAL_SETTINGS.hero_subtitle;
+
+      applyPortalSettingsToPublicForm();
+
+      if (!sbClient) {
+        statusEl.textContent = "Applied locally (connect Supabase to persist).";
+        return;
+      }
+
+      statusEl.textContent = "Saving settings…";
+      const { error } = await sbClient
+        .from("portal_settings")
+        .upsert({
+          id: 1,
+          serving_badge: portalSettings.serving_badge,
+          hero_subtitle: portalSettings.hero_subtitle,
+          departments: portalSettings.departments,
+          locations: portalSettings.locations,
+          categories: portalSettings.categories,
+          priorities: portalSettings.priorities,
+          updated_at: new Date().toISOString()
+        });
+
+      if (error) {
+        statusEl.textContent = "Save failed (run portal_settings SQL first): " + error.message;
+        return;
+      }
+      statusEl.textContent = "Saved! Public form dropdowns and banner are now live.";
+    });
+
+    document.querySelector("#reset-portal-settings-btn").addEventListener("click", () => {
+      portalSettings = structuredClone(DEFAULT_PORTAL_SETTINGS);
+      renderSettingsEditor();
+      applyPortalSettingsToPublicForm();
+      document.querySelector("#settings-save-msg").textContent = "Reset to defaults (click Save to publish).";
+    });
+
+    /* Staff Tickets & Analytics */
+    async function loadStaffTickets() {
+      if (!sbClient) return;
+      staffStatusMsg.textContent = "Syncing queue with Supabase…";
+      const { data, error } = await sbClient
+        .from("support_tickets")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        staffStatusMsg.textContent = "Could not load tickets: " + error.message;
+        staffTicketsBody.innerHTML = `<tr><td colspan="9">Check Supabase RLS policy for authenticated users.</td></tr>`;
+        return;
+      }
+
+      cachedTickets = Array.isArray(data) ? data : [];
+      staffStatusMsg.textContent = "";
+      populateFilterDropdowns();
+      renderDashboardSummary();
+      renderStaffTickets();
+    }
+
+    function populateFilterDropdowns() {
+      const curDept = staffDeptFilter.value;
+      const curCat = staffCatFilter.value;
+      const depts = [...new Set(cachedTickets.map((t) => (t.department || "").trim()).filter(Boolean))].sort();
+      const cats = [...new Set(cachedTickets.map((t) => (t.category || "").trim()).filter(Boolean))].sort();
+
+      staffDeptFilter.innerHTML = `<option value="ALL">All departments</option>` +
+        depts.map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+      staffCatFilter.innerHTML = `<option value="ALL">All categories</option>` +
+        cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+      if (depts.includes(curDept)) staffDeptFilter.value = curDept;
+      if (cats.includes(curCat)) staffCatFilter.value = curCat;
+    }
+
+    function renderDashboardSummary() {
+      const total = cachedTickets.length;
+      const active = cachedTickets.filter((t) => {
+        const s = String(t.status || "Open").toLowerCase();
+        return s === "open" || s === "in progress" || s === "new" || s === "pending";
+      }).length;
+      const urgent = cachedTickets.filter((t) => {
+        const p = String(t.priority || "").toLowerCase();
+        const s = String(t.status || "Open").toLowerCase();
+        return (p === "critical" || p === "high") && s !== "resolved" && s !== "closed";
+      }).length;
+      const unassigned = cachedTickets.filter((t) => {
+        const s = String(t.status || "Open").toLowerCase();
+        return !String(t.assigned_to || "").trim() && s !== "resolved" && s !== "closed";
+      }).length;
+      const resolved = cachedTickets.filter((t) => {
+        const s = String(t.status || "").toLowerCase();
+        return s === "resolved" || s === "closed";
+      }).length;
+      const rate = total > 0 ? Math.round((resolved / total) * 100) : 0;
+
+      document.querySelector("#kpi-total").textContent = String(total);
+      document.querySelector("#kpi-active").textContent = String(active);
+      document.querySelector("#kpi-urgent").textContent = String(urgent);
+      document.querySelector("#kpi-unassigned").textContent = String(unassigned);
+      document.querySelector("#kpi-resolved").textContent = String(resolved);
+      document.querySelector("#kpi-rate").textContent = `${rate}% resolved`;
+
+      const qc = document.querySelector("#queue-count");
+      if (qc) qc.textContent = `${active} Active`;
+
+      renderBars("#dept-breakdown", countBy(cachedTickets, (t) => t.department || "Unspecified"), total, "");
+      renderBars("#cat-breakdown", countBy(cachedTickets, (t) => t.category || "Unspecified"), total, "blue");
+      renderBars("#loc-breakdown", countBy(cachedTickets, (t) => t.location || "Unspecified"), total, "alt");
+    }
+
+    function countBy(items, getter) {
+      const map = new Map();
+      for (const item of items) {
+        const key = String(getter(item)).trim() || "Unspecified";
+        map.set(key, (map.get(key) || 0) + 1);
+      }
+      return [...map.entries()].sort((a, b) => b[1] - a[1]);
+    }
+
+    function renderBars(containerSelector, entries, total, variantClass) {
+      const el = document.querySelector(containerSelector);
+      if (!entries.length) {
+        el.innerHTML = `<div class="sub-muted">No ticket data yet.</div>`;
+        return;
+      }
+      el.innerHTML = entries.slice(0, 6).map(([label, count]) => {
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        return `
+          <div class="bar-row" title="${escapeHtml(label)}: ${count} (${pct}%)">
+            <span class="bar-name">${escapeHtml(label)}</span>
+            <div class="bar-track"><div class="bar-fill ${variantClass}" style="width:${pct}%"></div></div>
+            <span class="bar-count">${count} (${pct}%)</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function getFilteredTickets() {
+      const q = (staffSearch.value || "").trim().toLowerCase();
+      const statusFilter = staffStatusFilter.value;
+      const priorityFilter = staffPriorityFilter.value;
+      const deptFilter = staffDeptFilter.value;
+      const catFilter = staffCatFilter.value;
+
+      return cachedTickets.filter((t) => {
+        const stLower = String(t.status || "Open").toLowerCase();
+        const prLower = String(t.priority || "Normal").toLowerCase();
+        const ownerStr = String(t.assigned_to || "").trim();
+
+        if (activePreset === "OPEN_ACTIVE" && !["open", "in progress", "new", "pending"].includes(stLower)) return false;
+        if (activePreset === "URGENT" && (!["critical", "high"].includes(prLower) || ["resolved", "closed"].includes(stLower))) return false;
+        if (activePreset === "UNASSIGNED" && (ownerStr || ["resolved", "closed"].includes(stLower))) return false;
+        if (activePreset === "RESOLVED" && !["resolved", "closed"].includes(stLower)) return false;
+
+        const matchesStatus = statusFilter === "ALL" || String(t.status || "Open") === statusFilter;
+        const matchesPriority = priorityFilter === "ALL" || String(t.priority || "Normal") === priorityFilter;
+        const matchesDept = deptFilter === "ALL" || String(t.department || "") === deptFilter;
+        const matchesCat = catFilter === "ALL" || String(t.category || "") === catFilter;
+
+        const haystack = [
+          t.reference, t.full_name, t.email, t.department,
+          t.location, t.category, t.subject, t.description,
+          t.assigned_to, t.resolution_notes
+        ].filter(Boolean).join(" ").toLowerCase();
+        const matchesQuery = !q || haystack.includes(q);
+        return matchesStatus && matchesPriority && matchesDept && matchesCat && matchesQuery;
+      });
+    }
+
+    function priorityBadgeClass(priority) {
+      const p = String(priority || "").toLowerCase();
+      if (p === "critical" || p === "high") return "pill pill-high";
+      if (p === "low") return "pill pill-low";
+      return "pill pill-normal";
+    }
+
+    function statusBadgeClass(status) {
+      const s = String(status || "Open").toLowerCase();
+      if (s === "in progress") return "pill pill-progress";
+      if (s === "resolved" || s === "closed") return "pill pill-resolved";
+      return "pill pill-open";
+    }
+
+    function formatAgeAndDate(iso, status) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      const diffHrs = Math.floor((Date.now() - d.getTime()) / 3600000);
+      const dateStr = d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      const isClosed = ["resolved", "closed"].includes(String(status || "").toLowerCase());
+      if (diffHrs < 1) return `Just now · ${dateStr}`;
+      if (diffHrs < 24) return `${diffHrs}h ago · ${dateStr}`;
+      const days = Math.floor(diffHrs / 24);
+      const warn = !isClosed && days >= 1 ? "sla-warn" : "";
+      return `<span class="${warn}">${days}d open</span> · ${dateStr}`;
+    }
+
+    function renderStaffTickets() {
+      const filtered = getFilteredTickets();
+      filteredCountLabel.textContent = `${filtered.length} of ${cachedTickets.length} shown`;
+
+      if (!filtered.length) {
+        staffTicketsBody.innerHTML = `<tr><td colspan="9">No matching tickets found.</td></tr>`;
+        return;
+      }
+
+      staffTicketsBody.innerHTML = filtered.map((t) => {
+        const st = t.status || "Open";
+        const pr = t.priority || "Normal";
+        const owner = (t.assigned_to || "").trim();
+        const isResolved = ["resolved", "closed"].includes(st.toLowerCase());
+        return `
+          <tr>
+            <td>
+              <span class="ref-code">${escapeHtml(t.reference || "—")}</span>
+            </td>
+            <td>
+              <strong>${escapeHtml(t.full_name || "—")}</strong>
+              <span class="sub-muted">${escapeHtml(t.email || "")}</span>
+            </td>
+            <td>
+              <strong>${escapeHtml(t.department || "—")}</strong>
+              <span class="sub-muted">${escapeHtml(t.location || "—")}</span>
+            </td>
+            <td>
+              <strong>${escapeHtml(t.subject || "—")}</strong>
+              <span class="sub-muted">${escapeHtml(t.category || "General")}</span>
+            </td>
+            <td>
+              ${owner ? `<strong>${escapeHtml(owner)}</strong>` : `<span class="sub-muted">Unassigned</span>`}
+            </td>
+            <td><span class="${priorityBadgeClass(pr)}">${escapeHtml(pr)}</span></td>
+            <td><span class="${statusBadgeClass(st)}">${escapeHtml(st)}</span></td>
+            <td><span class="sub-muted">${formatAgeAndDate(t.created_at, st)}</span></td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="inspect-btn" data-open-ref="${escapeHtml(t.reference || "")}">Manage</button>
+                ${!isResolved ? `<button type="button" class="inspect-btn resolve-quick" data-quick-resolve="${escapeHtml(t.reference || "")}">Resolve</button>` : ""}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    staffTicketsBody.addEventListener("click", async (event) => {
+      const quickBtn = event.target.closest("[data-quick-resolve]");
+      if (quickBtn && sbClient) {
+        const ref = quickBtn.dataset.quickResolve;
+        staffStatusMsg.textContent = `Marking ${ref} as Resolved…`;
+        const { error } = await sbClient
+          .from("support_tickets")
+          .update({ status: "Resolved", assigned_to: currentUserEmail || undefined })
+          .eq("reference", ref);
+
+        if (error) {
+          staffStatusMsg.textContent = "Could not resolve ticket: " + error.message;
+          return;
+        }
+        const item = cachedTickets.find((x) => x.reference === ref);
+        if (item) {
+          item.status = "Resolved";
+          if (!item.assigned_to && currentUserEmail) item.assigned_to = currentUserEmail;
+        }
+        renderDashboardSummary();
+        renderStaffTickets();
+        staffStatusMsg.textContent = `${ref} marked Resolved.`;
+        return;
+      }
+
+      const btn = event.target.closest("[data-open-ref]");
+      if (!btn) return;
+      const ref = btn.dataset.openRef;
+      const ticket = cachedTickets.find((x) => x.reference === ref);
+      if (!ticket) return;
+
+      activeDetailRef = ref;
+      detailMsg.textContent = "";
+      detailTitle.textContent = `${ticket.reference || "Ticket"} · ${ticket.subject || "Support Request"}`;
+      detailSubtitle.textContent = `Submitted ${ticket.created_at ? new Date(ticket.created_at).toLocaleString() : "recently"}`;
+
+      detailMeta.innerHTML = `
+        <div class="detail-meta-item"><b>Requestor</b>${escapeHtml(ticket.full_name || "—")}</div>
+        <div class="detail-meta-item"><b>Work Email</b>${escapeHtml(ticket.email || "—")}</div>
+        <div class="detail-meta-item"><b>Department</b>${escapeHtml(ticket.department || "—")}</div>
+        <div class="detail-meta-item"><b>Location</b>${escapeHtml(ticket.location || "—")}</div>
+        <div class="detail-meta-item"><b>Category</b>${escapeHtml(ticket.category || "—")}</div>
+        <div class="detail-meta-item"><b>Support Level</b>${escapeHtml(ticket.level || "Level 1")}</div>
+      `;
+
+      detailDescription.textContent = ticket.description || "No description provided.";
+      detailStatus.value = ticket.status || "Open";
+      detailPriority.value = ticket.priority || "Normal";
+      detailOwner.value = ticket.assigned_to || currentUserEmail || "";
+      detailNotes.value = ticket.resolution_notes || "";
+
+      if (typeof detailDialog.showModal === "function") detailDialog.showModal();
+      else detailDialog.setAttribute("open", "");
+    });
+
+    detailForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!sbClient || !activeDetailRef) return;
+
+      detailMsg.textContent = "Saving changes…";
+      const nextStatus = detailStatus.value;
+      const nextPriority = detailPriority.value;
+      const nextOwner = detailOwner.value.trim();
+      const nextNotes = detailNotes.value.trim();
+
+      const fullPayload = {
+        status: nextStatus,
+        priority: nextPriority,
+        assigned_to: nextOwner,
+        resolution_notes: nextNotes
+      };
+
+      let { error } = await sbClient
+        .from("support_tickets")
+        .update(fullPayload)
+        .eq("reference", activeDetailRef);
+
+      if (error && /assigned_to|resolution_notes/i.test(String(error.message || ""))) {
+        const retry = await sbClient
+          .from("support_tickets")
+          .update({ status: nextStatus, priority: nextPriority })
+          .eq("reference", activeDetailRef);
+        error = retry.error;
+      }
+
+      if (error) {
+        detailMsg.textContent = "Save failed: " + error.message;
+        return;
+      }
+
+      const item = cachedTickets.find((x) => x.reference === activeDetailRef);
+      if (item) {
+        item.status = nextStatus;
+        item.priority = nextPriority;
+        item.assigned_to = nextOwner;
+        item.resolution_notes = nextNotes;
+      }
+
+      renderDashboardSummary();
+      renderStaffTickets();
+      detailMsg.textContent = "Saved ticket changes.";
+      setTimeout(closeDetailDialog, 350);
+    });
+
+    detailDeleteBtn.addEventListener("click", async () => {
+      if (!sbClient || !activeDetailRef) return;
+      if (!confirm(`Delete ticket ${activeDetailRef}? This cannot be undone.`)) return;
+
+      detailMsg.textContent = "Deleting ticket…";
+      const { error } = await sbClient
+        .from("support_tickets")
+        .delete()
+        .eq("reference", activeDetailRef);
+
+      if (error) {
+        detailMsg.textContent = "Delete failed: " + error.message;
+        return;
+      }
+
+      cachedTickets = cachedTickets.filter((x) => x.reference !== activeDetailRef);
+      renderDashboardSummary();
+      renderStaffTickets();
+      closeDetailDialog();
+    });
+
+    exportCsvBtn.addEventListener("click", () => {
+      const rows = getFilteredTickets();
+      if (!rows.length) {
+        staffStatusMsg.textContent = "No tickets to export under current filters.";
+        return;
+      }
+      const headers = [
+        "reference", "full_name", "email", "department", "location",
+        "category", "priority", "status", "assigned_to", "subject",
+        "description", "resolution_notes", "created_at"
+      ];
+      const csvLines = [
+        headers.join(","),
+        ...rows.map((r) => headers.map((h) => csvCell(r[h])).join(","))
+      ];
+      const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `kml-tickets-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      staffStatusMsg.textContent = `Exported ${rows.length} ticket(s) to CSV.`;
+    });
+
+    function csvCell(val) {
+      const s = String(val ?? "").replace(/"/g, '""');
+      return `"${s}"`;
+    }
+
+    staffSearch.addEventListener("input", renderStaffTickets);
+    staffStatusFilter.addEventListener("change", renderStaffTickets);
+    staffPriorityFilter.addEventListener("change", renderStaffTickets);
+    staffDeptFilter.addEventListener("change", renderStaffTickets);
+    staffCatFilter.addEventListener("change", renderStaffTickets);
+    refreshTicketsBtn.addEventListener("click", loadStaffTickets);
+
+    staffSignoutBtn.addEventListener("click", async () => {
+      if (!sbClient) return;
+      await sbClient.auth.signOut();
+      syncStaffUI(null);
     });
 
     signinForm.addEventListener("submit", async (event) => {
@@ -523,7 +1850,7 @@
         return;
       }
       const { email, password } = Object.fromEntries(new FormData(signinForm));
-      const { error } = await sbClient.auth.signInWithPassword({
+      const { data, error } = await sbClient.auth.signInWithPassword({
         email: String(email).trim().toLowerCase(),
         password: String(password)
       });
@@ -532,7 +1859,19 @@
         return;
       }
       signinMsg.textContent = "Signed in to Supabase Auth.";
+      syncStaffUI(data.session);
+      setTimeout(() => {
+        closeTeamSignin();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 300);
     });
+
+    loadPortalSettings();
+
+    if (sbClient) {
+      sbClient.auth.getSession().then(({ data }) => syncStaffUI(data.session));
+      sbClient.auth.onAuthStateChange((_event, session) => syncStaffUI(session));
+    }
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -563,6 +1902,7 @@
       const row = Array.isArray(ticket) ? ticket[0] : ticket;
       form.reset();
       msg.innerHTML = `<strong>Request received.</strong> Your reference is <strong>${escapeHtml(row?.reference || "Pending")}</strong>.`;
+      if (!staffShell.hidden) loadStaffTickets();
     });
 
     lookupForm.addEventListener("submit", async (event) => {
