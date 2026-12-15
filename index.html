@@ -1,47 +1,72 @@
+Got it—let’s remove the duplicate `Edit Portals & Forms` button from that sub-tab bar so `Edit Portals & Forms` lives cleanly in the top `IT1 Admin Access · Portal & Editor Controls` bar.
+
+Here is the updated `index.html` with that duplicate tab button removed and the navigation state cleanly wired to the top bar.
+
+```html
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KML Technology Services · Client Support</title>
-  <meta name="description" content="Submit and securely track a KML Technology Services support request." />
+  <title>KML Technology Services · Service Desk &amp; Portals</title>
+  <meta name="description" content="Enterprise IT Service Desk, HR Lifecycle Portal, and Client Support Workspace." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #16241f;
-      --muted: #697a73;
-      --cream: #f5f4ee;
-      --dark: #14231e;
-      --dark2: #1c2f28;
-      --line: #d7ddd6;
+      --ink: #14221d;
+      --ink-2: #283b34;
+      --muted: #5f726a;
+      --cream: #f4f3ed;
+      --surface: #ffffff;
+      --surface-subtle: #f9fbf9;
+      --dark: #13221d;
+      --dark2: #1c3129;
+      --line: #d6ddd5;
+      --line-soft: #e6ebe4;
       --yellow: #f2c84b;
+      --yellow-hover: #e6b832;
       --yellow-soft: #fdf4d2;
-      --green: #24463a;
-      --green-soft: #e6efe9;
-      --red: #9e2a2b;
+      --green: #224538;
+      --green-hover: #183429;
+      --green-soft: #e5efe9;
+      --red: #9b2829;
       --red-soft: #fde8e8;
-      --amber: #8a5a00;
-      --amber-soft: #fff3d6;
-      --blue: #1b4f8c;
-      --blue-soft: #e3effc;
-      --mint: #e8ebe3;
-      --white: #fff;
+      --amber: #875700;
+      --amber-soft: #fff2d4;
+      --blue: #194c88;
+      --blue-soft: #e2effc;
+      --purple: #592b80;
+      --purple-soft: #f0e7fa;
+      --mint: #e7ece3;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --shadow-sm: 0 1px 2px rgba(15, 29, 24, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 29, 24, 0.08);
+      --shadow-lg: 0 20px 50px rgba(9, 19, 15, 0.16);
+      --focus-ring: 0 0 0 3px rgba(34, 69, 56, 0.22);
     }
+
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--cream);
       color: var(--ink);
-      font-family: Manrope, Arial, sans-serif;
+      font-family: Manrope, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
     [hidden] { display: none !important; }
 
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
     .site-header {
       height: 64px;
-      padding: 0 max(6vw, 32px);
+      padding: 0 max(5vw, 24px);
       background: var(--dark);
       color: #eef2ec;
       display: flex;
@@ -49,268 +74,303 @@
       justify-content: space-between;
       position: sticky;
       top: 0;
-      z-index: 20;
-      border-bottom: 1px solid #243831;
+      z-index: 30;
+      border-bottom: 1px solid #233830;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
     }
     .brand {
       display: flex;
-      gap: 10px;
+      gap: 11px;
       align-items: center;
       color: inherit;
       text-decoration: none;
     }
     .brand-icon {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       display: grid;
       place-items: center;
-      border-radius: 6px;
+      border-radius: 8px;
       background: var(--yellow);
-      color: #1c2b25;
+      color: #16241f;
       font-size: 16px;
       font-weight: 800;
+      box-shadow: 0 2px 6px rgba(242, 200, 75, 0.25);
     }
     .brand small, .brand strong { display: block; }
-    .brand small { font-size: 8px; line-height: 1.1; color: #aab8b1; }
-    .brand strong { font-size: 11px; line-height: 1.2; }
+    .brand small { font-size: 9px; line-height: 1.15; color: #a7b7af; letter-spacing: 0.02em; }
+    .brand strong { font-size: 12px; line-height: 1.25; font-weight: 800; }
     .site-header nav { display: flex; gap: 10px; align-items: center; }
+
     .text-button, .light-button {
       border: 1px solid transparent;
       background: transparent;
       color: inherit;
-      font: 600 11px Manrope;
+      font: 700 11.5px/1 Manrope, sans-serif;
       padding: 9px 14px;
-      border-radius: 5px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .text-button { border-color: #394e46; }
-    .text-button:hover { border-color: #6b857b; }
-    .light-button { background: var(--yellow); color: var(--ink); font-weight: 700; }
-    button { transition: transform .14s ease, opacity .14s ease, background .14s ease, border-color .14s ease; }
-    button:active { transform: scale(.97); }
+    .text-button {
+      border-color: #364c44;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .text-button:hover:not(:disabled) {
+      border-color: #678379;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .light-button {
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(242, 200, 75, 0.22);
+    }
+    .light-button:hover:not(:disabled) { background: var(--yellow-hover); }
 
-    /* Public View */
+    button {
+      transition: transform 0.13s ease, opacity 0.13s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Client Portal / Public View */
     .hero {
-      background: var(--dark);
-      color: white;
-      padding: 0 max(6vw, 32px) 67px;
+      background: linear-gradient(180deg, var(--dark) 0%, #101d19 100%);
+      color: #fff;
+      padding: 28px max(5vw, 24px) 68px;
     }
     .hero-inner {
-      max-width: 1160px;
-      margin: auto;
+      max-width: 1180px;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 9%;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
       align-items: center;
     }
-    .hero-copy { padding-top: 2px; }
     .serving {
-      display: inline-block;
-      margin: 0 0 19px;
-      padding: 7px 11px;
-      border-radius: 18px;
-      background: #3a4231;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 18px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(242, 200, 75, 0.14);
+      border: 1px solid rgba(242, 200, 75, 0.28);
       color: var(--yellow);
-      font: 500 9px 'DM Mono';
-      letter-spacing: .02em;
+      font: 500 10px/1 'DM Mono', monospace;
+      letter-spacing: 0.02em;
     }
     .hero h1 {
-      font-size: clamp(43px, 5vw, 68px);
-      line-height: .94;
-      letter-spacing: -.075em;
-      margin: 0 0 23px;
-      font-weight: 700;
+      font-size: clamp(42px, 5vw, 66px);
+      line-height: 0.96;
+      letter-spacing: -0.055em;
+      margin: 0 0 20px;
+      font-weight: 800;
     }
-    .hero h1 em { font-style: normal; color: #fff; }
+    .hero h1 em { font-style: normal; color: var(--yellow); }
     .hero-copy p {
       max-width: 500px;
-      color: #a5b2aa;
-      font-size: 13px;
+      color: #a9b8b0;
+      font-size: 13.5px;
       line-height: 1.65;
       margin: 0;
     }
     .before-card {
-      background: #f6f5ee;
+      background: #f7f6ef;
       color: var(--ink);
-      border-radius: 15px;
-      padding: 25px 27px 23px;
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
       position: relative;
-      box-shadow: 0 10px 35px #09130f44;
+      box-shadow: var(--shadow-lg);
     }
-    .before-card:before, .before-card:after {
+    .before-card::before, .before-card::after {
       content: "";
       position: absolute;
       top: 50%;
       width: 12px;
       height: 24px;
-      background: var(--dark);
+      background: #12201b;
       transform: translateY(-50%);
     }
-    .before-card:before { left: -1px; border-radius: 0 14px 14px 0; }
-    .before-card:after { right: -1px; border-radius: 14px 0 0 14px; }
+    .before-card::before { left: -1px; border-radius: 0 14px 14px 0; }
+    .before-card::after { right: -1px; border-radius: 14px 0 0 14px; }
     .queue-line {
       display: flex;
       justify-content: space-between;
       align-items: center;
       text-transform: uppercase;
-      font: 500 9px 'DM Mono';
-      color: #7b8881;
-      letter-spacing: .04em;
+      font: 500 9.5px/1 'DM Mono', monospace;
+      color: #6f7e77;
+      letter-spacing: 0.05em;
     }
-    .queue-line strong { font: 700 15px Manrope; color: var(--ink); }
-    .card-rule { border-top: 2px dashed #cfd5cb; margin: 21px 0 15px; }
-    .before-card h3 { font-size: 11px; margin: 0 0 16px; }
+    .queue-line strong { font: 800 15px/1 Manrope, sans-serif; color: var(--ink); }
+    .card-rule { border-top: 2px dashed #cfd6cc; margin: 18px 0 14px; }
+    .before-card h3 { font-size: 11.5px; font-weight: 800; margin: 0 0 14px; }
     .before-card ol { list-style: none; padding: 0; margin: 0; }
     .before-card li {
       display: flex;
       gap: 11px;
       padding: 10px 0;
-      border-top: 1px solid #dfe2dc;
-      align-items: start;
-      font-size: 10px;
+      border-top: 1px solid #dfe3dc;
+      align-items: flex-start;
+      font-size: 11px;
       line-height: 1.45;
+      color: var(--ink-2);
     }
     .before-card li b {
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       display: grid;
       place-items: center;
-      border: 1px solid #9db3a5;
-      border-radius: 4px;
-      color: #48735d;
-      font: 500 9px 'DM Mono';
+      border: 1px solid #9ab3a5;
+      border-radius: 5px;
+      color: var(--green);
+      font: 600 9.5px/1 'DM Mono', monospace;
       flex: none;
+      margin-top: 1px;
     }
 
     .workspace {
-      max-width: 1160px;
-      margin: auto;
-      padding: 45px 0 72px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px max(5vw, 24px) 72px;
       display: grid;
-      grid-template-columns: 1.2fr .88fr;
-      gap: 25px;
+      grid-template-columns: 1.18fr 0.88fr;
+      gap: 24px;
     }
     .request-card, .lookup-card, .next-card {
-      background: #fff;
-      border: 1px solid #e0e1da;
-      border-radius: 15px;
-      padding: 27px 27px 30px;
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
     }
     .card-heading h2, .lookup-card h2, .next-card h2 {
-      font-size: 16px;
-      letter-spacing: -.03em;
-      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0 0 6px;
     }
     .card-heading p, .lookup-card p {
-      font-size: 10px;
-      line-height: 1.6;
+      font-size: 11.5px;
+      line-height: 1.55;
       color: var(--muted);
-      margin: 0 0 20px;
-      max-width: 330px;
+      margin: 0 0 18px;
     }
-    .form-grid { display: grid; gap: 10px; margin-bottom: 10px; }
+    .form-grid { display: grid; gap: 12px; margin-bottom: 12px; }
     .form-grid.two { grid-template-columns: 1fr 1fr; }
     label {
       display: grid;
       gap: 6px;
       color: var(--ink);
-      font: 700 9px 'DM Mono';
-      letter-spacing: .04em;
-      text-transform: none;
+      font: 700 9.5px/1.2 'DM Mono', monospace;
+      letter-spacing: 0.04em;
     }
     input, select, textarea {
       width: 100%;
-      border: 1px solid #d6dcd4;
-      border-radius: 5px;
+      border: 1px solid #ced6cd;
+      border-radius: var(--radius-sm);
       background: #fff;
       color: var(--ink);
-      font: 500 11px Manrope;
+      font: 500 12px/1.4 Manrope, sans-serif;
       padding: 10px 12px;
       outline: none;
     }
-    select { appearance: auto; }
-    textarea { min-height: 88px; resize: vertical; }
+    textarea { min-height: 90px; resize: vertical; }
     input:focus, select:focus, textarea:focus {
-      border-color: #5b8272;
-      box-shadow: 0 0 0 3px #e3eee6;
+      border-color: var(--green);
+      box-shadow: var(--focus-ring);
     }
     .request-card > form > label { margin: 12px 0; }
-    .privacy-note { color: var(--muted); font-size: 9px; margin: 16px 0; }
+    .privacy-note { color: var(--muted); font-size: 10px; margin: 14px 0; }
     .submit-button {
       border: 0;
-      border-radius: 5px;
+      border-radius: var(--radius-sm);
       background: var(--green);
-      color: white;
-      padding: 12px 16px;
+      color: #fff;
+      padding: 12px 18px;
       cursor: pointer;
-      font: 700 11px Manrope;
+      font: 700 12px/1 Manrope, sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
     }
-    .submit-button:hover { background: #1c382e; }
-    .submit-button span { float: right; font-size: 14px; margin-left: 24px; }
-    .form-message { min-height: 17px; color: #2b6447; font-size: 11px; font-weight: 600; margin-top: 8px; }
-    .side-stack { display: grid; gap: 14px; align-content: start; }
-    .lookup-card { min-height: 159px; }
-    .lookup-card p { margin-bottom: 15px; }
-    .lookup-row { display: flex; gap: 7px; }
-    .lookup-row input { border-radius: 20px; padding: 11px 14px; }
+    .submit-button:hover:not(:disabled) { background: var(--green-hover); }
+    .submit-button span { font-size: 14px; }
+    .form-message { min-height: 18px; color: #1f5c3e; font-size: 11.5px; font-weight: 700; margin-top: 10px; }
+    .side-stack { display: grid; gap: 16px; align-content: start; }
+    .lookup-row { display: flex; gap: 8px; align-items: center; }
+    .lookup-row input { border-radius: 999px; padding: 10px 15px; }
     .lookup-button {
-      width: 35px;
-      height: 35px;
+      width: 38px;
+      height: 38px;
       border: 0;
       border-radius: 50%;
       background: var(--yellow);
       color: var(--ink);
-      font-size: 19px;
+      font-size: 18px;
+      font-weight: 700;
       cursor: pointer;
       flex: none;
+      display: grid;
+      place-items: center;
     }
+    .lookup-button:hover:not(:disabled) { background: var(--yellow-hover); }
     .lookup-email { margin-top: 12px; }
-    .next-card { padding-bottom: 22px; }
-    .next-card h2 { margin-bottom: 17px; }
+    .next-card h2 { margin-bottom: 14px; }
     .step {
       display: flex;
       gap: 12px;
-      padding: 13px 0;
-      border-top: 1px solid #e0e3dc;
-      font-size: 10px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line-soft);
+      font-size: 11px;
       line-height: 1.5;
     }
     .step > b {
-      width: 17px;
-      height: 17px;
+      width: 19px;
+      height: 19px;
       display: grid;
       place-items: center;
       border-radius: 50%;
       background: var(--dark);
-      color: white;
-      font: 500 9px 'DM Mono';
+      color: #fff;
+      font: 600 9.5px/1 'DM Mono', monospace;
       flex: none;
+      margin-top: 1px;
     }
-    .step span { display: grid; gap: 3px; color: var(--muted); }
-    .step strong { font-size: 10px; color: var(--ink); }
+    .step span { display: grid; gap: 2px; color: var(--muted); }
+    .step strong { font-size: 11.5px; color: var(--ink); }
     #ticket-result {
       margin-top: 13px;
-      padding: 11px;
-      border-radius: 6px;
-      background: #edf3eb;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #edf4ee;
+      border: 1px solid #cde0d2;
       color: var(--ink);
-      font-size: 10px;
-      line-height: 1.5;
+      font-size: 11px;
+      line-height: 1.55;
     }
     #ticket-result:empty { display: none; }
 
-    /* Impressive Staff Command Dashboard */
+    /* Dedicated Portal Shell */
     .staff-shell {
-      max-width: 1260px;
-      margin: 24px auto 56px;
+      max-width: 1320px;
+      margin: 24px auto 60px;
       padding: 0 20px;
     }
     .staff-panel {
-      background: #fff;
-      border: 1px solid #cbd5cc;
-      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid #c9d4cb;
+      border-radius: var(--radius-xl);
       overflow: hidden;
-      box-shadow: 0 16px 40px #09130f14;
+      box-shadow: var(--shadow-lg);
     }
     .staff-banner {
       background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
@@ -322,19 +382,22 @@
       align-items: center;
       justify-content: space-between;
     }
+    .staff-banner.hr-theme {
+      background: linear-gradient(135deg, #1f1636 0%, #312254 100%);
+    }
     .staff-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(242, 200, 75, 0.16);
-      border: 1px solid rgba(242, 200, 75, 0.45);
+      gap: 7px;
+      background: rgba(242, 200, 75, 0.14);
+      border: 1px solid rgba(242, 200, 75, 0.42);
       color: var(--yellow);
-      font: 500 10px 'DM Mono';
-      padding: 4px 10px;
+      font: 500 10px/1 'DM Mono', monospace;
+      padding: 5px 11px;
       border-radius: 999px;
-      letter-spacing: .04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
     .staff-badge::before {
       content: "";
@@ -344,80 +407,203 @@
       background: #4ade80;
     }
     .staff-banner h2 {
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 800;
-      letter-spacing: -.03em;
+      letter-spacing: -0.03em;
       margin: 0;
     }
     .staff-meta {
-      font: 500 11px 'DM Mono';
-      color: #b2c2ba;
-      margin-top: 5px;
+      font: 500 11px/1.4 'DM Mono', monospace;
+      color: #b5c5bd;
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
+    .role-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font: 700 9.5px/1 'DM Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+    .role-tag.admin { background: var(--yellow); color: var(--ink); }
+    .role-tag.hr { background: #c4b5fd; color: #261447; }
+
     .staff-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
-    .small-btn {
-      border: 1px solid #d6dcd4;
-      background: var(--cream);
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
       color: var(--ink);
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 8px 13px;
-      font: 700 11px Manrope;
+      font: 700 11.5px/1.1 Manrope, sans-serif;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
     }
-    .small-btn:hover { filter: brightness(0.97); }
-    .small-btn.primary {
+    .btn:hover:not(:disabled) {
+      border-color: #b4c2b7;
+      background: #f5f7f4;
+    }
+    .btn-primary {
       background: var(--yellow);
       border-color: var(--yellow);
       color: var(--ink);
+      font-weight: 800;
     }
-    .small-btn.emerald {
+    .btn-primary:hover:not(:disabled) {
+      background: var(--yellow-hover);
+      border-color: var(--yellow-hover);
+    }
+    .btn-emerald {
       background: var(--green);
       border-color: var(--green);
       color: #fff;
     }
-    .small-btn.danger {
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--green-hover);
+      border-color: var(--green-hover);
+    }
+    .btn-danger {
       background: var(--red-soft);
-      border-color: #eab5b5;
+      border-color: #e6b4b4;
       color: var(--red);
     }
-    .staff-banner .small-btn:not(.primary) {
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(255,255,255,0.2);
-      color: #f3f7f4;
+    .btn-danger:hover:not(:disabled) {
+      background: #fad6d6;
+    }
+    .staff-banner .btn:not(.btn-primary) {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #f4f8f5;
+      box-shadow: none;
+    }
+    .staff-banner .btn:not(.btn-primary):hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.36);
     }
 
-    .staff-body {
-      padding: 22px 28px 30px;
+    /* IT1 Admin Control Bar */
+    .it1-switcher-bar {
+      background: linear-gradient(90deg, #fffbeb 0%, #fef6d8 100%);
+      border-bottom: 1px solid #f2dc96;
+      padding: 12px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
     }
-
-    .dash-tabs {
+    .it1-switcher-label {
+      font: 700 10px/1.2 'DM Mono', monospace;
+      color: #74360c;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .it1-switcher-label::before {
+      content: "⚡";
+      font-size: 12px;
+    }
+    .it1-switcher-btns {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid #e7ece6;
-      padding-bottom: 12px;
+      align-items: center;
+    }
+    .ctrl-btn {
+      border: 1px solid #cfd7ce;
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font: 700 11.5px/1 Manrope, sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 1px 2px rgba(15, 29, 24, 0.05);
+    }
+    .ctrl-btn:hover:not(:disabled) {
+      border-color: #9fb0a4;
+      background: #f7faf7;
+      transform: translateY(-1px);
+    }
+    .ctrl-btn.active {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: var(--yellow);
+      box-shadow: 0 4px 12px rgba(19, 34, 29, 0.22);
+    }
+    .ctrl-btn.studio {
+      background: #eef6f0;
+      border-color: #b4d1be;
+      color: var(--green);
+    }
+    .ctrl-btn.studio:hover:not(:disabled) {
+      background: #e1efe5;
+      border-color: #93b9a1;
+    }
+    .ctrl-btn.studio.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(34, 69, 56, 0.25);
+    }
+
+    .staff-body {
+      padding: 22px 28px 32px;
+    }
+
+    /* Segmented Sub-Tab Bar */
+    .dash-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 22px;
+      background: #f2f5f1;
+      border: 1px solid #dfe5dd;
+      padding: 5px;
+      border-radius: 10px;
     }
     .tab-btn {
-      border: 1px solid #e1e6df;
-      background: #f6f8f5;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--muted);
       border-radius: 7px;
-      padding: 8px 15px;
-      font: 700 11px Manrope;
+      padding: 8px 16px;
+      font: 700 11.5px/1 Manrope, sans-serif;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .tab-btn:hover:not(:disabled) {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.65);
     }
     .tab-btn.active {
       background: var(--green);
       border-color: var(--green);
-      color: #fff;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(34, 69, 56, 0.2);
     }
 
+    /* KPIs & Analytics */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -425,34 +611,34 @@
       margin-bottom: 18px;
     }
     .kpi-card {
-      background: #f8faf7;
-      border: 1px solid #e2e7e0;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-soft);
       border-top: 3px solid var(--green);
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       padding: 14px 16px;
     }
-    .kpi-card.gold { border-top-color: #d9a41c; }
+    .kpi-card.gold { border-top-color: #d4a017; }
     .kpi-card.alert {
-      background: #fff8f8;
+      background: #fff9f9;
       border-color: #f1d4d4;
       border-top-color: var(--red);
     }
     .kpi-card.blue { border-top-color: var(--blue); }
     .kpi-label {
-      font: 700 9px 'DM Mono';
+      font: 700 9.5px/1.2 'DM Mono', monospace;
       text-transform: uppercase;
-      letter-spacing: .05em;
+      letter-spacing: 0.05em;
       color: var(--muted);
     }
     .kpi-val {
       font-size: 26px;
       font-weight: 800;
-      letter-spacing: -.03em;
-      margin-top: 4px;
+      letter-spacing: -0.03em;
+      margin-top: 5px;
       color: var(--ink);
     }
     .kpi-sub {
-      font-size: 10px;
+      font: 500 10.5px/1.3 Manrope, sans-serif;
       color: var(--muted);
       margin-top: 3px;
     }
@@ -464,8 +650,8 @@
       margin-bottom: 20px;
     }
     .breakdown-box {
-      border: 1px solid #e3e7e1;
-      border-radius: 12px;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-md);
       padding: 15px 17px;
       background: #fcfdfb;
     }
@@ -473,19 +659,18 @@
       margin: 0 0 12px;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: -.01em;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
     .breakdown-box h3 span {
-      font: 500 9px 'DM Mono';
+      font: 500 9px/1 'DM Mono', monospace;
       color: var(--muted);
       text-transform: uppercase;
     }
     .bar-row {
       display: grid;
-      grid-template-columns: 112px 1fr 48px;
+      grid-template-columns: 112px 1fr 56px;
       gap: 10px;
       align-items: center;
       font-size: 11px;
@@ -497,7 +682,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
       font-weight: 600;
-      color: var(--ink);
     }
     .bar-track {
       height: 8px;
@@ -515,24 +699,23 @@
     .bar-fill.blue { background: var(--blue); }
     .bar-count {
       text-align: right;
-      font: 600 10px 'DM Mono';
+      font: 600 10px/1 'DM Mono', monospace;
       color: var(--muted);
     }
 
-    /* Quick Filter Chips + Search Bar */
     .quick-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
       margin-bottom: 12px;
     }
     .q-pill {
-      border: 1px solid #d7ddd6;
+      border: 1px solid var(--line);
       background: #fff;
       color: var(--ink);
       border-radius: 999px;
-      padding: 5px 12px;
-      font: 700 10px Manrope;
+      padding: 6px 13px;
+      font: 700 10.5px/1 Manrope, sans-serif;
       cursor: pointer;
     }
     .q-pill.active {
@@ -567,74 +750,107 @@
       max-width: 320px;
     }
     .queue-count-badge {
-      font: 600 10px 'DM Mono';
+      font: 600 10.5px/1 'DM Mono', monospace;
       color: var(--muted);
     }
 
     .ticket-table-wrap {
       overflow-x: auto;
-      border: 1px solid #e3e7e1;
-      border-radius: 12px;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-md);
     }
     table.tickets-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 11px;
+      font-size: 11.5px;
     }
     .tickets-table th, .tickets-table td {
       text-align: left;
       padding: 11px 12px;
-      border-bottom: 1px solid #ebeee9;
+      border-bottom: 1px solid #edf0eb;
       vertical-align: top;
     }
     .tickets-table th {
       background: #f5f7f3;
-      font: 700 9px 'DM Mono';
+      font: 700 9.5px/1.2 'DM Mono', monospace;
       text-transform: uppercase;
-      letter-spacing: .04em;
+      letter-spacing: 0.04em;
       color: var(--muted);
     }
     .tickets-table tbody tr:hover { background: #f8faf7; }
     .tickets-table tr:last-child td { border-bottom: 0; }
-    .ref-code { font: 700 10px 'DM Mono'; color: var(--green); }
-    .sub-muted { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .ref-code { font: 700 10.5px/1.2 'DM Mono', monospace; color: var(--green); }
+    .sub-muted { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
     .sla-warn { color: var(--red); font-weight: 700; }
     .pill {
       display: inline-block;
       padding: 3px 8px;
       border-radius: 999px;
-      font: 700 9px 'DM Mono';
+      font: 700 9px/1 'DM Mono', monospace;
       text-transform: uppercase;
-      letter-spacing: .03em;
+      letter-spacing: 0.03em;
     }
-    .pill-critical, .pill-high { background: var(--red-soft); color: var(--red); }
-    .pill-normal { background: var(--mint); color: var(--green); }
+    .pill-critical, .pill-high, .pill-termination { background: var(--red-soft); color: var(--red); }
+    .pill-normal, .pill-onboarding { background: var(--mint); color: var(--green); }
     .pill-low { background: #eef1f3; color: #485650; }
     .pill-open { background: var(--amber-soft); color: var(--amber); }
-    .pill-progress { background: var(--blue-soft); color: var(--blue); }
+    .pill-progress, .pill-transfer, .pill-dept { background: var(--blue-soft); color: var(--blue); }
     .pill-resolved, .pill-closed { background: var(--green-soft); color: var(--green); }
+    .pill-resignation { background: var(--purple-soft); color: var(--purple); }
     .row-actions {
       display: flex;
-      gap: 5px;
+      gap: 6px;
       flex-wrap: wrap;
+      align-items: center;
     }
-    .inspect-btn {
-      border: 1px solid #cfd8cf;
+    .act-btn {
+      border: 1px solid var(--line);
       background: #fff;
       color: var(--ink);
-      border-radius: 5px;
+      border-radius: 6px;
       padding: 5px 9px;
-      font: 700 10px Manrope;
+      font: 700 10.5px/1 Manrope, sans-serif;
       cursor: pointer;
     }
-    .inspect-btn:hover { background: var(--cream); }
-    .inspect-btn.resolve-quick {
-      background: var(--green-soft);
-      border-color: #b7d1c1;
-      color: var(--green);
+    .act-btn:hover:not(:disabled) { background: var(--cream); }
+    .act-btn.edit {
+      background: var(--blue-soft);
+      border-color: #bfd8f6;
+      color: var(--blue);
+    }
+    .act-btn.del {
+      background: var(--red-soft);
+      border-color: #e9b6b6;
+      color: var(--red);
     }
 
-    /* Form & Portal Settings Editor inside Dashboard */
+    /* HR Portal Section */
+    .hr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .hr-card {
+      background: #fcfdfb;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .hr-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; }
+    .hr-card > p { margin: 0 0 14px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+    .hr-checklist-hint {
+      background: #f3f7f2;
+      border: 1px solid #d9e3d6;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11px;
+      color: var(--ink);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    /* Settings & Button Configurator */
     .settings-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -642,21 +858,41 @@
     }
     .settings-card {
       background: #fcfdfb;
-      border: 1px solid #e3e7e1;
-      border-radius: 12px;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-md);
       padding: 18px;
     }
     .settings-card.full { grid-column: 1 / -1; }
-    .settings-card h3 {
-      margin: 0 0 6px;
-      font-size: 14px;
+    .settings-card h3 { margin: 0 0 5px; font-size: 14px; font-weight: 800; }
+    .settings-card > p { margin: 0 0 12px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+
+    .btn-config-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
     }
-    .settings-card p {
-      margin: 0 0 12px;
-      font-size: 11px;
+    .btn-config-table th, .btn-config-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #edf0eb;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .btn-config-table th {
+      background: #f4f7f3;
+      font: 700 9.5px/1.2 'DM Mono', monospace;
+      text-transform: uppercase;
       color: var(--muted);
-      line-height: 1.5;
     }
+    .btn-config-table tr:last-child td { border-bottom: 0; }
+    .btn-config-table input[type="text"] {
+      padding: 6px 9px;
+      font-size: 11px;
+    }
+
     .chip-list {
       display: flex;
       flex-wrap: wrap;
@@ -669,9 +905,9 @@
       align-items: center;
       gap: 6px;
       background: #fff;
-      border: 1px solid #cfd8cf;
+      border: 1px solid #cdd7ce;
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       font-size: 11px;
       font-weight: 600;
     }
@@ -690,24 +926,42 @@
       gap: 8px;
     }
     .add-option-row input {
-      padding: 8px 10px;
-      font-size: 11px;
+      padding: 8px 11px;
+      font-size: 11.5px;
     }
+    .toggle-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+      margin-top: 10px;
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: 600 11.5px Manrope, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #e2e7e0;
+      border-radius: 8px;
+      padding: 8px 11px;
+      cursor: pointer;
+    }
+    .toggle-item input { width: auto; margin: 0; }
 
     /* Dialogs */
     dialog {
       border: 0;
-      border-radius: 12px;
-      width: min(400px, calc(100% - 30px));
-      padding: 27px;
-      box-shadow: 0 20px 80px #09130f55;
+      border-radius: var(--radius-lg);
+      width: min(420px, calc(100% - 28px));
+      padding: 26px 28px;
+      box-shadow: var(--shadow-lg);
       color: var(--ink);
     }
     dialog.detail-dialog {
-      width: min(580px, calc(100% - 28px));
-      padding: 26px 28px;
+      width: min(620px, calc(100% - 28px));
     }
-    dialog::backdrop { background: #09130f99; }
+    dialog::backdrop { background: rgba(9, 19, 15, 0.62); backdrop-filter: blur(2px); }
     .dialog-close {
       position: absolute;
       right: 14px;
@@ -719,13 +973,13 @@
       cursor: pointer;
     }
     .dialog-close + h2 { margin-top: 0; }
-    dialog h2 { font-size: 20px; }
-    dialog p { font-size: 11px; color: var(--muted); line-height: 1.5; }
+    dialog h2 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+    dialog p { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 0; }
     .check {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-family: Manrope;
+      font-family: Manrope, sans-serif;
       font-weight: 500;
       color: var(--muted);
       margin: 12px 0;
@@ -736,77 +990,71 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       background: #f8f9f5;
-      border: 1px solid #e3e7e1;
+      border: 1px solid var(--line-soft);
       border-radius: 8px;
       padding: 12px 14px;
       margin: 12px 0 14px;
-      font-size: 11px;
+      font-size: 11.5px;
     }
     .detail-meta-item b {
       display: block;
-      font: 700 9px 'DM Mono';
+      font: 700 9px/1.2 'DM Mono', monospace;
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 2px;
     }
     .detail-box {
       background: #fcfdfb;
-      border: 1px solid #e3e7e1;
+      border: 1px solid var(--line-soft);
       border-radius: 8px;
       padding: 12px 14px;
-      font-size: 11px;
+      font-size: 11.5px;
       line-height: 1.55;
       margin-bottom: 14px;
       white-space: pre-wrap;
     }
     .detail-box-label {
       display: block;
-      font: 700 9px 'DM Mono';
+      font: 700 9px/1.2 'DM Mono', monospace;
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 4px;
     }
-    .detail-controls {
-      display: grid;
-      gap: 10px;
-    }
+    .detail-controls { display: grid; gap: 10px; }
     .detail-footer {
       display: flex;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
       margin-top: 8px;
+      flex-wrap: wrap;
     }
-    .detail-footer-right {
-      display: flex;
-      gap: 8px;
-    }
+    .detail-footer-right { display: flex; gap: 8px; }
 
     footer {
       background: var(--cream);
       border-top: 1px solid var(--line);
-      padding: 19px max(6vw, 32px) 30px;
-      color: #84918a;
-      font: 500 9px 'DM Mono';
+      padding: 20px max(5vw, 24px) 32px;
+      color: #7c8b83;
+      font: 500 10px/1.4 'DM Mono', monospace;
     }
 
     @media (max-width: 980px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .analytics-grid, .settings-grid { grid-template-columns: 1fr; }
+      .analytics-grid, .settings-grid, .hr-grid, .toggle-row { grid-template-columns: 1fr; }
     }
     @media (max-width: 780px) {
-      .site-header { padding: 0 20px; }
+      .site-header { padding: 0 18px; }
       .text-button { display: none; }
-      .hero { padding: 0 20px 45px; }
-      .hero-inner { grid-template-columns: 1fr; gap: 34px; }
-      .hero h1 { font-size: 52px; }
-      .staff-shell { margin: 18px auto 40px; padding: 0 14px; }
-      .staff-banner, .staff-body { padding: 18px; }
-      .workspace { padding: 25px 20px 55px; grid-template-columns: 1fr; }
+      .hero { padding: 22px 18px 46px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 30px; }
+      .hero h1 { font-size: 48px; }
+      .staff-shell { margin: 16px auto 40px; padding: 0 12px; }
+      .staff-banner, .staff-body, .it1-switcher-bar { padding: 16px; }
+      .workspace { padding: 24px 18px 56px; grid-template-columns: 1fr; }
       .form-grid.two, .detail-meta-grid { grid-template-columns: 1fr; }
-      .request-card, .lookup-card, .next-card { padding: 23px 20px; }
-      .before-card { max-width: 520px; }
-      footer { padding-left: 20px; padding-right: 20px; }
+      .request-card, .lookup-card, .next-card { padding: 20px 18px; }
+      footer { padding-left: 18px; padding-right: 18px; }
     }
   </style>
 </head>
@@ -818,35 +1066,59 @@
     </a>
     <nav>
       <button type="button" class="text-button" id="jump-track">Track a request</button>
-      <button type="button" class="light-button" id="team-signin" onclick="openTeamSignin(event)">Team sign-in</button>
+      <button type="button" class="text-button" id="hr-signin-btn" onclick="openTeamSignin(event, 'hr')">HR sign-in</button>
+      <button type="button" class="light-button" id="team-signin" onclick="openTeamSignin(event, 'it')">IT Signin</button>
     </nav>
   </header>
 
-  <!-- STAFF COMMAND DASHBOARD (Visible when signed in) -->
+  <!-- DEDICATED PORTAL SHELL -->
   <div class="staff-shell" id="staff-shell" hidden>
-    <section class="staff-panel" id="staff-panel" aria-label="Team Command Dashboard">
-      <div class="staff-banner">
+    <section class="staff-panel" id="staff-panel" aria-label="Portal Workspace">
+      <div class="staff-banner" id="portal-banner">
         <div>
-          <span class="staff-badge">Live Operations · KML IT</span>
-          <h2>IT Service Desk Command Center</h2>
-          <div class="staff-meta" id="staff-user-label">Signed in</div>
+          <span class="staff-badge" id="portal-badge">IT1 ADMIN · FULL PORTAL ACCESS</span>
+          <h2 id="dashboard-heading">IT Service Desk Command Center</h2>
+          <div class="staff-meta" id="staff-user-label">
+            Operator: <strong>it1@kwikmoni.com.pg</strong>
+            <span class="role-tag admin">IT1 ADMIN</span>
+          </div>
         </div>
         <div class="staff-actions">
-          <button type="button" class="small-btn primary" id="refresh-tickets-btn">↻ Refresh Queue</button>
-          <button type="button" class="small-btn" id="export-csv-btn">↓ Export CSV</button>
-          <button type="button" class="small-btn" id="staff-signout-btn">Sign out</button>
+          <button type="button" class="btn btn-primary" id="refresh-tickets-btn" title="Sync latest records">↻ Refresh</button>
+          <button type="button" class="btn" id="export-csv-btn" title="Download filtered tickets as CSV">↓ Export CSV</button>
+          <button type="button" class="btn" id="staff-signout-btn" title="Sign out of current session">Sign out</button>
+        </div>
+      </div>
+
+      <!-- IT1 ADMIN CONTROL BAR -->
+      <div class="it1-switcher-bar" id="it1-switcher-bar" hidden>
+        <span class="it1-switcher-label">IT1 Admin Access · Portal &amp; Editor Controls:</span>
+        <div class="it1-switcher-btns" role="group" aria-label="Portal and Editor Switcher">
+          <button type="button" class="ctrl-btn active" id="it1-btn-it-portal" title="Switch to IT Service Desk tickets and queue">
+            <span>🖥</span><span class="btn-label">IT Portal</span>
+          </button>
+          <button type="button" class="ctrl-btn" id="it1-btn-hr-portal" title="Switch to HR-IT Employee Lifecycle Portal">
+            <span>👥</span><span class="btn-label">HR Portal</span>
+          </button>
+          <button type="button" class="ctrl-btn studio" id="it1-btn-edit-client" title="Customize portals, forms, fields, and button controls">
+            <span>⚙</span><span class="btn-label">Edit Portals &amp; Forms</span>
+          </button>
+          <button type="button" class="ctrl-btn" id="it1-btn-view-client" title="Open live Client Support portal view">
+            <span>👁</span><span class="btn-label">Preview Client Portal</span>
+          </button>
         </div>
       </div>
 
       <div class="staff-body">
-        <div class="dash-tabs" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="overview">Queue &amp; Analytics</button>
-          <button type="button" class="tab-btn" data-tab="settings">Edit Form &amp; Portal Options</button>
+        <div class="dash-tabs" id="dash-tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="tab-overview-btn" data-tab="overview" role="tab" aria-selected="true">
+            <span>🎫</span><span>Support Tickets</span>
+          </button>
         </div>
 
-        <!-- TAB 1: QUEUE & ANALYTICS -->
+        <!-- IT PORTAL: SUPPORT TICKETS & ANALYTICS -->
         <div id="tab-overview">
-          <div class="kpi-grid">
+          <div class="kpi-grid tabular-nums">
             <div class="kpi-card">
               <div class="kpi-label">Total Logged</div>
               <div class="kpi-val" id="kpi-total">0</div>
@@ -874,7 +1146,7 @@
             </div>
           </div>
 
-          <div class="analytics-grid">
+          <div class="analytics-grid tabular-nums">
             <div class="breakdown-box">
               <h3>By Department <span>Volume</span></h3>
               <div id="dept-breakdown"></div>
@@ -921,7 +1193,7 @@
                 <option value="ALL">All categories</option>
               </select>
             </div>
-            <div class="queue-count-badge" id="filtered-count-label">0 shown</div>
+            <div class="queue-count-badge tabular-nums" id="filtered-count-label">0 shown</div>
           </div>
 
           <div id="staff-status-msg" class="form-message" role="status" aria-live="polite"></div>
@@ -938,7 +1210,7 @@
                   <th>Priority</th>
                   <th>Status</th>
                   <th>Age / Created</th>
-                  <th>Actions</th>
+                  <th>Edit / Actions</th>
                 </tr>
               </thead>
               <tbody id="staff-tickets-body">
@@ -948,12 +1220,236 @@
           </div>
         </div>
 
-        <!-- TAB 2: EDIT FORM DROPDOWNS & PORTAL COPY -->
+        <!-- HR PORTAL: CUSTOMIZABLE HR-IT LIFECYCLE FORM & EDITABLE/DELETABLE LOG -->
+        <div id="tab-hrit" hidden>
+          <div class="hr-grid">
+            <div class="hr-card">
+              <h3 id="hr-form-heading">HR-IT Lifecycle Request Form</h3>
+              <p id="hr-form-desc">Submit employee <strong>Onboarding</strong>, <strong>Transfer</strong>, <strong>Department Change</strong>, <strong>Resignation</strong>, or <strong>Termination</strong> requests for IT.</p>
+
+              <div class="hr-checklist-hint" id="hr-action-hint">
+                <strong>Onboarding:</strong> Prepare account, email, workstation/device, VPN/network access, and required apps.
+              </div>
+
+              <form id="hrit-form" class="form-grid">
+                <div class="form-grid two">
+                  <label id="lbl-hr-action">Lifecycle Action
+                    <select id="hr-action-type" name="action_type" required></select>
+                  </label>
+                  <label id="lbl-hr-date">Effective Date
+                    <input type="date" id="hr-effective-date" name="effective_date" required>
+                  </label>
+                </div>
+
+                <div class="form-grid two">
+                  <label id="lbl-hr-name">Employee Full Name
+                    <input type="text" id="hr-employee-name" name="employee_name" required placeholder="e.g. Jane Doe">
+                  </label>
+                  <label id="lbl-hr-email">Employee Work Email
+                    <input type="email" id="hr-employee-email" name="employee_email" placeholder="jane.doe@company.com">
+                  </label>
+                </div>
+
+                <div class="form-grid two">
+                  <label id="lbl-hr-curr-dept">Current Department
+                    <select name="current_department" id="hr-curr-dept"></select>
+                  </label>
+                  <label id="lbl-hr-new-dept">Target / New Department
+                    <select name="new_department" id="hr-new-dept"></select>
+                  </label>
+                </div>
+
+                <div class="form-grid two">
+                  <label id="lbl-hr-curr-loc">Current Location
+                    <select name="current_location" id="hr-curr-loc"></select>
+                  </label>
+                  <label id="lbl-hr-new-loc">Target / New Location
+                    <select name="new_location" id="hr-new-loc"></select>
+                  </label>
+                </div>
+
+                <div class="form-grid two">
+                  <label id="lbl-hr-title">Job Title / Role
+                    <input type="text" id="hr-job-title" name="job_title" placeholder="e.g. Senior Accountant">
+                  </label>
+                  <label id="lbl-hr-manager">Line Manager / Supervisor
+                    <input type="text" id="hr-manager-name" name="manager_name" placeholder="e.g. Finance Manager">
+                  </label>
+                </div>
+
+                <label id="lbl-hr-systems">Systems, Hardware &amp; Access Notes
+                  <textarea id="hr-systems-needed" name="systems_needed" placeholder="List required systems (e.g. Finpower, Email, File Share, Laptop) or offboarding/account disable instructions..."></textarea>
+                </label>
+
+                <button type="submit" class="submit-button" id="hr-submit-btn">
+                  <span id="hr-submit-text">Submit HR-IT Request</span><span>↗</span>
+                </button>
+                <div id="hrit-form-msg" class="form-message" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+
+            <div class="hr-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+                <div>
+                  <h3 style="margin:0;">HR-IT Requests Log</h3>
+                  <p style="margin:2px 0 0;">Update status, edit details, or delete any onboarding, transfer, department change, resignation, or termination record.</p>
+                </div>
+                <button type="button" class="btn" id="refresh-hrit-btn">↻ Sync</button>
+              </div>
+              <div id="hr-table-msg" class="form-message" style="margin:0 0 8px;" role="status" aria-live="polite"></div>
+
+              <div class="ticket-table-wrap">
+                <table class="tickets-table">
+                  <thead>
+                    <tr>
+                      <th>Ref &amp; Action</th>
+                      <th>Employee</th>
+                      <th>Dept / Location</th>
+                      <th>Effective</th>
+                      <th>Status</th>
+                      <th>Edit / Delete</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hrit-table-body">
+                    <tr><td colspan="6">Loading HR-IT requests…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PORTAL, BANNER, BUTTONS & FORM EDITOR (IT1 ADMIN ACCESS) -->
         <div id="tab-settings" hidden>
           <div class="settings-grid">
             <div class="settings-card full">
-              <h3>Portal Banner &amp; Hero Text</h3>
-              <p>Customize the top announcement pill and welcome description shown on the public request page.</p>
+              <h3>Header Banner &amp; Operator Identity</h3>
+              <p>Customize the top status badge, portal title, operator name/email, and role pill shown in the portal header.</p>
+              <div class="form-grid two">
+                <label>Banner Badge Text
+                  <input id="cfg-portal-badge" type="text" placeholder="IT1 ADMIN · FULL PORTAL ACCESS">
+                </label>
+                <label>Main Portal Heading
+                  <input id="cfg-portal-heading" type="text" placeholder="IT Service Desk Command Center">
+                </label>
+              </div>
+              <div class="form-grid two">
+                <label>Operator Label (leave blank to use signed-in email)
+                  <input id="cfg-operator-override" type="text" placeholder="e.g. it1@kwikmoni.com.pg">
+                </label>
+                <label>Role Pill Text
+                  <input id="cfg-role-tag" type="text" placeholder="IT1 ADMIN">
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-card full">
+              <h3>All Buttons &amp; Control Bar Inspector</h3>
+              <p>Configure labels, hover tooltips, and active/visible states across admin navigation buttons, banner actions, and form submit buttons.</p>
+              <div class="ticket-table-wrap">
+                <table class="btn-config-table">
+                  <thead>
+                    <tr>
+                      <th style="width:24%;">Button Control</th>
+                      <th style="width:26%;">Button Label</th>
+                      <th style="width:34%;">Hover Tooltip</th>
+                      <th style="width:16%;">Enabled / Shown</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Admin Bar · IT Portal</strong></td>
+                      <td><input type="text" id="cfg-btn-nav-it-label" placeholder="IT Portal"></td>
+                      <td><input type="text" id="cfg-btn-nav-it-title" placeholder="Switch to IT Service Desk tickets and queue"></td>
+                      <td><label class="toggle-item" style="margin:0;padding:6px 8px;"><input type="checkbox" id="cfg-btn-nav-it-enabled" checked> Shown</label></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Admin Bar · HR Portal</strong></td>
+                      <td><input type="text" id="cfg-btn-nav-hr-label" placeholder="HR Portal"></td>
+                      <td><input type="text" id="cfg-btn-nav-hr-title" placeholder="Switch to HR-IT Employee Lifecycle Portal"></td>
+                      <td><label class="toggle-item" style="margin:0;padding:6px 8px;"><input type="checkbox" id="cfg-btn-nav-hr-enabled" checked> Shown</label></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Admin Bar · Edit Portals &amp; Forms</strong></td>
+                      <td><input type="text" id="cfg-btn-nav-edit-label" placeholder="Edit Portals & Forms"></td>
+                      <td><input type="text" id="cfg-btn-nav-edit-title" placeholder="Customize portals, forms, fields, and button controls"></td>
+                      <td><label class="toggle-item" style="margin:0;padding:6px 8px;"><input type="checkbox" id="cfg-btn-nav-edit-enabled" checked> Shown</label></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Admin Bar · Preview Client Portal</strong></td>
+                      <td><input type="text" id="cfg-btn-nav-preview-label" placeholder="Preview Client Portal"></td>
+                      <td><input type="text" id="cfg-btn-nav-preview-title" placeholder="Open live Client Support portal view"></td>
+                      <td><label class="toggle-item" style="margin:0;padding:6px 8px;"><input type="checkbox" id="cfg-btn-nav-preview-enabled" checked> Shown</label></td>
+                    </tr>
+                    <tr>
+                      <td><strong>HR Form Submit Button</strong></td>
+                      <td><input type="text" id="cfg-btn-hr-submit-label" placeholder="Submit HR-IT Request"></td>
+                      <td><input type="text" id="cfg-btn-hr-submit-title" placeholder="Submit employee lifecycle request"></td>
+                      <td><label class="toggle-item" style="margin:0;padding:6px 8px;"><input type="checkbox" id="cfg-btn-hr-submit-enabled" checked> Active</label></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Client Ticket Submit Button</strong></td>
+                      <td><input type="text" id="cfg-btn-client-submit-label" placeholder="Submit request"></td>
+                      <td><input type="text" id="cfg-btn-client-submit-title" placeholder="Submit IT support ticket"></td>
+                      <td><label class="toggle-item" style="margin:0;padding:6px 8px;"><input type="checkbox" id="cfg-btn-client-submit-enabled" checked> Active</label></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Export CSV Button</strong></td>
+                      <td><input type="text" id="cfg-btn-export-label" placeholder="↓ Export CSV"></td>
+                      <td><input type="text" id="cfg-btn-export-title" placeholder="Download filtered tickets as CSV"></td>
+                      <td><label class="toggle-item" style="margin:0;padding:6px 8px;"><input type="checkbox" id="cfg-btn-export-enabled" checked> Shown</label></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Refresh Queue Button</strong></td>
+                      <td><input type="text" id="cfg-btn-refresh-label" placeholder="↻ Refresh"></td>
+                      <td><input type="text" id="cfg-btn-refresh-title" placeholder="Sync latest records"></td>
+                      <td><label class="toggle-item" style="margin:0;padding:6px 8px;"><input type="checkbox" id="cfg-btn-refresh-enabled" checked> Shown</label></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="settings-card full">
+              <h3>HR Portal Form Builder</h3>
+              <p>Customize the HR-IT form title, instructions, field labels, lifecycle action options, and optional fields.</p>
+              <div class="form-grid two">
+                <label>HR Form Title
+                  <input id="cfg-hr-form-title" type="text" placeholder="HR-IT Lifecycle Request Form">
+                </label>
+                <label>Employee Name Field Label
+                  <input id="cfg-lbl-hr-name" type="text" placeholder="Employee Full Name">
+                </label>
+              </div>
+              <div class="form-grid two">
+                <label>HR Form Subtitle / Instructions
+                  <input id="cfg-hr-form-desc" type="text" placeholder="Submit employee Onboarding, Transfer, Department Change, Resignation, or Termination requests for IT.">
+                </label>
+                <label>Access / Hardware Notes Field Label
+                  <input id="cfg-lbl-hr-systems" type="text" placeholder="Systems, Hardware & Access Notes">
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <label class="toggle-item"><input type="checkbox" id="cfg-hr-show-email"> Show Employee Work Email field</label>
+                <label class="toggle-item"><input type="checkbox" id="cfg-hr-show-title"> Show Job Title / Role field</label>
+                <label class="toggle-item"><input type="checkbox" id="cfg-hr-show-manager"> Show Line Manager field</label>
+                <label class="toggle-item"><input type="checkbox" id="cfg-hr-show-systems"> Show Systems &amp; Hardware Notes field</label>
+              </div>
+
+              <div style="margin-top:14px;">
+                <label style="margin-bottom:6px;">HR Lifecycle Actions</label>
+                <div class="chip-list" id="chips-hr_actions"></div>
+                <div class="add-option-row">
+                  <input type="text" id="add-hr_actions-input" placeholder="e.g. Promotion, Contract Extension, Secondment">
+                  <button type="button" class="btn btn-emerald" data-add-list="hr_actions">+ Add Action</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-card full">
+              <h3>Client Portal Banner &amp; Hero Text</h3>
+              <p>Customize the top announcement pill and welcome description shown on the Client Portal.</p>
               <div class="form-grid two">
                 <label>Top Status Pill
                   <input id="cfg-serving" type="text" placeholder="Now serving — calm support, clear next steps">
@@ -966,11 +1462,11 @@
 
             <div class="settings-card">
               <h3>Departments</h3>
-              <p>Add or remove departments shown in the "Tell us what you need" form.</p>
+              <p>Add or remove departments shown in Client &amp; HR forms.</p>
               <div class="chip-list" id="chips-departments"></div>
               <div class="add-option-row">
                 <input type="text" id="add-departments-input" placeholder="e.g. IT Security, Legal, Branch Ops">
-                <button type="button" class="small-btn emerald" data-add-list="departments">+ Add</button>
+                <button type="button" class="btn btn-emerald" data-add-list="departments">+ Add</button>
               </div>
             </div>
 
@@ -980,7 +1476,7 @@
               <div class="chip-list" id="chips-categories"></div>
               <div class="add-option-row">
                 <input type="text" id="add-categories-input" placeholder="e.g. VPN / Remote Access">
-                <button type="button" class="small-btn emerald" data-add-list="categories">+ Add</button>
+                <button type="button" class="btn btn-emerald" data-add-list="categories">+ Add</button>
               </div>
             </div>
 
@@ -990,7 +1486,7 @@
               <div class="chip-list" id="chips-locations"></div>
               <div class="add-option-row">
                 <input type="text" id="add-locations-input" placeholder="e.g. POM HQ, Madang, Mt Hagen">
-                <button type="button" class="small-btn emerald" data-add-list="locations">+ Add</button>
+                <button type="button" class="btn btn-emerald" data-add-list="locations">+ Add</button>
               </div>
             </div>
 
@@ -1000,14 +1496,14 @@
               <div class="chip-list" id="chips-priorities"></div>
               <div class="add-option-row">
                 <input type="text" id="add-priorities-input" placeholder="e.g. Urgent">
-                <button type="button" class="small-btn emerald" data-add-list="priorities">+ Add</button>
+                <button type="button" class="btn btn-emerald" data-add-list="priorities">+ Add</button>
               </div>
             </div>
           </div>
 
           <div style="margin-top:18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-            <button type="button" class="small-btn emerald" id="save-portal-settings-btn">Save Form &amp; Portal Settings</button>
-            <button type="button" class="small-btn" id="reset-portal-settings-btn">Reset to Defaults</button>
+            <button type="button" class="btn btn-emerald" id="save-portal-settings-btn">Save All Portal &amp; Form Changes</button>
+            <button type="button" class="btn" id="reset-portal-settings-btn">Reset to Defaults</button>
             <span id="settings-save-msg" class="form-message" style="margin:0;" role="status" aria-live="polite"></span>
           </div>
         </div>
@@ -1015,7 +1511,7 @@
     </section>
   </div>
 
-  <!-- PUBLIC TICKETING PORTAL (Hidden automatically when staff signs in) -->
+  <!-- CLIENT PORTAL / PUBLIC VIEW -->
   <main id="public-view">
     <section class="hero" id="top">
       <div class="hero-inner">
@@ -1025,7 +1521,7 @@
           <p id="hero-subtitle-text">Tell us what's going on and our IT team takes it from here — with a clear owner, a real timeline, and a number you can check anytime.</p>
         </div>
         <aside class="before-card">
-          <div class="queue-line"><span>Support queue</span><strong id="queue-count">Ready</strong></div>
+          <div class="queue-line"><span>Support queue</span><strong class="tabular-nums" id="queue-count">Ready</strong></div>
           <div class="card-rule"></div>
           <h3>Before you submit</h3>
           <ol>
@@ -1050,56 +1546,26 @@
           </div>
           <div class="form-grid two">
             <label>Department
-              <select name="department" id="form-department">
-                <option>Frontdesk</option>
-                <option>Sales</option>
-                <option>Ops</option>
-                <option>Collections</option>
-                <option>Finance</option>
-                <option>HR</option>
-                <option>ARC</option>
-                <option>Other</option>
-              </select>
+              <select name="department" id="form-department"></select>
             </label>
             <label>Location
-              <select name="location" id="form-location">
-                <option>Level 1</option>
-                <option>Level 2</option>
-                <option>Level 3</option>
-                <option>Remote</option>
-                <option>Bldg. 2</option>
-                <option>Lae</option>
-                <option>Kokopo</option>
-              </select>
+              <select name="location" id="form-location"></select>
             </label>
           </div>
           <div class="form-grid two">
             <label>Support category
-              <select name="category" id="form-category">
-                <option>Hardware</option>
-                <option>Software</option>
-                <option>Network</option>
-                <option>Email</option>
-                <option>Printer &amp; Consumables</option>
-                <option>Telephone</option>
-                <option>Finpower</option>
-                <option>Accounts &amp; access</option>
-                <option>Other IT support</option>
-              </select>
+              <select name="category" id="form-category"></select>
             </label>
             <label>Priority
-              <select name="priority" id="form-priority">
-                <option>Normal</option>
-                <option>Critical</option>
-                <option>High</option>
-                <option>Low</option>
-              </select>
+              <select name="priority" id="form-priority"></select>
             </label>
           </div>
           <label>Subject<input required name="subject" placeholder="Briefly describe the issue"></label>
           <label>Business impact<textarea required minlength="15" name="description" placeholder="What happened, who is affected, and what work is blocked?"></textarea></label>
           <p class="privacy-note">Your details are used only to manage and resolve this ticket.</p>
-          <button class="submit-button" type="submit">Submit request <span>↗</span></button>
+          <button class="submit-button" id="client-submit-btn" type="submit">
+            <span id="client-submit-text">Submit request</span><span>↗</span>
+          </button>
           <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -1111,7 +1577,7 @@
           <form id="lookup-form">
             <div class="lookup-row">
               <input required name="reference" placeholder="e.g. KML-ABC123">
-              <button class="lookup-button" type="submit" aria-label="Look up status">⌕</button>
+              <button class="lookup-button" id="lookup-submit-btn" type="submit" aria-label="Look up status">⌕</button>
             </div>
             <label class="lookup-email">Work email<input required type="email" name="email" placeholder="you@company.com"></label>
             <div id="lookup-message" class="form-message" role="status" aria-live="polite"></div>
@@ -1131,16 +1597,16 @@
 
   <footer>KML IT Service Desk. Clear ownership, calm resolution.</footer>
 
-  <!-- TEAM SIGN-IN DIALOG -->
+  <!-- DEDICATED SIGN-IN DIALOG -->
   <dialog id="signin-dialog">
     <button type="button" class="dialog-close" id="signin-close" aria-label="Close">×</button>
-    <h2>Team sign-in</h2>
-    <p>Sign in with your Supabase IT staff account.</p>
+    <h2 id="signin-title">IT Signin</h2>
+    <p id="signin-desc">Sign in to open the IT Portal only.</p>
     <form id="signin-form">
       <label>Work email<input required type="email" name="email" placeholder="support@company.com"></label>
       <label>Password<input required type="password" name="password" placeholder="••••••••"></label>
       <label class="check"><input type="checkbox" name="remember"> Stay signed in</label>
-      <button class="submit-button" type="submit">Sign in <span>↗</span></button>
+      <button class="submit-button" id="signin-submit-btn" type="submit"><span>Sign in</span><span>↗</span></button>
       <div id="signin-message" class="form-message" role="status" aria-live="polite"></div>
     </form>
   </dialog>
@@ -1182,10 +1648,74 @@
       </label>
       <div id="detail-message" class="form-message" role="status" aria-live="polite"></div>
       <div class="detail-footer">
-        <button type="button" class="small-btn danger" id="detail-delete-btn">Delete Ticket</button>
+        <button type="button" class="btn btn-danger" id="detail-delete-btn">Delete Ticket</button>
         <div class="detail-footer-right">
-          <button type="button" class="small-btn" id="detail-cancel">Close</button>
-          <button type="submit" class="small-btn emerald">Save Changes</button>
+          <button type="button" class="btn" id="detail-cancel">Close</button>
+          <button type="submit" class="btn btn-emerald" id="detail-save-btn">Save Changes</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- HR-IT REQUEST EDIT DIALOG -->
+  <dialog id="hr-edit-dialog" class="detail-dialog">
+    <button type="button" class="dialog-close" id="hr-edit-close" aria-label="Close">×</button>
+    <h2 id="hr-edit-title">Edit HR-IT Request</h2>
+    <p id="hr-edit-subtitle">Update employee lifecycle details, status, or delete the entry.</p>
+    <form id="hr-edit-form" class="detail-controls">
+      <div class="form-grid two">
+        <label>Lifecycle Action
+          <select id="edit-hr-action" name="action_type" required></select>
+        </label>
+        <label>Status
+          <select id="edit-hr-status" name="status">
+            <option value="Pending IT">Pending IT</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-grid two">
+        <label>Employee Full Name
+          <input type="text" id="edit-hr-name" name="employee_name" required>
+        </label>
+        <label>Effective Date
+          <input type="date" id="edit-hr-date" name="effective_date" required>
+        </label>
+      </div>
+      <div class="form-grid two">
+        <label>Current Department
+          <select id="edit-hr-curr-dept" name="current_department"></select>
+        </label>
+        <label>Target / New Department
+          <select id="edit-hr-new-dept" name="new_department"></select>
+        </label>
+      </div>
+      <div class="form-grid two">
+        <label>Current Location
+          <select id="edit-hr-curr-loc" name="current_location"></select>
+        </label>
+        <label>Target / New Location
+          <select id="edit-hr-new-loc" name="new_location"></select>
+        </label>
+      </div>
+      <div class="form-grid two">
+        <label>Job Title / Role
+          <input type="text" id="edit-hr-title" name="job_title">
+        </label>
+        <label>Employee Work Email
+          <input type="email" id="edit-hr-email" name="employee_email">
+        </label>
+      </div>
+      <label>Systems, Hardware &amp; Access Notes
+        <textarea id="edit-hr-systems" name="systems_needed"></textarea>
+      </label>
+      <div id="hr-edit-message" class="form-message" role="status" aria-live="polite"></div>
+      <div class="detail-footer">
+        <button type="button" class="btn btn-danger" id="hr-edit-delete-btn">Delete Request</button>
+        <div class="detail-footer-right">
+          <button type="button" class="btn" id="hr-edit-cancel">Cancel</button>
+          <button type="submit" class="btn btn-emerald" id="hr-edit-save-btn">Update HR Request</button>
         </div>
       </div>
     </form>
@@ -1201,6 +1731,43 @@
     const DEFAULT_PORTAL_SETTINGS = {
       serving_badge: "Now serving — calm support, clear next steps",
       hero_subtitle: "Tell us what's going on and our IT team takes it from here — with a clear owner, a real timeline, and a number you can check anytime.",
+      portal_badge: "IT1 ADMIN · FULL PORTAL ACCESS",
+      portal_heading: "IT Service Desk Command Center",
+      operator_override: "",
+      role_tag: "IT1 ADMIN",
+      btn_nav_it_label: "IT Portal",
+      btn_nav_it_title: "Switch to IT Service Desk tickets and queue",
+      btn_nav_it_enabled: true,
+      btn_nav_hr_label: "HR Portal",
+      btn_nav_hr_title: "Switch to HR-IT Employee Lifecycle Portal",
+      btn_nav_hr_enabled: true,
+      btn_nav_edit_label: "Edit Portals & Forms",
+      btn_nav_edit_title: "Customize portals, forms, fields, and button controls",
+      btn_nav_edit_enabled: true,
+      btn_nav_preview_label: "Preview Client Portal",
+      btn_nav_preview_title: "Open live Client Support portal view",
+      btn_nav_preview_enabled: true,
+      btn_hr_submit_label: "Submit HR-IT Request",
+      btn_hr_submit_title: "Submit employee lifecycle request",
+      btn_hr_submit_enabled: true,
+      btn_client_submit_label: "Submit request",
+      btn_client_submit_title: "Submit IT support ticket",
+      btn_client_submit_enabled: true,
+      btn_export_label: "↓ Export CSV",
+      btn_export_title: "Download filtered tickets as CSV",
+      btn_export_enabled: true,
+      btn_refresh_label: "↻ Refresh",
+      btn_refresh_title: "Sync latest records",
+      btn_refresh_enabled: true,
+      hr_form_title: "HR-IT Lifecycle Request Form",
+      hr_form_desc: "Submit employee Onboarding, Transfer, Department Change, Resignation, or Termination requests for IT.",
+      hr_name_label: "Employee Full Name",
+      hr_systems_label: "Systems, Hardware & Access Notes",
+      hr_show_email: true,
+      hr_show_title: true,
+      hr_show_manager: true,
+      hr_show_systems: true,
+      hr_actions: ["Onboarding", "Transfer", "Department Change", "Resignation", "Termination"],
       departments: ["Frontdesk", "Sales", "Ops", "Collections", "Finance", "HR", "ARC", "Other"],
       locations: ["Level 1", "Level 2", "Level 3", "Remote", "Bldg. 2", "Lae", "Kokopo"],
       categories: ["Hardware", "Software", "Network", "Email", "Printer & Consumables", "Telephone", "Finpower", "Accounts & access", "Other IT support"],
@@ -1222,6 +1789,7 @@
     const publicView = document.querySelector("#public-view");
     const staffShell = document.querySelector("#staff-shell");
     const jumpTrackBtn = document.querySelector("#jump-track");
+    const hrSigninBtn = document.querySelector("#hr-signin-btn");
     const teamSigninBtn = document.querySelector("#team-signin");
 
     const form = document.querySelector("#ticket-form");
@@ -1230,10 +1798,23 @@
     const lookupMsg = document.querySelector("#lookup-message");
     const result = document.querySelector("#ticket-result");
     const signinDialog = document.querySelector("#signin-dialog");
+    const signinTitle = document.querySelector("#signin-title");
+    const signinDesc = document.querySelector("#signin-desc");
     const signinForm = document.querySelector("#signin-form");
     const signinMsg = document.querySelector("#signin-message");
 
+    const portalBanner = document.querySelector("#portal-banner");
+    const portalBadge = document.querySelector("#portal-badge");
+    const dashboardHeading = document.querySelector("#dashboard-heading");
     const staffUserLabel = document.querySelector("#staff-user-label");
+    const it1SwitcherBar = document.querySelector("#it1-switcher-bar");
+    const it1BtnItPortal = document.querySelector("#it1-btn-it-portal");
+    const it1BtnHrPortal = document.querySelector("#it1-btn-hr-portal");
+    const it1BtnEditClient = document.querySelector("#it1-btn-edit-client");
+    const it1BtnViewClient = document.querySelector("#it1-btn-view-client");
+    const dashTabs = document.querySelector("#dash-tabs");
+    const tabOverviewBtn = document.querySelector("#tab-overview-btn");
+
     const staffSearch = document.querySelector("#staff-search");
     const staffStatusFilter = document.querySelector("#staff-status-filter");
     const staffPriorityFilter = document.querySelector("#staff-priority-filter");
@@ -1245,6 +1826,14 @@
     const refreshTicketsBtn = document.querySelector("#refresh-tickets-btn");
     const exportCsvBtn = document.querySelector("#export-csv-btn");
     const staffSignoutBtn = document.querySelector("#staff-signout-btn");
+
+    const hrActionSelect = document.querySelector("#hr-action-type");
+    const hrActionHint = document.querySelector("#hr-action-hint");
+    const hrForm = document.querySelector("#hrit-form");
+    const hrFormMsg = document.querySelector("#hrit-form-msg");
+    const hrTableMsg = document.querySelector("#hr-table-msg");
+    const hrTableBody = document.querySelector("#hrit-table-body");
+    const refreshHrBtn = document.querySelector("#refresh-hrit-btn");
 
     const detailDialog = document.querySelector("#detail-dialog");
     const detailTitle = document.querySelector("#detail-title");
@@ -1259,53 +1848,193 @@
     const detailMsg = document.querySelector("#detail-message");
     const detailDeleteBtn = document.querySelector("#detail-delete-btn");
 
+    const hrEditDialog = document.querySelector("#hr-edit-dialog");
+    const hrEditTitle = document.querySelector("#hr-edit-title");
+    const hrEditForm = document.querySelector("#hr-edit-form");
+    const hrEditMsg = document.querySelector("#hr-edit-message");
+    const hrEditDeleteBtn = document.querySelector("#hr-edit-delete-btn");
+
     let cachedTickets = [];
+    let cachedHrRequests = [];
     let activeDetailRef = null;
-    let currentUserEmail = "";
+    let activeHrEditRef = null;
+    let currentUser = null;
+    let currentRole = "staff";
+    let isIt1Admin = false;
+    let activePortalMode = "it";
     let activePreset = "ALL";
+    let signinMode = "it";
+
+    const HR_ACTION_HINTS = {
+      Onboarding: "<strong>Onboarding:</strong> Prepare account, email, workstation/device, VPN/network access, and required apps.",
+      Transfer: "<strong>Transfer:</strong> Update site/location routing, local printer/share permissions, and asset tracking.",
+      "Department Change": "<strong>Department Change:</strong> Adjust shared folder access, distribution lists, and role-based app permissions.",
+      Resignation: "<strong>Resignation:</strong> Schedule account disablement, email forwarding/archiving, and hardware return checklist.",
+      Termination: "<strong>Termination:</strong> Immediate or scheduled access revocation, session sign-out, account lock, and asset recovery."
+    };
+
+    async function runGuardedAction(buttonEl, task) {
+      if (buttonEl) {
+        if (buttonEl.dataset.busy === "1") return;
+        buttonEl.dataset.busy = "1";
+        buttonEl.disabled = true;
+      }
+      try {
+        return await task();
+      } finally {
+        if (buttonEl) {
+          delete buttonEl.dataset.busy;
+          applyButtonConfigurations();
+          if (!buttonEl.dataset.forceDisabled) {
+            const isHrSubmit = buttonEl.id === "hr-submit-btn";
+            const isClientSubmit = buttonEl.id === "client-submit-btn";
+            if (isHrSubmit) buttonEl.disabled = !portalSettings.btn_hr_submit_enabled;
+            else if (isClientSubmit) buttonEl.disabled = !portalSettings.btn_client_submit_enabled;
+            else buttonEl.disabled = false;
+          }
+        }
+      }
+    }
+
+    function wireDialogBackdropClose(dialogEl, onClose) {
+      dialogEl.addEventListener("click", (event) => {
+        if (event.target === dialogEl) onClose();
+      });
+      dialogEl.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        onClose();
+      });
+    }
 
     jumpTrackBtn.addEventListener("click", () => {
       document.querySelector("#track").scrollIntoView({ behavior: "smooth" });
     });
 
-    function openTeamSignin(event) {
+    function openTeamSignin(event, mode = "it") {
       if (event) event.preventDefault();
       if (!staffShell.hidden) {
         staffShell.scrollIntoView({ behavior: "smooth" });
         return;
       }
+      signinMode = mode === "hr" ? "hr" : "it";
+      signinTitle.textContent = signinMode === "hr" ? "HR sign-in" : "IT Signin";
+      signinDesc.textContent = signinMode === "hr" ? "Sign in to open the HR Portal only." : "Sign in to open the IT Portal only.";
       signinMsg.textContent = "";
-      if (!signinDialog) return;
       if (typeof signinDialog.showModal === "function") signinDialog.showModal();
       else signinDialog.setAttribute("open", "");
     }
 
     function closeTeamSignin() {
-      if (!signinDialog) return;
       if (typeof signinDialog.close === "function") signinDialog.close();
       else signinDialog.removeAttribute("open");
     }
 
     function closeDetailDialog() {
       activeDetailRef = null;
-      if (!detailDialog) return;
       if (typeof detailDialog.close === "function") detailDialog.close();
       else detailDialog.removeAttribute("open");
+    }
+
+    function closeHrEditDialog() {
+      activeHrEditRef = null;
+      if (typeof hrEditDialog.close === "function") hrEditDialog.close();
+      else hrEditDialog.removeAttribute("open");
     }
 
     document.querySelector("#signin-close").addEventListener("click", closeTeamSignin);
     document.querySelector("#detail-close").addEventListener("click", closeDetailDialog);
     document.querySelector("#detail-cancel").addEventListener("click", closeDetailDialog);
+    document.querySelector("#hr-edit-close").addEventListener("click", closeHrEditDialog);
+    document.querySelector("#hr-edit-cancel").addEventListener("click", closeHrEditDialog);
+
+    wireDialogBackdropClose(signinDialog, closeTeamSignin);
+    wireDialogBackdropClose(detailDialog, closeDetailDialog);
+    wireDialogBackdropClose(hrEditDialog, closeHrEditDialog);
+
+    function detectIt1Admin(user) {
+      const email = String(user?.email || "").toLowerCase();
+      return email.includes("it1") || email.startsWith("it1@") || email.includes("it1.");
+    }
+
+    function updateIt1SwitcherActive(activeKey) {
+      it1BtnItPortal.classList.toggle("active", activeKey === "it");
+      it1BtnHrPortal.classList.toggle("active", activeKey === "hr");
+      it1BtnEditClient.classList.toggle("active", activeKey === "client_edit");
+      it1BtnViewClient.classList.toggle("active", activeKey === "client_preview");
+    }
+
+    function switchDashboardTab(tab) {
+      if (activePortalMode === "hr") {
+        document.querySelector("#tab-overview").hidden = true;
+        document.querySelector("#tab-settings").hidden = true;
+        document.querySelector("#tab-hrit").hidden = false;
+        if (isIt1Admin) updateIt1SwitcherActive("hr");
+        loadHrRequests();
+        return;
+      }
+
+      const canEditPortal = currentRole === "admin" || isIt1Admin;
+      if (tab === "settings" && !canEditPortal) tab = "overview";
+
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        const isActive = b.dataset.tab === tab;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-selected", String(isActive));
+      });
+      document.querySelector("#tab-overview").hidden = tab !== "overview";
+      document.querySelector("#tab-hrit").hidden = true;
+      document.querySelector("#tab-settings").hidden = tab !== "settings";
+
+      if (isIt1Admin) {
+        updateIt1SwitcherActive(tab === "settings" ? "client_edit" : "it");
+      }
+      if (tab === "settings" && canEditPortal) {
+        renderSettingsEditor();
+      }
+    }
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        document.querySelector("#tab-overview").hidden = tab !== "overview";
-        document.querySelector("#tab-settings").hidden = tab !== "settings";
-        if (tab === "settings") renderSettingsEditor();
+        activePortalMode = "it";
+        publicView.hidden = true;
+        staffShell.hidden = false;
+        applyPortalPermissions();
+        switchDashboardTab(btn.dataset.tab);
       });
+    });
+
+    it1BtnItPortal.addEventListener("click", async () => {
+      activePortalMode = "it";
+      publicView.hidden = true;
+      staffShell.hidden = false;
+      applyPortalPermissions();
+      switchDashboardTab("overview");
+      await loadStaffTickets();
+    });
+
+    it1BtnHrPortal.addEventListener("click", async () => {
+      activePortalMode = "hr";
+      publicView.hidden = true;
+      staffShell.hidden = false;
+      applyPortalPermissions();
+      switchDashboardTab("hrit");
+      await loadHrRequests();
+    });
+
+    it1BtnEditClient.addEventListener("click", () => {
+      activePortalMode = "it";
+      publicView.hidden = true;
+      staffShell.hidden = false;
+      applyPortalPermissions();
+      switchDashboardTab("settings");
+    });
+
+    it1BtnViewClient.addEventListener("click", () => {
+      activePortalMode = "client_preview";
+      publicView.hidden = false;
+      staffShell.hidden = true;
+      updateIt1SwitcherActive("client_preview");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     document.querySelector("#quick-pills").addEventListener("click", (event) => {
@@ -1317,51 +2046,186 @@
       renderStaffTickets();
     });
 
-    function syncStaffUI(session) {
-      const user = session?.user || null;
-      if (user) {
-        currentUserEmail = user.email || "";
-        staffShell.hidden = false;
-        publicView.hidden = true;
-        jumpTrackBtn.hidden = true;
-        staffUserLabel.textContent = `Operator: ${currentUserEmail || "staff"} · Supabase Connected`;
-        teamSigninBtn.textContent = "Command Center";
-        loadStaffTickets();
-      } else {
-        currentUserEmail = "";
-        staffShell.hidden = true;
-        publicView.hidden = false;
-        jumpTrackBtn.hidden = false;
-        cachedTickets = [];
-        const qc = document.querySelector("#queue-count");
-        if (qc) qc.textContent = "Ready";
-        teamSigninBtn.textContent = "Team sign-in";
+    async function resolveUserRole(user) {
+      if (!user || !sbClient) return "staff";
+      const { data, error } = await sbClient
+        .from("staff_roles")
+        .select("role")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (!error && data?.role) return data.role;
+      const email = String(user.email || "").toLowerCase();
+      if (email.includes("it1")) return "admin";
+      if (email.includes("hr")) return "hr";
+      return "staff";
+    }
+
+    function applyButtonConfigurations() {
+      const setNavButton = (btnEl, labelKey, titleKey, enabledKey, fallbackLabel) => {
+        if (!btnEl) return;
+        const labelEl = btnEl.querySelector(".btn-label");
+        if (labelEl) labelEl.textContent = portalSettings[labelKey] || fallbackLabel;
+        btnEl.title = portalSettings[titleKey] || "";
+        btnEl.hidden = !portalSettings[enabledKey];
+      };
+
+      setNavButton(it1BtnItPortal, "btn_nav_it_label", "btn_nav_it_title", "btn_nav_it_enabled", DEFAULT_PORTAL_SETTINGS.btn_nav_it_label);
+      setNavButton(it1BtnHrPortal, "btn_nav_hr_label", "btn_nav_hr_title", "btn_nav_hr_enabled", DEFAULT_PORTAL_SETTINGS.btn_nav_hr_label);
+      setNavButton(it1BtnEditClient, "btn_nav_edit_label", "btn_nav_edit_title", "btn_nav_edit_enabled", DEFAULT_PORTAL_SETTINGS.btn_nav_edit_label);
+      setNavButton(it1BtnViewClient, "btn_nav_preview_label", "btn_nav_preview_title", "btn_nav_preview_enabled", DEFAULT_PORTAL_SETTINGS.btn_nav_preview_label);
+
+      const hrBtn = document.querySelector("#hr-submit-btn");
+      const hrText = document.querySelector("#hr-submit-text");
+      if (hrBtn && hrText) {
+        hrText.textContent = portalSettings.btn_hr_submit_label || DEFAULT_PORTAL_SETTINGS.btn_hr_submit_label;
+        hrBtn.title = portalSettings.btn_hr_submit_title || "";
+        if (!hrBtn.dataset.busy) hrBtn.disabled = !portalSettings.btn_hr_submit_enabled;
+      }
+
+      const clientBtn = document.querySelector("#client-submit-btn");
+      const clientText = document.querySelector("#client-submit-text");
+      if (clientBtn && clientText) {
+        clientText.textContent = portalSettings.btn_client_submit_label || DEFAULT_PORTAL_SETTINGS.btn_client_submit_label;
+        clientBtn.title = portalSettings.btn_client_submit_title || "";
+        if (!clientBtn.dataset.busy) clientBtn.disabled = !portalSettings.btn_client_submit_enabled;
+      }
+
+      if (exportCsvBtn) {
+        exportCsvBtn.textContent = portalSettings.btn_export_label || DEFAULT_PORTAL_SETTINGS.btn_export_label;
+        exportCsvBtn.title = portalSettings.btn_export_title || "";
+        exportCsvBtn.hidden = activePortalMode === "hr" || !portalSettings.btn_export_enabled;
+      }
+
+      if (refreshTicketsBtn) {
+        refreshTicketsBtn.textContent = portalSettings.btn_refresh_label || DEFAULT_PORTAL_SETTINGS.btn_refresh_label;
+        refreshTicketsBtn.title = portalSettings.btn_refresh_title || "";
+        refreshTicketsBtn.hidden = !portalSettings.btn_refresh_enabled;
       }
     }
 
-    /* Portal & Form Settings Loader + Editor */
-    async function loadPortalSettings() {
-      if (!sbClient) {
-        applyPortalSettingsToPublicForm();
-        return;
-      }
-      const { data, error } = await sbClient
-        .from("portal_settings")
-        .select("*")
-        .eq("id", 1)
-        .maybeSingle();
+    function applyPortalPermissions() {
+      const isHrPortal = activePortalMode === "hr";
+      const canEditPortal = !isHrPortal && (currentRole === "admin" || isIt1Admin);
+      const canDeleteTickets = !isHrPortal && (currentRole === "admin" || isIt1Admin);
 
-      if (!error && data) {
-        portalSettings = {
-          serving_badge: data.serving_badge || DEFAULT_PORTAL_SETTINGS.serving_badge,
-          hero_subtitle: data.hero_subtitle || DEFAULT_PORTAL_SETTINGS.hero_subtitle,
-          departments: Array.isArray(data.departments) && data.departments.length ? data.departments : [...DEFAULT_PORTAL_SETTINGS.departments],
-          locations: Array.isArray(data.locations) && data.locations.length ? data.locations : [...DEFAULT_PORTAL_SETTINGS.locations],
-          categories: Array.isArray(data.categories) && data.categories.length ? data.categories : [...DEFAULT_PORTAL_SETTINGS.categories],
-          priorities: Array.isArray(data.priorities) && data.priorities.length ? data.priorities : [...DEFAULT_PORTAL_SETTINGS.priorities]
-        };
+      it1SwitcherBar.hidden = !isIt1Admin;
+      portalBanner.classList.toggle("hr-theme", isHrPortal);
+      detailDeleteBtn.hidden = !canDeleteTickets;
+
+      const operatorText = (portalSettings.operator_override || "").trim() || currentUser?.email || "user";
+
+      if (isHrPortal) {
+        portalBadge.textContent = isIt1Admin
+          ? (portalSettings.portal_badge || "IT1 ADMIN · FULL PORTAL ACCESS")
+          : "HR Portal · Edit & Manage";
+        dashboardHeading.textContent = isIt1Admin
+          ? (portalSettings.portal_heading || "HR Portal · Employee Lifecycle")
+          : "HR Portal · Employee Lifecycle";
+        dashTabs.hidden = true;
+        switchDashboardTab("hrit");
+      } else {
+        portalBadge.textContent = isIt1Admin
+          ? (portalSettings.portal_badge || "IT1 ADMIN · FULL PORTAL ACCESS")
+          : (currentRole === "admin" ? "IT Portal Only · Admin" : "IT Portal Only · Staff");
+        dashboardHeading.textContent = isIt1Admin
+          ? (portalSettings.portal_heading || "IT Service Desk Command Center")
+          : (canEditPortal ? "IT Service Desk Command Center" : "IT Support Queue");
+        dashTabs.hidden = false;
+        tabOverviewBtn.hidden = false;
+        switchDashboardTab("overview");
       }
+
+      applyButtonConfigurations();
+
+      const roleLabel = isIt1Admin
+        ? ((portalSettings.role_tag || "").trim() || "IT1 ADMIN")
+        : (isHrPortal ? "hr portal" : currentRole);
+      const roleBadgeClass = canEditPortal ? "admin" : (isHrPortal ? "hr" : "");
+      staffUserLabel.innerHTML =
+        `Operator: <strong>${escapeHtml(operatorText)}</strong>` +
+        `<span class="role-tag ${roleBadgeClass}">${escapeHtml(roleLabel)}</span>`;
+    }
+
+    async function syncStaffUI(session, requestedMode = null) {
+      const user = session?.user || null;
+      if (user) {
+        currentUser = user;
+        currentRole = await resolveUserRole(user);
+        isIt1Admin = detectIt1Admin(user);
+
+        if (requestedMode === "hr" || requestedMode === "it") {
+          activePortalMode = requestedMode;
+        } else {
+          activePortalMode = currentRole === "hr" ? "hr" : "it";
+        }
+
+        staffShell.hidden = false;
+        publicView.hidden = true;
+        jumpTrackBtn.hidden = true;
+        hrSigninBtn.hidden = true;
+        teamSigninBtn.textContent = isIt1Admin
+          ? "IT1 Admin"
+          : (activePortalMode === "hr" ? "HR Portal" : "IT Portal");
+
+        applyPortalPermissions();
+        applyHrFormCustomization();
+        populateHrFormSelects();
+        if (activePortalMode === "it") {
+          await loadStaffTickets();
+        } else {
+          await loadHrRequests();
+        }
+      } else {
+        currentUser = null;
+        currentRole = "staff";
+        isIt1Admin = false;
+        activePortalMode = "it";
+        it1SwitcherBar.hidden = true;
+        staffShell.hidden = true;
+        publicView.hidden = false;
+        jumpTrackBtn.hidden = false;
+        hrSigninBtn.hidden = false;
+        cachedTickets = [];
+        cachedHrRequests = [];
+        const qc = document.querySelector("#queue-count");
+        if (qc) qc.textContent = "Ready";
+        teamSigninBtn.textContent = "IT Signin";
+      }
+    }
+
+    async function loadPortalSettings() {
+      try {
+        const localSaved = localStorage.getItem("kml_it1_portal_settings");
+        if (localSaved) {
+          portalSettings = { ...DEFAULT_PORTAL_SETTINGS, ...JSON.parse(localSaved) };
+        }
+      } catch (_e) {}
+
+      if (sbClient) {
+        const { data, error } = await sbClient
+          .from("portal_settings")
+          .select("*")
+          .eq("id", 1)
+          .maybeSingle();
+
+        if (!error && data) {
+          portalSettings = {
+            ...portalSettings,
+            serving_badge: data.serving_badge || portalSettings.serving_badge,
+            hero_subtitle: data.hero_subtitle || portalSettings.hero_subtitle,
+            departments: Array.isArray(data.departments) && data.departments.length ? data.departments : portalSettings.departments,
+            locations: Array.isArray(data.locations) && data.locations.length ? data.locations : portalSettings.locations,
+            categories: Array.isArray(data.categories) && data.categories.length ? data.categories : portalSettings.categories,
+            priorities: Array.isArray(data.priorities) && data.priorities.length ? data.priorities : portalSettings.priorities
+          };
+        }
+      }
+
       applyPortalSettingsToPublicForm();
+      applyHrFormCustomization();
+      populateHrFormSelects();
+      applyButtonConfigurations();
     }
 
     function applyPortalSettingsToPublicForm() {
@@ -1376,16 +2240,108 @@
       fillSelectOptions("#form-priority", portalSettings.priorities);
     }
 
+    function applyHrFormCustomization() {
+      document.querySelector("#hr-form-heading").textContent = portalSettings.hr_form_title || DEFAULT_PORTAL_SETTINGS.hr_form_title;
+      document.querySelector("#hr-form-desc").textContent = portalSettings.hr_form_desc || DEFAULT_PORTAL_SETTINGS.hr_form_desc;
+
+      const nameLabel = document.querySelector("#lbl-hr-name");
+      if (nameLabel && nameLabel.firstChild) {
+        nameLabel.firstChild.nodeValue = (portalSettings.hr_name_label || DEFAULT_PORTAL_SETTINGS.hr_name_label) + "\n                    ";
+      }
+      const sysLabel = document.querySelector("#lbl-hr-systems");
+      if (sysLabel && sysLabel.firstChild) {
+        sysLabel.firstChild.nodeValue = (portalSettings.hr_systems_label || DEFAULT_PORTAL_SETTINGS.hr_systems_label) + "\n                  ";
+      }
+
+      document.querySelector("#lbl-hr-email").hidden = !portalSettings.hr_show_email;
+      document.querySelector("#lbl-hr-title").hidden = !portalSettings.hr_show_title;
+      document.querySelector("#lbl-hr-manager").hidden = !portalSettings.hr_show_manager;
+      document.querySelector("#lbl-hr-systems").hidden = !portalSettings.hr_show_systems;
+
+      const actions = Array.isArray(portalSettings.hr_actions) && portalSettings.hr_actions.length
+        ? portalSettings.hr_actions
+        : DEFAULT_PORTAL_SETTINGS.hr_actions;
+
+      fillSelectOptions("#hr-action-type", actions);
+      fillSelectOptions("#edit-hr-action", actions);
+      const selectedAction = hrActionSelect.value;
+      hrActionHint.innerHTML = HR_ACTION_HINTS[selectedAction] ||
+        `<strong>${escapeHtml(selectedAction)}:</strong> Process HR-IT lifecycle request and update access/records as needed.`;
+      applyButtonConfigurations();
+    }
+
+    function populateHrFormSelects() {
+      fillSelectOptions("#hr-curr-dept", portalSettings.departments);
+      fillSelectOptions("#hr-new-dept", portalSettings.departments);
+      fillSelectOptions("#hr-curr-loc", portalSettings.locations);
+      fillSelectOptions("#hr-new-loc", portalSettings.locations);
+      fillSelectOptions("#edit-hr-curr-dept", portalSettings.departments);
+      fillSelectOptions("#edit-hr-new-dept", portalSettings.departments);
+      fillSelectOptions("#edit-hr-curr-loc", portalSettings.locations);
+      fillSelectOptions("#edit-hr-new-loc", portalSettings.locations);
+    }
+
     function fillSelectOptions(selector, list) {
       const select = document.querySelector(selector);
       if (!select) return;
+      const prev = select.value;
       select.innerHTML = list.map((item) => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`).join("");
+      if (prev && list.includes(prev)) select.value = prev;
     }
 
     function renderSettingsEditor() {
+      if ((currentRole !== "admin" && !isIt1Admin) || activePortalMode === "hr") return;
+      document.querySelector("#cfg-portal-badge").value = portalSettings.portal_badge ?? DEFAULT_PORTAL_SETTINGS.portal_badge;
+      document.querySelector("#cfg-portal-heading").value = portalSettings.portal_heading ?? DEFAULT_PORTAL_SETTINGS.portal_heading;
+      document.querySelector("#cfg-operator-override").value = portalSettings.operator_override ?? "";
+      document.querySelector("#cfg-role-tag").value = portalSettings.role_tag ?? DEFAULT_PORTAL_SETTINGS.role_tag;
+
+      document.querySelector("#cfg-btn-nav-it-label").value = portalSettings.btn_nav_it_label ?? DEFAULT_PORTAL_SETTINGS.btn_nav_it_label;
+      document.querySelector("#cfg-btn-nav-it-title").value = portalSettings.btn_nav_it_title ?? DEFAULT_PORTAL_SETTINGS.btn_nav_it_title;
+      document.querySelector("#cfg-btn-nav-it-enabled").checked = Boolean(portalSettings.btn_nav_it_enabled);
+
+      document.querySelector("#cfg-btn-nav-hr-label").value = portalSettings.btn_nav_hr_label ?? DEFAULT_PORTAL_SETTINGS.btn_nav_hr_label;
+      document.querySelector("#cfg-btn-nav-hr-title").value = portalSettings.btn_nav_hr_title ?? DEFAULT_PORTAL_SETTINGS.btn_nav_hr_title;
+      document.querySelector("#cfg-btn-nav-hr-enabled").checked = Boolean(portalSettings.btn_nav_hr_enabled);
+
+      document.querySelector("#cfg-btn-nav-edit-label").value = portalSettings.btn_nav_edit_label ?? DEFAULT_PORTAL_SETTINGS.btn_nav_edit_label;
+      document.querySelector("#cfg-btn-nav-edit-title").value = portalSettings.btn_nav_edit_title ?? DEFAULT_PORTAL_SETTINGS.btn_nav_edit_title;
+      document.querySelector("#cfg-btn-nav-edit-enabled").checked = Boolean(portalSettings.btn_nav_edit_enabled);
+
+      document.querySelector("#cfg-btn-nav-preview-label").value = portalSettings.btn_nav_preview_label ?? DEFAULT_PORTAL_SETTINGS.btn_nav_preview_label;
+      document.querySelector("#cfg-btn-nav-preview-title").value = portalSettings.btn_nav_preview_title ?? DEFAULT_PORTAL_SETTINGS.btn_nav_preview_title;
+      document.querySelector("#cfg-btn-nav-preview-enabled").checked = Boolean(portalSettings.btn_nav_preview_enabled);
+
+      document.querySelector("#cfg-btn-hr-submit-label").value = portalSettings.btn_hr_submit_label ?? DEFAULT_PORTAL_SETTINGS.btn_hr_submit_label;
+      document.querySelector("#cfg-btn-hr-submit-title").value = portalSettings.btn_hr_submit_title ?? DEFAULT_PORTAL_SETTINGS.btn_hr_submit_title;
+      document.querySelector("#cfg-btn-hr-submit-enabled").checked = Boolean(portalSettings.btn_hr_submit_enabled);
+
+      document.querySelector("#cfg-btn-client-submit-label").value = portalSettings.btn_client_submit_label ?? DEFAULT_PORTAL_SETTINGS.btn_client_submit_label;
+      document.querySelector("#cfg-btn-client-submit-title").value = portalSettings.btn_client_submit_title ?? DEFAULT_PORTAL_SETTINGS.btn_client_submit_title;
+      document.querySelector("#cfg-btn-client-submit-enabled").checked = Boolean(portalSettings.btn_client_submit_enabled);
+
+      document.querySelector("#cfg-btn-export-label").value = portalSettings.btn_export_label ?? DEFAULT_PORTAL_SETTINGS.btn_export_label;
+      document.querySelector("#cfg-btn-export-title").value = portalSettings.btn_export_title ?? DEFAULT_PORTAL_SETTINGS.btn_export_title;
+      document.querySelector("#cfg-btn-export-enabled").checked = Boolean(portalSettings.btn_export_enabled);
+
+      document.querySelector("#cfg-btn-refresh-label").value = portalSettings.btn_refresh_label ?? DEFAULT_PORTAL_SETTINGS.btn_refresh_label;
+      document.querySelector("#cfg-btn-refresh-title").value = portalSettings.btn_refresh_title ?? DEFAULT_PORTAL_SETTINGS.btn_refresh_title;
+      document.querySelector("#cfg-btn-refresh-enabled").checked = Boolean(portalSettings.btn_refresh_enabled);
+
+      document.querySelector("#cfg-hr-form-title").value = portalSettings.hr_form_title ?? DEFAULT_PORTAL_SETTINGS.hr_form_title;
+      document.querySelector("#cfg-hr-form-desc").value = portalSettings.hr_form_desc ?? DEFAULT_PORTAL_SETTINGS.hr_form_desc;
+      document.querySelector("#cfg-lbl-hr-name").value = portalSettings.hr_name_label ?? DEFAULT_PORTAL_SETTINGS.hr_name_label;
+      document.querySelector("#cfg-lbl-hr-systems").value = portalSettings.hr_systems_label ?? DEFAULT_PORTAL_SETTINGS.hr_systems_label;
+
+      document.querySelector("#cfg-hr-show-email").checked = Boolean(portalSettings.hr_show_email);
+      document.querySelector("#cfg-hr-show-title").checked = Boolean(portalSettings.hr_show_title);
+      document.querySelector("#cfg-hr-show-manager").checked = Boolean(portalSettings.hr_show_manager);
+      document.querySelector("#cfg-hr-show-systems").checked = Boolean(portalSettings.hr_show_systems);
+
       document.querySelector("#cfg-serving").value = portalSettings.serving_badge;
       document.querySelector("#cfg-subtitle").value = portalSettings.hero_subtitle;
-      ["departments", "categories", "locations", "priorities"].forEach(renderChipList);
+
+      ["hr_actions", "departments", "categories", "locations", "priorities"].forEach(renderChipList);
     }
 
     function renderChipList(key) {
@@ -1401,6 +2357,7 @@
     }
 
     document.querySelector("#tab-settings").addEventListener("click", (event) => {
+      if ((currentRole !== "admin" && !isIt1Admin) || activePortalMode === "hr") return;
       const removeBtn = event.target.closest("[data-remove-list]");
       if (removeBtn) {
         const key = removeBtn.dataset.removeList;
@@ -1426,49 +2383,391 @@
       }
     });
 
-    document.querySelector("#save-portal-settings-btn").addEventListener("click", async () => {
+    document.querySelector("#save-portal-settings-btn").addEventListener("click", async (event) => {
+      if ((currentRole !== "admin" && !isIt1Admin) || activePortalMode === "hr") return;
+      const saveBtn = event.currentTarget;
       const statusEl = document.querySelector("#settings-save-msg");
-      portalSettings.serving_badge = document.querySelector("#cfg-serving").value.trim() || DEFAULT_PORTAL_SETTINGS.serving_badge;
-      portalSettings.hero_subtitle = document.querySelector("#cfg-subtitle").value.trim() || DEFAULT_PORTAL_SETTINGS.hero_subtitle;
 
-      applyPortalSettingsToPublicForm();
+      await runGuardedAction(saveBtn, async () => {
+        portalSettings.portal_badge = document.querySelector("#cfg-portal-badge").value.trim() || DEFAULT_PORTAL_SETTINGS.portal_badge;
+        portalSettings.portal_heading = document.querySelector("#cfg-portal-heading").value.trim() || DEFAULT_PORTAL_SETTINGS.portal_heading;
+        portalSettings.operator_override = document.querySelector("#cfg-operator-override").value.trim();
+        portalSettings.role_tag = document.querySelector("#cfg-role-tag").value.trim() || DEFAULT_PORTAL_SETTINGS.role_tag;
 
-      if (!sbClient) {
-        statusEl.textContent = "Applied locally (connect Supabase to persist).";
-        return;
-      }
+        portalSettings.btn_nav_it_label = document.querySelector("#cfg-btn-nav-it-label").value.trim() || DEFAULT_PORTAL_SETTINGS.btn_nav_it_label;
+        portalSettings.btn_nav_it_title = document.querySelector("#cfg-btn-nav-it-title").value.trim();
+        portalSettings.btn_nav_it_enabled = document.querySelector("#cfg-btn-nav-it-enabled").checked;
 
-      statusEl.textContent = "Saving settings…";
-      const { error } = await sbClient
-        .from("portal_settings")
-        .upsert({
-          id: 1,
-          serving_badge: portalSettings.serving_badge,
-          hero_subtitle: portalSettings.hero_subtitle,
-          departments: portalSettings.departments,
-          locations: portalSettings.locations,
-          categories: portalSettings.categories,
-          priorities: portalSettings.priorities,
-          updated_at: new Date().toISOString()
-        });
+        portalSettings.btn_nav_hr_label = document.querySelector("#cfg-btn-nav-hr-label").value.trim() || DEFAULT_PORTAL_SETTINGS.btn_nav_hr_label;
+        portalSettings.btn_nav_hr_title = document.querySelector("#cfg-btn-nav-hr-title").value.trim();
+        portalSettings.btn_nav_hr_enabled = document.querySelector("#cfg-btn-nav-hr-enabled").checked;
 
-      if (error) {
-        statusEl.textContent = "Save failed (run portal_settings SQL first): " + error.message;
-        return;
-      }
-      statusEl.textContent = "Saved! Public form dropdowns and banner are now live.";
+        portalSettings.btn_nav_edit_label = document.querySelector("#cfg-btn-nav-edit-label").value.trim() || DEFAULT_PORTAL_SETTINGS.btn_nav_edit_label;
+        portalSettings.btn_nav_edit_title = document.querySelector("#cfg-btn-nav-edit-title").value.trim();
+        portalSettings.btn_nav_edit_enabled = document.querySelector("#cfg-btn-nav-edit-enabled").checked;
+
+        portalSettings.btn_nav_preview_label = document.querySelector("#cfg-btn-nav-preview-label").value.trim() || DEFAULT_PORTAL_SETTINGS.btn_nav_preview_label;
+        portalSettings.btn_nav_preview_title = document.querySelector("#cfg-btn-nav-preview-title").value.trim();
+        portalSettings.btn_nav_preview_enabled = document.querySelector("#cfg-btn-nav-preview-enabled").checked;
+
+        portalSettings.btn_hr_submit_label = document.querySelector("#cfg-btn-hr-submit-label").value.trim() || DEFAULT_PORTAL_SETTINGS.btn_hr_submit_label;
+        portalSettings.btn_hr_submit_title = document.querySelector("#cfg-btn-hr-submit-title").value.trim();
+        portalSettings.btn_hr_submit_enabled = document.querySelector("#cfg-btn-hr-submit-enabled").checked;
+
+        portalSettings.btn_client_submit_label = document.querySelector("#cfg-btn-client-submit-label").value.trim() || DEFAULT_PORTAL_SETTINGS.btn_client_submit_label;
+        portalSettings.btn_client_submit_title = document.querySelector("#cfg-btn-client-submit-title").value.trim();
+        portalSettings.btn_client_submit_enabled = document.querySelector("#cfg-btn-client-submit-enabled").checked;
+
+        portalSettings.btn_export_label = document.querySelector("#cfg-btn-export-label").value.trim() || DEFAULT_PORTAL_SETTINGS.btn_export_label;
+        portalSettings.btn_export_title = document.querySelector("#cfg-btn-export-title").value.trim();
+        portalSettings.btn_export_enabled = document.querySelector("#cfg-btn-export-enabled").checked;
+
+        portalSettings.btn_refresh_label = document.querySelector("#cfg-btn-refresh-label").value.trim() || DEFAULT_PORTAL_SETTINGS.btn_refresh_label;
+        portalSettings.btn_refresh_title = document.querySelector("#cfg-btn-refresh-title").value.trim();
+        portalSettings.btn_refresh_enabled = document.querySelector("#cfg-btn-refresh-enabled").checked;
+
+        portalSettings.hr_form_title = document.querySelector("#cfg-hr-form-title").value.trim() || DEFAULT_PORTAL_SETTINGS.hr_form_title;
+        portalSettings.hr_form_desc = document.querySelector("#cfg-hr-form-desc").value.trim() || DEFAULT_PORTAL_SETTINGS.hr_form_desc;
+        portalSettings.hr_name_label = document.querySelector("#cfg-lbl-hr-name").value.trim() || DEFAULT_PORTAL_SETTINGS.hr_name_label;
+        portalSettings.hr_systems_label = document.querySelector("#cfg-lbl-hr-systems").value.trim() || DEFAULT_PORTAL_SETTINGS.hr_systems_label;
+
+        portalSettings.hr_show_email = document.querySelector("#cfg-hr-show-email").checked;
+        portalSettings.hr_show_title = document.querySelector("#cfg-hr-show-title").checked;
+        portalSettings.hr_show_manager = document.querySelector("#cfg-hr-show-manager").checked;
+        portalSettings.hr_show_systems = document.querySelector("#cfg-hr-show-systems").checked;
+
+        portalSettings.serving_badge = document.querySelector("#cfg-serving").value.trim() || DEFAULT_PORTAL_SETTINGS.serving_badge;
+        portalSettings.hero_subtitle = document.querySelector("#cfg-subtitle").value.trim() || DEFAULT_PORTAL_SETTINGS.hero_subtitle;
+
+        try {
+          localStorage.setItem("kml_it1_portal_settings", JSON.stringify(portalSettings));
+        } catch (_e) {}
+
+        applyPortalSettingsToPublicForm();
+        applyHrFormCustomization();
+        populateHrFormSelects();
+        applyPortalPermissions();
+
+        if (!sbClient) {
+          statusEl.textContent = "Saved locally! All portal, form, and button changes are live.";
+          return;
+        }
+
+        statusEl.textContent = "Saving settings…";
+        const { error } = await sbClient
+          .from("portal_settings")
+          .upsert({
+            id: 1,
+            serving_badge: portalSettings.serving_badge,
+            hero_subtitle: portalSettings.hero_subtitle,
+            departments: portalSettings.departments,
+            locations: portalSettings.locations,
+            categories: portalSettings.categories,
+            priorities: portalSettings.priorities,
+            updated_at: new Date().toISOString()
+          });
+
+        if (error) {
+          statusEl.textContent = "Saved locally & updated UI (" + error.message + ").";
+          return;
+        }
+        statusEl.textContent = "Saved! All portal, form, and button changes are now active.";
+      });
     });
 
     document.querySelector("#reset-portal-settings-btn").addEventListener("click", () => {
+      if ((currentRole !== "admin" && !isIt1Admin) || activePortalMode === "hr") return;
       portalSettings = structuredClone(DEFAULT_PORTAL_SETTINGS);
+      try { localStorage.removeItem("kml_it1_portal_settings"); } catch (_e) {}
       renderSettingsEditor();
       applyPortalSettingsToPublicForm();
-      document.querySelector("#settings-save-msg").textContent = "Reset to defaults (click Save to publish).";
+      applyHrFormCustomization();
+      populateHrFormSelects();
+      applyPortalPermissions();
+      document.querySelector("#settings-save-msg").textContent = "Reset to defaults (click Save to apply).";
+    });
+
+    /* HR-IT Lifecycle Form, Inline Status Update, Edit & Delete */
+    hrActionSelect.addEventListener("change", () => {
+      const val = hrActionSelect.value;
+      hrActionHint.innerHTML = HR_ACTION_HINTS[val] ||
+        `<strong>${escapeHtml(val)}:</strong> Process HR-IT lifecycle request and update access/records as needed.`;
+    });
+
+    function generateHrRef(actionType) {
+      const prefixMap = {
+        Onboarding: "ONB",
+        Transfer: "TRF",
+        "Department Change": "DPT",
+        Resignation: "RSG",
+        Termination: "TRM"
+      };
+      const pfx = prefixMap[actionType] || String(actionType || "HRIT").replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase() || "HRIT";
+      const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+      return `${pfx}-${rand}`;
+    }
+
+    hrForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!sbClient) {
+        hrFormMsg.textContent = "Connect Supabase first.";
+        return;
+      }
+      const submitBtn = document.querySelector("#hr-submit-btn");
+      await runGuardedAction(submitBtn, async () => {
+        hrFormMsg.textContent = "Submitting HR-IT request…";
+        const data = Object.fromEntries(new FormData(hrForm));
+        const reference = generateHrRef(data.action_type);
+
+        const payload = {
+          reference,
+          action_type: String(data.action_type),
+          employee_name: String(data.employee_name).trim(),
+          employee_email: String(data.employee_email || "").trim().toLowerCase() || null,
+          current_department: String(data.current_department || ""),
+          new_department: String(data.new_department || ""),
+          current_location: String(data.current_location || ""),
+          new_location: String(data.new_location || ""),
+          job_title: String(data.job_title || "").trim() || null,
+          effective_date: String(data.effective_date),
+          manager_name: String(data.manager_name || "").trim() || null,
+          systems_needed: String(data.systems_needed || "").trim() || null,
+          status: "Pending IT",
+          submitted_by: currentUser?.email || "hr@company.com"
+        };
+
+        const { error } = await sbClient.from("hr_it_requests").insert(payload);
+        if (error) {
+          hrFormMsg.textContent = "Could not submit HR-IT request: " + error.message;
+          return;
+        }
+
+        hrForm.reset();
+        applyHrFormCustomization();
+        hrFormMsg.innerHTML = `<strong>Logged.</strong> Reference: <strong>${escapeHtml(reference)}</strong>.`;
+        await loadHrRequests();
+      });
+    });
+
+    async function loadHrRequests() {
+      if (!sbClient || !currentUser || activePortalMode !== "hr") return;
+      hrTableMsg.textContent = "Syncing HR-IT requests…";
+      const { data, error } = await sbClient
+        .from("hr_it_requests")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        hrTableMsg.textContent = "";
+        hrTableBody.innerHTML = `<tr><td colspan="6">Run HR-IT SQL setup in Supabase (${escapeHtml(error.message)}).</td></tr>`;
+        return;
+      }
+
+      hrTableMsg.textContent = "";
+      cachedHrRequests = Array.isArray(data) ? data : [];
+      renderHrRequests();
+    }
+
+    function actionPillClass(actionType) {
+      if (actionType === "Termination") return "pill pill-termination";
+      if (actionType === "Resignation") return "pill pill-resignation";
+      if (actionType === "Onboarding") return "pill pill-onboarding";
+      return "pill pill-transfer";
+    }
+
+    function renderHrRequests() {
+      if (!cachedHrRequests.length) {
+        hrTableBody.innerHTML = `<tr><td colspan="6">No HR-IT lifecycle requests logged yet.</td></tr>`;
+        return;
+      }
+
+      const statuses = ["Pending IT", "In Progress", "Completed"];
+
+      hrTableBody.innerHTML = cachedHrRequests.map((r) => {
+        const deptRoute = r.current_department === r.new_department
+          ? (r.current_department || "—")
+          : `${r.current_department || "—"} → ${r.new_department || "—"}`;
+        const locRoute = r.current_location === r.new_location
+          ? (r.current_location || "—")
+          : `${r.current_location || "—"} → ${r.new_location || "—"}`;
+
+        return `
+          <tr>
+            <td>
+              <span class="ref-code">${escapeHtml(r.reference)}</span>
+              <div style="margin-top:4px;"><span class="${actionPillClass(r.action_type)}">${escapeHtml(r.action_type)}</span></div>
+            </td>
+            <td>
+              <strong>${escapeHtml(r.employee_name)}</strong>
+              <span class="sub-muted">${escapeHtml(r.job_title || r.employee_email || "")}</span>
+            </td>
+            <td>
+              <strong>${escapeHtml(deptRoute)}</strong>
+              <span class="sub-muted">${escapeHtml(locRoute)}</span>
+            </td>
+            <td><span class="sub-muted tabular-nums">${escapeHtml(r.effective_date || "—")}</span></td>
+            <td>
+              <select class="hr-status-select" data-hr-ref="${escapeHtml(r.reference)}" style="width:auto;padding:5px 8px;font-size:10.5px;">
+                ${statuses.map((st) => `<option value="${st}" ${r.status === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+            </td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="act-btn edit" data-hr-edit="${escapeHtml(r.reference)}">Edit</button>
+                <button type="button" class="act-btn del" data-hr-del="${escapeHtml(r.reference)}">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    hrTableBody.addEventListener("change", async (event) => {
+      const sel = event.target.closest(".hr-status-select");
+      if (!sel || !sbClient) return;
+      const ref = sel.dataset.hrRef;
+      const nextStatus = sel.value;
+      sel.disabled = true;
+      try {
+        const { error } = await sbClient
+          .from("hr_it_requests")
+          .update({ status: nextStatus })
+          .eq("reference", ref);
+
+        if (error) {
+          hrTableMsg.textContent = "Status update failed: " + error.message;
+          return;
+        }
+        const item = cachedHrRequests.find((x) => x.reference === ref);
+        if (item) item.status = nextStatus;
+        hrTableMsg.textContent = `Updated ${ref} status to ${nextStatus}.`;
+      } finally {
+        sel.disabled = false;
+      }
+    });
+
+    hrTableBody.addEventListener("click", async (event) => {
+      const editBtn = event.target.closest("[data-hr-edit]");
+      if (editBtn) {
+        const ref = editBtn.dataset.hrEdit;
+        const rec = cachedHrRequests.find((x) => x.reference === ref);
+        if (!rec) return;
+
+        populateHrFormSelects();
+        fillSelectOptions("#edit-hr-action", portalSettings.hr_actions || DEFAULT_PORTAL_SETTINGS.hr_actions);
+        activeHrEditRef = ref;
+        hrEditMsg.textContent = "";
+        hrEditTitle.textContent = `Edit ${rec.reference} · ${rec.employee_name}`;
+
+        document.querySelector("#edit-hr-action").value = rec.action_type || (portalSettings.hr_actions?.[0] || "Onboarding");
+        document.querySelector("#edit-hr-status").value = rec.status || "Pending IT";
+        document.querySelector("#edit-hr-name").value = rec.employee_name || "";
+        document.querySelector("#edit-hr-date").value = rec.effective_date || "";
+        document.querySelector("#edit-hr-curr-dept").value = rec.current_department || portalSettings.departments[0] || "";
+        document.querySelector("#edit-hr-new-dept").value = rec.new_department || portalSettings.departments[0] || "";
+        document.querySelector("#edit-hr-curr-loc").value = rec.current_location || portalSettings.locations[0] || "";
+        document.querySelector("#edit-hr-new-loc").value = rec.new_location || portalSettings.locations[0] || "";
+        document.querySelector("#edit-hr-title").value = rec.job_title || "";
+        document.querySelector("#edit-hr-email").value = rec.employee_email || "";
+        document.querySelector("#edit-hr-systems").value = rec.systems_needed || "";
+
+        if (typeof hrEditDialog.showModal === "function") hrEditDialog.showModal();
+        else hrEditDialog.setAttribute("open", "");
+        return;
+      }
+
+      const delBtn = event.target.closest("[data-hr-del]");
+      if (delBtn && sbClient) {
+        const ref = delBtn.dataset.hrDel;
+        if (!confirm(`Delete HR-IT request ${ref}?`)) return;
+        await runGuardedAction(delBtn, async () => {
+          const { error } = await sbClient
+            .from("hr_it_requests")
+            .delete()
+            .eq("reference", ref);
+
+          if (error) {
+            hrTableMsg.textContent = "Delete failed: " + error.message;
+            return;
+          }
+          cachedHrRequests = cachedHrRequests.filter((x) => x.reference !== ref);
+          renderHrRequests();
+          hrTableMsg.textContent = `Deleted HR-IT request ${ref}.`;
+        });
+      }
+    });
+
+    hrEditForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!sbClient || !activeHrEditRef) return;
+      const saveBtn = document.querySelector("#hr-edit-save-btn");
+
+      await runGuardedAction(saveBtn, async () => {
+        hrEditMsg.textContent = "Updating HR request…";
+        const updated = {
+          action_type: document.querySelector("#edit-hr-action").value,
+          status: document.querySelector("#edit-hr-status").value,
+          employee_name: document.querySelector("#edit-hr-name").value.trim(),
+          effective_date: document.querySelector("#edit-hr-date").value,
+          current_department: document.querySelector("#edit-hr-curr-dept").value,
+          new_department: document.querySelector("#edit-hr-new-dept").value,
+          current_location: document.querySelector("#edit-hr-curr-loc").value,
+          new_location: document.querySelector("#edit-hr-new-loc").value,
+          job_title: document.querySelector("#edit-hr-title").value.trim() || null,
+          employee_email: document.querySelector("#edit-hr-email").value.trim().toLowerCase() || null,
+          systems_needed: document.querySelector("#edit-hr-systems").value.trim() || null
+        };
+
+        const { error } = await sbClient
+          .from("hr_it_requests")
+          .update(updated)
+          .eq("reference", activeHrEditRef);
+
+        if (error) {
+          hrEditMsg.textContent = "Update failed: " + error.message;
+          return;
+        }
+
+        const idx = cachedHrRequests.findIndex((x) => x.reference === activeHrEditRef);
+        if (idx !== -1) {
+          cachedHrRequests[idx] = { ...cachedHrRequests[idx], ...updated };
+        }
+        renderHrRequests();
+        hrEditMsg.textContent = "Updated HR request.";
+        hrTableMsg.textContent = `Saved changes to ${activeHrEditRef}.`;
+        setTimeout(closeHrEditDialog, 300);
+      });
+    });
+
+    hrEditDeleteBtn.addEventListener("click", async () => {
+      if (!sbClient || !activeHrEditRef) return;
+      if (!confirm(`Delete HR-IT request ${activeHrEditRef}?`)) return;
+      await runGuardedAction(hrEditDeleteBtn, async () => {
+        hrEditMsg.textContent = "Deleting…";
+        const { error } = await sbClient
+          .from("hr_it_requests")
+          .delete()
+          .eq("reference", activeHrEditRef);
+
+        if (error) {
+          hrEditMsg.textContent = "Delete failed: " + error.message;
+          return;
+        }
+        const deletedRef = activeHrEditRef;
+        cachedHrRequests = cachedHrRequests.filter((x) => x.reference !== deletedRef);
+        renderHrRequests();
+        hrTableMsg.textContent = `Deleted ${deletedRef}.`;
+        closeHrEditDialog();
+      });
+    });
+
+    refreshHrBtn.addEventListener("click", async () => {
+      await runGuardedAction(refreshHrBtn, loadHrRequests);
     });
 
     /* Staff Tickets & Analytics */
     async function loadStaffTickets() {
-      if (!sbClient) return;
+      if (!sbClient || activePortalMode !== "it") return;
       staffStatusMsg.textContent = "Syncing queue with Supabase…";
       const { data, error } = await sbClient
         .from("support_tickets")
@@ -1605,13 +2904,6 @@
       return "pill pill-normal";
     }
 
-    function statusBadgeClass(status) {
-      const s = String(status || "Open").toLowerCase();
-      if (s === "in progress") return "pill pill-progress";
-      if (s === "resolved" || s === "closed") return "pill pill-resolved";
-      return "pill pill-open";
-    }
-
     function formatAgeAndDate(iso, status) {
       if (!iso) return "—";
       const d = new Date(iso);
@@ -1635,16 +2927,16 @@
         return;
       }
 
+      const canDelete = currentRole === "admin" || isIt1Admin;
+      const ticketStatuses = ["Open", "In Progress", "Resolved", "Closed"];
+
       staffTicketsBody.innerHTML = filtered.map((t) => {
         const st = t.status || "Open";
         const pr = t.priority || "Normal";
         const owner = (t.assigned_to || "").trim();
-        const isResolved = ["resolved", "closed"].includes(st.toLowerCase());
         return `
           <tr>
-            <td>
-              <span class="ref-code">${escapeHtml(t.reference || "—")}</span>
-            </td>
+            <td><span class="ref-code">${escapeHtml(t.reference || "—")}</span></td>
             <td>
               <strong>${escapeHtml(t.full_name || "—")}</strong>
               <span class="sub-muted">${escapeHtml(t.email || "")}</span>
@@ -1661,12 +2953,16 @@
               ${owner ? `<strong>${escapeHtml(owner)}</strong>` : `<span class="sub-muted">Unassigned</span>`}
             </td>
             <td><span class="${priorityBadgeClass(pr)}">${escapeHtml(pr)}</span></td>
-            <td><span class="${statusBadgeClass(st)}">${escapeHtml(st)}</span></td>
-            <td><span class="sub-muted">${formatAgeAndDate(t.created_at, st)}</span></td>
+            <td>
+              <select class="it-status-select" data-it-ref="${escapeHtml(t.reference || "")}" style="width:auto;padding:5px 8px;font-size:10.5px;">
+                ${ticketStatuses.map((s) => `<option value="${s}" ${st === s ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </td>
+            <td><span class="sub-muted tabular-nums">${formatAgeAndDate(t.created_at, st)}</span></td>
             <td>
               <div class="row-actions">
-                <button type="button" class="inspect-btn" data-open-ref="${escapeHtml(t.reference || "")}">Manage</button>
-                ${!isResolved ? `<button type="button" class="inspect-btn resolve-quick" data-quick-resolve="${escapeHtml(t.reference || "")}">Resolve</button>` : ""}
+                <button type="button" class="act-btn edit" data-open-ref="${escapeHtml(t.reference || "")}">Edit</button>
+                ${canDelete ? `<button type="button" class="act-btn del" data-del-ref="${escapeHtml(t.reference || "")}">Delete</button>` : ""}
               </div>
             </td>
           </tr>
@@ -1674,28 +2970,59 @@
       }).join("");
     }
 
-    staffTicketsBody.addEventListener("click", async (event) => {
-      const quickBtn = event.target.closest("[data-quick-resolve]");
-      if (quickBtn && sbClient) {
-        const ref = quickBtn.dataset.quickResolve;
-        staffStatusMsg.textContent = `Marking ${ref} as Resolved…`;
+    staffTicketsBody.addEventListener("change", async (event) => {
+      const sel = event.target.closest(".it-status-select");
+      if (!sel || !sbClient || activePortalMode !== "it") return;
+      const ref = sel.dataset.itRef;
+      const nextStatus = sel.value;
+      sel.disabled = true;
+      try {
         const { error } = await sbClient
           .from("support_tickets")
-          .update({ status: "Resolved", assigned_to: currentUserEmail || undefined })
+          .update({ status: nextStatus, assigned_to: currentUser?.email || undefined })
           .eq("reference", ref);
 
         if (error) {
-          staffStatusMsg.textContent = "Could not resolve ticket: " + error.message;
+          staffStatusMsg.textContent = "Status update failed: " + error.message;
           return;
         }
         const item = cachedTickets.find((x) => x.reference === ref);
         if (item) {
-          item.status = "Resolved";
-          if (!item.assigned_to && currentUserEmail) item.assigned_to = currentUserEmail;
+          item.status = nextStatus;
+          if (!item.assigned_to && currentUser?.email) item.assigned_to = currentUser.email;
         }
         renderDashboardSummary();
         renderStaffTickets();
-        staffStatusMsg.textContent = `${ref} marked Resolved.`;
+        staffStatusMsg.textContent = `Updated ${ref} status to ${nextStatus}.`;
+      } finally {
+        sel.disabled = false;
+      }
+    });
+
+    staffTicketsBody.addEventListener("click", async (event) => {
+      if (activePortalMode !== "it") return;
+
+      const delBtn = event.target.closest("[data-del-ref]");
+      if (delBtn && sbClient) {
+        if (currentRole !== "admin" && !isIt1Admin) return;
+        const ref = delBtn.dataset.delRef;
+        if (!confirm(`Delete ticket ${ref}? This cannot be undone.`)) return;
+        await runGuardedAction(delBtn, async () => {
+          staffStatusMsg.textContent = `Deleting ${ref}…`;
+          const { error } = await sbClient
+            .from("support_tickets")
+            .delete()
+            .eq("reference", ref);
+
+          if (error) {
+            staffStatusMsg.textContent = "Delete failed: " + error.message;
+            return;
+          }
+          cachedTickets = cachedTickets.filter((x) => x.reference !== ref);
+          renderDashboardSummary();
+          renderStaffTickets();
+          staffStatusMsg.textContent = `Deleted ticket ${ref}.`;
+        });
         return;
       }
 
@@ -1722,7 +3049,7 @@
       detailDescription.textContent = ticket.description || "No description provided.";
       detailStatus.value = ticket.status || "Open";
       detailPriority.value = ticket.priority || "Normal";
-      detailOwner.value = ticket.assigned_to || currentUserEmail || "";
+      detailOwner.value = ticket.assigned_to || currentUser?.email || "";
       detailNotes.value = ticket.resolution_notes || "";
 
       if (typeof detailDialog.showModal === "function") detailDialog.showModal();
@@ -1731,75 +3058,81 @@
 
     detailForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (!sbClient || !activeDetailRef) return;
+      if (!sbClient || !activeDetailRef || activePortalMode !== "it") return;
+      const saveBtn = document.querySelector("#detail-save-btn");
 
-      detailMsg.textContent = "Saving changes…";
-      const nextStatus = detailStatus.value;
-      const nextPriority = detailPriority.value;
-      const nextOwner = detailOwner.value.trim();
-      const nextNotes = detailNotes.value.trim();
+      await runGuardedAction(saveBtn, async () => {
+        detailMsg.textContent = "Saving changes…";
+        const nextStatus = detailStatus.value;
+        const nextPriority = detailPriority.value;
+        const nextOwner = detailOwner.value.trim();
+        const nextNotes = detailNotes.value.trim();
 
-      const fullPayload = {
-        status: nextStatus,
-        priority: nextPriority,
-        assigned_to: nextOwner,
-        resolution_notes: nextNotes
-      };
+        const fullPayload = {
+          status: nextStatus,
+          priority: nextPriority,
+          assigned_to: nextOwner,
+          resolution_notes: nextNotes
+        };
 
-      let { error } = await sbClient
-        .from("support_tickets")
-        .update(fullPayload)
-        .eq("reference", activeDetailRef);
-
-      if (error && /assigned_to|resolution_notes/i.test(String(error.message || ""))) {
-        const retry = await sbClient
+        let { error } = await sbClient
           .from("support_tickets")
-          .update({ status: nextStatus, priority: nextPriority })
+          .update(fullPayload)
           .eq("reference", activeDetailRef);
-        error = retry.error;
-      }
 
-      if (error) {
-        detailMsg.textContent = "Save failed: " + error.message;
-        return;
-      }
+        if (error && /assigned_to|resolution_notes/i.test(String(error.message || ""))) {
+          const retry = await sbClient
+            .from("support_tickets")
+            .update({ status: nextStatus, priority: nextPriority })
+            .eq("reference", activeDetailRef);
+          error = retry.error;
+        }
 
-      const item = cachedTickets.find((x) => x.reference === activeDetailRef);
-      if (item) {
-        item.status = nextStatus;
-        item.priority = nextPriority;
-        item.assigned_to = nextOwner;
-        item.resolution_notes = nextNotes;
-      }
+        if (error) {
+          detailMsg.textContent = "Save failed: " + error.message;
+          return;
+        }
 
-      renderDashboardSummary();
-      renderStaffTickets();
-      detailMsg.textContent = "Saved ticket changes.";
-      setTimeout(closeDetailDialog, 350);
+        const item = cachedTickets.find((x) => x.reference === activeDetailRef);
+        if (item) {
+          item.status = nextStatus;
+          item.priority = nextPriority;
+          item.assigned_to = nextOwner;
+          item.resolution_notes = nextNotes;
+        }
+
+        renderDashboardSummary();
+        renderStaffTickets();
+        detailMsg.textContent = "Saved ticket changes.";
+        setTimeout(closeDetailDialog, 350);
+      });
     });
 
     detailDeleteBtn.addEventListener("click", async () => {
-      if (!sbClient || !activeDetailRef) return;
+      if ((currentRole !== "admin" && !isIt1Admin) || activePortalMode !== "it" || !sbClient || !activeDetailRef) return;
       if (!confirm(`Delete ticket ${activeDetailRef}? This cannot be undone.`)) return;
 
-      detailMsg.textContent = "Deleting ticket…";
-      const { error } = await sbClient
-        .from("support_tickets")
-        .delete()
-        .eq("reference", activeDetailRef);
+      await runGuardedAction(detailDeleteBtn, async () => {
+        detailMsg.textContent = "Deleting ticket…";
+        const { error } = await sbClient
+          .from("support_tickets")
+          .delete()
+          .eq("reference", activeDetailRef);
 
-      if (error) {
-        detailMsg.textContent = "Delete failed: " + error.message;
-        return;
-      }
+        if (error) {
+          detailMsg.textContent = "Delete failed: " + error.message;
+          return;
+        }
 
-      cachedTickets = cachedTickets.filter((x) => x.reference !== activeDetailRef);
-      renderDashboardSummary();
-      renderStaffTickets();
-      closeDetailDialog();
+        cachedTickets = cachedTickets.filter((x) => x.reference !== activeDetailRef);
+        renderDashboardSummary();
+        renderStaffTickets();
+        closeDetailDialog();
+      });
     });
 
     exportCsvBtn.addEventListener("click", () => {
+      if (activePortalMode !== "it") return;
       const rows = getFilteredTickets();
       if (!rows.length) {
         staffStatusMsg.textContent = "No tickets to export under current filters.";
@@ -1834,104 +3167,123 @@
     staffPriorityFilter.addEventListener("change", renderStaffTickets);
     staffDeptFilter.addEventListener("change", renderStaffTickets);
     staffCatFilter.addEventListener("change", renderStaffTickets);
-    refreshTicketsBtn.addEventListener("click", loadStaffTickets);
+    refreshTicketsBtn.addEventListener("click", async () => {
+      await runGuardedAction(refreshTicketsBtn, async () => {
+        if (activePortalMode === "it") await loadStaffTickets();
+        else if (activePortalMode === "hr") await loadHrRequests();
+      });
+    });
 
     staffSignoutBtn.addEventListener("click", async () => {
       if (!sbClient) return;
-      await sbClient.auth.signOut();
-      syncStaffUI(null);
+      await runGuardedAction(staffSignoutBtn, async () => {
+        await sbClient.auth.signOut();
+        await syncStaffUI(null);
+      });
     });
 
     signinForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      signinMsg.textContent = "Signing in…";
-      if (!sbClient) {
-        signinMsg.textContent = "Add your new Supabase URL and anon key in KML_CONFIG first.";
-        return;
-      }
-      const { email, password } = Object.fromEntries(new FormData(signinForm));
-      const { data, error } = await sbClient.auth.signInWithPassword({
-        email: String(email).trim().toLowerCase(),
-        password: String(password)
+      const submitBtn = document.querySelector("#signin-submit-btn");
+      await runGuardedAction(submitBtn, async () => {
+        signinMsg.textContent = "Signing in…";
+        if (!sbClient) {
+          signinMsg.textContent = "Add your new Supabase URL and anon key in KML_CONFIG first.";
+          return;
+        }
+        const chosenMode = signinMode;
+        const { email, password } = Object.fromEntries(new FormData(signinForm));
+        const { data, error } = await sbClient.auth.signInWithPassword({
+          email: String(email).trim().toLowerCase(),
+          password: String(password)
+        });
+        if (error) {
+          signinMsg.textContent = error.message || "Sign-in failed.";
+          return;
+        }
+        signinMsg.textContent = "Signed in to Supabase Auth.";
+        await syncStaffUI(data.session, chosenMode);
+        setTimeout(() => {
+          closeTeamSignin();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 250);
       });
-      if (error) {
-        signinMsg.textContent = error.message || "Sign-in failed.";
-        return;
-      }
-      signinMsg.textContent = "Signed in to Supabase Auth.";
-      syncStaffUI(data.session);
-      setTimeout(() => {
-        closeTeamSignin();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }, 300);
     });
 
     loadPortalSettings();
 
     if (sbClient) {
       sbClient.auth.getSession().then(({ data }) => syncStaffUI(data.session));
-      sbClient.auth.onAuthStateChange((_event, session) => syncStaffUI(session));
+      sbClient.auth.onAuthStateChange((_event, session) => {
+        syncStaffUI(session);
+      });
     }
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      msg.textContent = "Sending your request…";
       if (!sbClient) {
         msg.textContent = "Update KML_CONFIG with your new Supabase URL and anon key first.";
         return;
       }
 
-      const data = Object.fromEntries(new FormData(form));
-      const { data: ticket, error } = await sbClient.rpc("submit_ticket", {
-        p_full_name: String(data.full_name).trim(),
-        p_email: String(data.email).trim().toLowerCase(),
-        p_department: String(data.department),
-        p_location: String(data.location),
-        p_level: "Level 1",
-        p_category: String(data.category),
-        p_priority: String(data.priority),
-        p_subject: String(data.subject).trim(),
-        p_description: String(data.description).trim()
+      const submitBtn = document.querySelector("#client-submit-btn");
+      await runGuardedAction(submitBtn, async () => {
+        msg.textContent = "Sending your request…";
+        const data = Object.fromEntries(new FormData(form));
+        const { data: ticket, error } = await sbClient.rpc("submit_ticket", {
+          p_full_name: String(data.full_name).trim(),
+          p_email: String(data.email).trim().toLowerCase(),
+          p_department: String(data.department),
+          p_location: String(data.location),
+          p_level: "Level 1",
+          p_category: String(data.category),
+          p_priority: String(data.priority),
+          p_subject: String(data.subject).trim(),
+          p_description: String(data.description).trim()
+        });
+
+        if (error) {
+          msg.textContent = "Could not submit ticket: " + error.message;
+          return;
+        }
+
+        const row = Array.isArray(ticket) ? ticket[0] : ticket;
+        form.reset();
+        msg.innerHTML = `<strong>Request received.</strong> Your reference is <strong>${escapeHtml(row?.reference || "Pending")}</strong>.`;
+        if (!staffShell.hidden && activePortalMode === "it") await loadStaffTickets();
       });
-
-      if (error) {
-        msg.textContent = "Could not submit ticket: " + error.message;
-        return;
-      }
-
-      const row = Array.isArray(ticket) ? ticket[0] : ticket;
-      form.reset();
-      msg.innerHTML = `<strong>Request received.</strong> Your reference is <strong>${escapeHtml(row?.reference || "Pending")}</strong>.`;
-      if (!staffShell.hidden) loadStaffTickets();
     });
 
     lookupForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      lookupMsg.textContent = "Checking…";
       result.innerHTML = "";
       if (!sbClient) {
         lookupMsg.textContent = "Update KML_CONFIG with your new Supabase URL and anon key first.";
         return;
       }
 
-      const data = Object.fromEntries(new FormData(lookupForm));
-      const { data: ticket, error } = await sbClient
-        .rpc("lookup_ticket", {
-          p_reference: String(data.reference).trim().toUpperCase(),
-          p_email: String(data.email).trim().toLowerCase()
-        })
-        .maybeSingle();
+      const lookupBtn = document.querySelector("#lookup-submit-btn");
+      await runGuardedAction(lookupBtn, async () => {
+        lookupMsg.textContent = "Checking…";
+        const data = Object.fromEntries(new FormData(lookupForm));
+        const { data: ticket, error } = await sbClient
+          .rpc("lookup_ticket", {
+            p_reference: String(data.reference).trim().toUpperCase(),
+            p_email: String(data.email).trim().toLowerCase()
+          })
+          .maybeSingle();
 
-      if (error || !ticket) {
-        lookupMsg.textContent = "No matching request found. Check your reference number and work email.";
-        return;
-      }
+        if (error || !ticket) {
+          lookupMsg.textContent = "No matching request found. Check your reference number and work email.";
+          return;
+        }
 
-      lookupMsg.textContent = "";
-      result.innerHTML =
-        `<strong>${escapeHtml(ticket.reference)}</strong><br>` +
-        `${escapeHtml(ticket.subject)}<br>` +
-        `<span>Status: ${escapeHtml(ticket.status)} · Priority: ${escapeHtml(ticket.priority)}</span>`;
+        lookupMsg.textContent = "";
+        result.innerHTML =
+          `<strong>${escapeHtml(ticket.reference)}</strong><br>` +
+          `${escapeHtml(ticket.subject)}<br>` +
+          `<span>Status: ${escapeHtml(ticket.status)} · Priority: ${escapeHtml(ticket.priority)}</span>`;
+      });
     });
 
     function escapeHtml(value) {
@@ -1946,3 +3298,5 @@
   </script>
 </body>
 </html>
+
+```
