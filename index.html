@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KML Technology Services · Client Support</title>
+  <meta name="description" content="Submit and securely track a KML Technology Services support request." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1d1917;
+      --muted: #766d66;
+      --cream: #f7f5ef;
+      --dark: #181716;
+      --dark2: #241f1c;
+      --line: #e3dcd2;
+      --gold: #eab308;
+      --gold-deep: #c78d10;
+      --red: #c81e1e;
+      --red-dark: #9f1515;
+      --mint: #fef6f5;
+      --white: #fffdf9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Manrope, Arial, sans-serif;
+    }
+    .site-header {
+      height: 64px;
+      padding: 0 max(6vw, 32px);
+      background: var(--dark);
+      color: #faf7f2;
+      border-bottom: 2px solid var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: inherit;
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fffdf9;
+      color: var(--gold-deep);
+      border: 2px solid var(--red);
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .brand small, .brand strong { display: block; }
+    .brand small { font-size: 8px; line-height: 1.1; color: #c7bdb2; }
+    .brand strong { font-size: 11px; line-height: 1.2; color: #fffdf9; }
+    .site-header nav { display: flex; gap: 12px; align-items: center; }
+    .text-button, .light-button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: inherit;
+      font: 600 11px Manrope;
+      padding: 9px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .text-button { border-color: rgba(234, 179, 8, 0.55); color: var(--gold); }
+    .text-button:hover { background: rgba(234, 179, 8, 0.12); }
+    .light-button { background: var(--gold); color: var(--dark); font-weight: 700; }
+    .light-button:hover { background: #f5c427; }
+    button { transition: transform .15s, opacity .15s; }
+    button:active { transform: scale(.97); }
+    .hero {
+      background: linear-gradient(165deg, var(--dark) 0%, var(--dark2) 100%);
+      color: #fffdf9;
+      padding: 0 max(6vw, 32px) 67px;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 9%;
+      align-items: center;
+    }
+    .hero-copy { padding-top: 2px; }
+    .serving {
+      display: inline-block;
+      margin: 0 0 19px;
+      padding: 7px 12px;
+      border-radius: 18px;
+      background: rgba(200, 30, 30, 0.22);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: var(--gold);
+      font: 500 9px 'DM Mono';
+      letter-spacing: .02em;
+    }
+    .hero h1 {
+      font-size: clamp(43px, 5vw, 68px);
+      line-height: .94;
+      letter-spacing: -.075em;
+      margin: 0 0 23px;
+      font-weight: 700;
+    }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero-copy p {
+      max-width: 500px;
+      color: #c8bfb5;
+      font-size: 13px;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .before-card {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 15px;
+      border-top: 4px solid var(--red);
+      padding: 25px 27px 23px;
+      position: relative;
+      box-shadow: 0 10px 35px rgba(10, 8, 7, 0.35);
+    }
+    .before-card:before, .before-card:after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 24px;
+      background: var(--dark2);
+      transform: translateY(-50%);
+    }
+    .before-card:before { left: -1px; border-radius: 0 14px 14px 0; }
+    .before-card:after { right: -1px; border-radius: 14px 0 0 14px; }
+    .queue-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-transform: uppercase;
+      font: 500 9px 'DM Mono';
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+    .queue-line strong { font: 800 15px Manrope; color: var(--red); }
+    .card-rule { border-top: 2px dashed #e3dcd2; margin: 21px 0 15px; }
+    .before-card h3 { font-size: 11px; margin: 0 0 16px; color: var(--ink); }
+    .before-card ol { list-style: none; padding: 0; margin: 0; }
+    .before-card li {
+      display: flex;
+      gap: 11px;
+      padding: 10px 0;
+      border-top: 1px solid #ece6dd;
+      align-items: start;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+    .before-card li b {
+      width: 14px;
+      height: 14px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold-deep);
+      border-radius: 4px;
+      color: var(--red);
+      font: 500 9px 'DM Mono';
+      flex: none;
+    }
+    .workspace {
+      max-width: 1120px;
+      margin: auto;
+      padding: 45px 0 72px;
+      display: grid;
+      grid-template-columns: 1.2fr .88fr;
+      gap: 25px;
+    }
+    .request-card, .lookup-card, .next-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 27px 27px 30px;
+    }
+    .card-heading h2, .lookup-card h2, .next-card h2 {
+      font-size: 16px;
+      letter-spacing: -.03em;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .card-heading p, .lookup-card p {
+      font-size: 10px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0 0 20px;
+      max-width: 330px;
+    }
+    .form-grid { display: grid; gap: 10px; margin-bottom: 10px; }
+    .form-grid.two { grid-template-columns: 1fr 1fr; }
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--ink);
+      font: 700 9px 'DM Mono';
+      letter-spacing: .04em;
+      text-transform: none;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #d9d1c7;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--ink);
+      font: 500 11px Manrope;
+      padding: 11px 12px;
+      outline: none;
+    }
+    select { appearance: auto; }
+    textarea { min-height: 88px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(200, 30, 30, 0.14);
+    }
+    .request-card > form > label { margin: 12px 0; }
+    .privacy-note { color: var(--muted); font-size: 9px; margin: 16px 0; }
+    .submit-button {
+      border: 0;
+      border-radius: 4px;
+      background: var(--red);
+      color: #fffdf9;
+      padding: 12px 15px;
+      cursor: pointer;
+      font: 700 10px Manrope;
+    }
+    .submit-button:hover { background: var(--red-dark); }
+    .submit-button span { float: right; font-size: 14px; margin-left: 24px; color: var(--gold); }
+    .form-message { min-height: 17px; color: var(--red-dark); font-size: 10px; margin-top: 8px; }
+    .side-stack { display: grid; gap: 14px; align-content: start; }
+    .lookup-card { min-height: 159px; }
+    .lookup-card p { margin-bottom: 15px; }
+    .lookup-row { display: flex; gap: 7px; }
+    .lookup-row input { border-radius: 20px; padding: 11px 14px; }
+    .lookup-button {
+      width: 35px;
+      height: 35px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      flex: none;
+    }
+    .lookup-button:hover { background: #f5c427; }
+    .lookup-email { margin-top: 12px; }
+    .next-card { padding-bottom: 22px; }
+    .next-card h2 { margin-bottom: 17px; }
+    .step {
+      display: flex;
+      gap: 12px;
+      padding: 13px 0;
+      border-top: 1px solid #ece6dd;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+    .step > b {
+      width: 17px;
+      height: 17px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--red);
+      color: var(--gold);
+      font: 500 9px 'DM Mono';
+      flex: none;
+    }
+    .step span { display: grid; gap: 3px; color: var(--muted); }
+    .step strong { font-size: 10px; color: var(--ink); }
+    #ticket-result {
+      margin-top: 13px;
+      padding: 11px;
+      border-radius: 6px;
+      background: var(--mint);
+      border-left: 3px solid var(--red);
+      color: var(--ink);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+    #ticket-result:empty { display: none; }
+    footer {
+      background: var(--cream);
+      border-top: 1px solid var(--line);
+      padding: 19px max(6vw, 32px) 30px;
+      color: #847b72;
+      font: 500 9px 'DM Mono';
+    }
+    dialog {
+      border: 0;
+      border-top: 4px solid var(--red);
+      border-radius: 10px;
+      width: min(400px, calc(100% - 30px));
+      padding: 27px;
+      box-shadow: 0 20px 80px rgba(10, 8, 7, 0.35);
+      color: var(--ink);
+      background: var(--white);
+    }
+    dialog::backdrop { background: rgba(10, 8, 7, 0.65); }
+    .dialog-close {
+      position: absolute;
+      right: 14px;
+      top: 10px;
+      border: 0;
+      background: none;
+      font-size: 22px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .dialog-close + h2 { margin-top: 0; }
+    dialog h2 { font-size: 20px; }
+    dialog p { font-size: 11px; color: var(--muted); line-height: 1.5; }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: Manrope;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 12px 0;
+    }
+    .check input { width: auto; }
+    @media (max-width: 780px) {
+      .site-header { padding: 0 20px; }
+      .text-button { display: none; }
+      .hero { padding: 0 20px 45px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 34px; }
+      .hero h1 { font-size: 52px; }
+      .workspace { padding: 25px 20px 55px; grid-template-columns: 1fr; }
+      .form-grid.two { grid-template-columns: 1fr; }
+      .request-card, .lookup-card, .next-card { padding: 23px 20px; }
+      .before-card { max-width: 520px; }
+      footer { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <span class="brand-icon">K</span>
+      <span><small>KML Technology Services</small><strong>Client Support</strong></span>
+    </a>
+    <nav>
+      <button type="button" class="text-button" id="jump-track">Track a request</button>
+      <button type="button" class="light-button" id="team-signin" onclick="openTeamSignin(event)">Team sign-in</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="serving">Now serving — calm support, clear next steps</div>
+          <h1>Get back to<br>doing your<br><em>best work.</em></h1>
+          <p>Tell us what's going on and our IT team takes it from here — with a clear owner, a real timeline, and a number you can check anytime.</p>
+        </div>
+        <aside class="before-card">
+          <div class="queue-line"><span>Support queue</span><strong id="queue-count">Ready</strong></div>
+          <div class="card-rule"></div>
+          <h3>Before you submit</h3>
+          <ol>
+            <li><b>1</b><span>Describe what's blocked and who it affects.</span></li>
+            <li><b>2</b><span>Choose urgency honestly — critical means work has stopped.</span></li>
+            <li><b>3</b><span>Keep your reference number to check progress later.</span></li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="workspace" id="request">
+      <div class="request-card">
+        <div class="card-heading">
+          <h2>Tell us what you need</h2>
+          <p>The more detail you give us, the faster this reaches the right person.</p>
+        </div>
+        <form id="ticket-form">
+          <div class="form-grid two">
+            <label>Full name<input required name="full_name" placeholder="e.g. Mark John Santos" autocomplete="name"></label>
+            <label>Work email<input required type="email" name="email" placeholder="you@company.com" autocomplete="email"></label>
+          </div>
+          <div class="form-grid two">
+            <label>Department
+              <select name="department">
+                <option>Frontdesk</option>
+                <option>Sales</option>
+                <option>Ops</option>
+                <option>Collections</option>
+                <option>Finance</option>
+                <option>HR</option>
+                <option>ARC</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Location
+              <select name="location">
+                <option>Level 1</option>
+                <option>Level 2</option>
+                <option>Level 3</option>
+                <option>Remote</option>
+                <option>Bldg. 2</option>
+                <option>Lae</option>
+                <option>Kokopo</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-grid two">
+            <label>Support category
+              <select name="category">
+                <option>Hardware</option>
+                <option>Software</option>
+                <option>Network</option>
+                <option>Email</option>
+                <option>Printer &amp; Consumables</option>
+                <option>Telephone</option>
+                <option>Finpower</option>
+                <option>Accounts &amp; access</option>
+                <option>Other IT support</option>
+              </select>
+            </label>
+            <label>Priority
+              <select name="priority">
+                <option>Normal</option>
+                <option>Critical</option>
+                <option>High</option>
+                <option>Low</option>
+              </select>
+            </label>
+          </div>
+          <label>Subject<input required name="subject" placeholder="Briefly describe the issue"></label>
+          <label>Business impact<textarea required minlength="15" name="description" placeholder="What happened, who is affected, and what work is blocked?"></textarea></label>
+          <p class="privacy-note">Your details are used only to manage and resolve this ticket.</p>
+          <button class="submit-button" type="submit">Submit request <span>↗</span></button>
+          <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="side-stack">
+        <div class="lookup-card" id="track">
+          <h2>Check on a request</h2>
+          <p>Enter your reference number and work email to look up status.</p>
+          <form id="lookup-form">
+            <div class="lookup-row">
+              <input required name="reference" placeholder="e.g. KML-ABC123">
+              <button class="lookup-button" type="submit" aria-label="Look up status">⌕</button>
+            </div>
+            <label class="lookup-email">Work email<input required type="email" name="email" placeholder="you@company.com"></label>
+            <div id="lookup-message" class="form-message" role="status" aria-live="polite"></div>
+          </form>
+          <div id="ticket-result"></div>
+        </div>
+
+        <div class="next-card">
+          <h2>What happens after you submit</h2>
+          <div class="step"><b>1</b><span><strong>Logged and assessed</strong>Your request lands in the queue and gets an owner within one business day.</span></div>
+          <div class="step"><b>2</b><span><strong>Owner responds</strong>They reach out with a clear next step.</span></div>
+          <div class="step"><b>3</b><span><strong>Reference stays live</strong>Check progress anytime with your reference number.</span></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>KML IT Service Desk. Clear ownership, calm resolution.</footer>
+
+  <dialog id="signin-dialog">
+    <button type="button" class="dialog-close" aria-label="Close">×</button>
+    <h2>Team sign-in</h2>
+    <p>Sign in with your Supabase IT staff account.</p>
+    <form id="signin-form">
+      <label>Work email<input required type="email" name="email" placeholder="support@company.com"></label>
+      <label>Password<input required type="password" name="password" placeholder="••••••••"></label>
+      <label class="check"><input type="checkbox" name="remember"> Stay signed in</label>
+      <button class="submit-button" type="submit">Sign in <span>↗</span></button>
+      <div id="signin-message" class="form-message" role="status" aria-live="polite"></div>
+    </form>
+  </dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Replace these two placeholders with your NEW Supabase project credentials
+    const KML_CONFIG = {
+      supabaseUrl: "https://lbvzqjqcxbahazrqbviy.supabase.co",
+      supabaseAnonKey: "sb_publishable_6gz0nQ5e9q-kd2oGQMGw_jfVwXOFq"
+    };
+
+
+
+    const hasSupabase =
+      Boolean(KML_CONFIG.supabaseUrl) &&
+      !KML_CONFIG.supabaseUrl.includes("YOUR_NEW_SUPABASE_PROJECT_URL") &&
+      Boolean(KML_CONFIG.supabaseAnonKey) &&
+      !KML_CONFIG.supabaseAnonKey.includes("YOUR_NEW_SUPABASE_ANON_KEY");
+
+    const supabase = hasSupabase && window.supabase
+      ? window.supabase.createClient(KML_CONFIG.supabaseUrl, KML_CONFIG.supabaseAnonKey)
+      : null;
+
+    const form = document.querySelector("#ticket-form");
+    const msg = document.querySelector("#form-message");
+    const lookupForm = document.querySelector("#lookup-form");
+    const lookupMsg = document.querySelector("#lookup-message");
+    const result = document.querySelector("#ticket-result");
+    const signinDialog = document.querySelector("#signin-dialog");
+    const signinForm = document.querySelector("#signin-form");
+    const signinMsg = document.querySelector("#signin-message");
+
+    document.querySelector("#jump-track").addEventListener("click", () => {
+      document.querySelector("#track").scrollIntoView({ behavior: "smooth" });
+    });
+
+    function openTeamSignin(event) {
+      if (event) event.preventDefault();
+      if (!signinDialog) return;
+      if (typeof signinDialog.showModal === "function") signinDialog.showModal();
+      else signinDialog.setAttribute("open", "");
+    }
+
+    document.querySelector(".dialog-close").addEventListener("click", () => {
+      if (!signinDialog) return;
+      if (typeof signinDialog.close === "function") signinDialog.close();
+      else signinDialog.removeAttribute("open");
+    });
+
+    signinForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      signinMsg.textContent = "Signing in…";
+      if (!supabase) {
+        signinMsg.textContent = "Add your new Supabase URL and anon key in KML_CONFIG first.";
+        return;
+      }
+      const { email, password } = Object.fromEntries(new FormData(signinForm));
+      const { error } = await supabase.auth.signInWithPassword({
+        email: String(email).trim().toLowerCase(),
+        password: String(password)
+      });
+      if (error) {
+        signinMsg.textContent = error.message || "Sign-in failed.";
+        return;
+      }
+      signinMsg.textContent = "Signed in to Supabase Auth.";
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      msg.textContent = "Sending your request…";
+      if (!supabase) {
+        msg.textContent = "Update KML_CONFIG with your new Supabase URL and anon key first.";
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form));
+      const { data: ticket, error } = await supabase.rpc("submit_ticket", {
+        p_full_name: String(data.full_name).trim(),
+        p_email: String(data.email).trim().toLowerCase(),
+        p_department: String(data.department),
+        p_location: String(data.location),
+        p_level: "Level 1",
+        p_category: String(data.category),
+        p_priority: String(data.priority),
+        p_subject: String(data.subject).trim(),
+        p_description: String(data.description).trim()
+      });
+
+      if (error) {
+        msg.textContent = "Could not submit ticket: " + error.message;
+        return;
+      }
+
+      const row = Array.isArray(ticket) ? ticket[0] : ticket;
+      form.reset();
+      msg.innerHTML = `<strong>Request received.</strong> Your reference is <strong>${escapeHtml(row?.reference || "Pending")}</strong>.`;
+    });
+
+    lookupForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      lookupMsg.textContent = "Checking…";
+      result.innerHTML = "";
+      if (!supabase) {
+        lookupMsg.textContent = "Update KML_CONFIG with your new Supabase URL and anon key first.";
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(lookupForm));
+      const { data: ticket, error } = await supabase
+        .rpc("lookup_ticket", {
+          p_reference: String(data.reference).trim().toUpperCase(),
+          p_email: String(data.email).trim().toLowerCase()
+        })
+        .maybeSingle();
+
+      if (error || !ticket) {
+        lookupMsg.textContent = "No matching request found. Check your reference number and work email.";
+        return;
+      }
+
+      lookupMsg.textContent = "";
+      result.innerHTML =
+        `<strong>${escapeHtml(ticket.reference)}</strong><br>` +
+        `${escapeHtml(ticket.subject)}<br>` +
+        `<span>Status: ${escapeHtml(ticket.status)} · Priority: ${escapeHtml(ticket.priority)}</span>`;
+    });
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>'"]/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "'": "&#039;",
+        '"': "&quot;"
+      }[char]));
+    }
+  </script>
+</body>
+</html>
