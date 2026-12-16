@@ -1772,7 +1772,7 @@
   <!-- DEDICATED SIGN-IN DIALOG -->
   <dialog id="signin-dialog">
     <button type="button" class="dialog-close" id="signin-close" aria-label="Close">×</button>
-    <h2 id="signin-title">IT Signin</h2>
+    <h2 id="signin-title">IT sign-in</h2>
     <p id="signin-desc">Sign in to open the IT Portal only.</p>
     <form id="signin-form">
       <label>Work email<input required type="email" name="email" placeholder="support@kwikmoni.com.pg"></label>
@@ -2105,7 +2105,7 @@
         return;
       }
       signinMode = mode === "hr" ? "hr" : "it";
-      signinTitle.textContent = signinMode === "hr" ? "HR sign-in" : "IT Signin";
+      signinTitle.textContent = signinMode === "hr" ? "HR sign-in" : "IT sign-in";
       signinDesc.textContent = signinMode === "hr" ? "Sign in to open the HR Portal only." : "Sign in to open the IT Portal only.";
       signinMsg.textContent = "";
       if (typeof signinDialog.showModal === "function") signinDialog.showModal();
@@ -2376,7 +2376,7 @@
           publicView.hidden = false;
           jumpTrackBtn.hidden = false;
           hrSigninBtn.hidden = false;
-          teamSigninBtn.textContent = "IT Signin";
+          teamSigninBtn.textContent = "IT sign-in";
           signinMsg.textContent = mode === "hr"
             ? "This account is not authorised for the HR portal."
             : "This account is not authorised for the IT portal.";
@@ -2420,7 +2420,7 @@
         cachedItHr = [];
         const qc = document.querySelector("#queue-count");
         if (qc) qc.textContent = "Ready";
-        teamSigninBtn.textContent = "IT Signin";
+        teamSigninBtn.textContent = "IT sign-in";
         return false;
       }
     }
