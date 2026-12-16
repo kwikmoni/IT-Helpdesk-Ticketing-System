@@ -1112,6 +1112,9 @@
           <button type="button" class="tab-btn" id="tab-activity-btn" data-tab="activity" role="tab" aria-selected="false" hidden>
             <span>🕘</span><span>Activity Log</span>
           </button>
+          <button type="button" class="tab-btn" id="tab-hrreq-btn" data-tab="hrreq" role="tab" aria-selected="false">
+            <span>👥</span><span id="tab-hrreq-label">HR Requests</span>
+          </button>
         </div>
 
         <!-- IT PORTAL: SUPPORT TICKETS & ANALYTICS -->
@@ -1246,6 +1249,87 @@
               </thead>
               <tbody id="activity-body">
                 <tr><td colspan="4">Open this tab to load activity…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- HR REQUESTS INSIDE THE IT PORTAL (with analytics) -->
+        <div id="tab-hrreq" hidden>
+
+          <!-- HR ANALYTICS: KPI CARDS -->
+          <div class="kpi-grid tabular-nums">
+            <div class="kpi-card">
+              <div class="kpi-label">Total HR Requests</div>
+              <div class="kpi-val" id="hk-total">0</div>
+              <div class="kpi-sub">All lifecycle requests</div>
+            </div>
+            <div class="kpi-card gold">
+              <div class="kpi-label">Pending IT</div>
+              <div class="kpi-val" id="hk-pending">0</div>
+              <div class="kpi-sub">Not started yet</div>
+            </div>
+            <div class="kpi-card blue">
+              <div class="kpi-label">In Progress</div>
+              <div class="kpi-val" id="hk-progress">0</div>
+              <div class="kpi-sub">Being worked on</div>
+            </div>
+            <div class="kpi-card alert">
+              <div class="kpi-label">Due ≤ 7 Days</div>
+              <div class="kpi-val" id="hk-due">0</div>
+              <div class="kpi-sub" id="hk-due-sub">Not completed</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Completed</div>
+              <div class="kpi-val" id="hk-done">0</div>
+              <div class="kpi-sub" id="hk-rate">0% completed</div>
+            </div>
+          </div>
+
+          <!-- HR ANALYTICS: BREAKDOWN BARS -->
+          <div class="analytics-grid tabular-nums">
+            <div class="breakdown-box">
+              <h3>By Action Type <span>Volume</span></h3>
+              <div id="hk-action-breakdown"></div>
+            </div>
+            <div class="breakdown-box">
+              <h3>By Target Department <span>Volume</span></h3>
+              <div id="hk-dept-breakdown"></div>
+            </div>
+            <div class="breakdown-box">
+              <h3>By Status <span>Progress</span></h3>
+              <div id="hk-status-breakdown"></div>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-inputs">
+              <input type="search" id="hrreq-search" placeholder="Search employee, reference, email, department...">
+              <select id="hrreq-status" aria-label="Filter by status">
+                <option value="ALL">All statuses</option>
+                <option value="Pending IT">Pending IT</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+              <button type="button" class="btn" id="hrreq-sync">↻ Sync</button>
+            </div>
+            <div class="queue-count-badge tabular-nums" id="hrreq-count">0 shown</div>
+          </div>
+          <div id="hrreq-msg" class="form-message" role="status" aria-live="polite"></div>
+          <div class="ticket-table-wrap">
+            <table class="tickets-table">
+              <thead>
+                <tr>
+                  <th>Ref &amp; Action</th>
+                  <th>Employee &amp; Email</th>
+                  <th>Dept / Location</th>
+                  <th>Effective / From</th>
+                  <th>IT Setup Notes</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="hrreq-body">
+                <tr><td colspan="6">Open this tab to load HR requests…</td></tr>
               </tbody>
             </table>
           </div>
@@ -2067,6 +2151,7 @@
         document.querySelector("#tab-overview").hidden = true;
         document.querySelector("#tab-settings").hidden = true;
         document.querySelector("#tab-activity").hidden = true;
+        document.querySelector("#tab-hrreq").hidden = true;
         document.querySelector("#tab-hrit").hidden = false;
         if (isIt1Admin) updateIt1SwitcherActive("hr");
         loadHrRequests();
@@ -2085,6 +2170,8 @@
       document.querySelector("#tab-hrit").hidden = true;
       document.querySelector("#tab-settings").hidden = tab !== "settings";
       document.querySelector("#tab-activity").hidden = tab !== "activity";
+      document.querySelector("#tab-hrreq").hidden = tab !== "hrreq";
+      if (tab === "hrreq") loadItHrRequests();
 
       if (isIt1Admin) {
         updateIt1SwitcherActive(tab === "settings" ? "client_edit" : "it");
@@ -2330,6 +2417,7 @@
         hrSigninBtn.hidden = false;
         cachedTickets = [];
         cachedHrRequests = [];
+        cachedItHr = [];
         const qc = document.querySelector("#queue-count");
         if (qc) qc.textContent = "Ready";
         teamSigninBtn.textContent = "IT Signin";
@@ -2975,6 +3063,7 @@
       cachedTickets = Array.isArray(data) ? data : [];
       staffStatusMsg.textContent = "";
       populateFilterDropdowns();
+      loadItHrRequests(true);
       renderDashboardSummary();
       renderStaffTickets();
     }
@@ -3042,7 +3131,7 @@
     function renderBars(containerSelector, entries, total, variantClass) {
       const el = document.querySelector(containerSelector);
       if (!entries.length) {
-        el.innerHTML = `<div class="sub-muted">No ticket data yet.</div>`;
+        el.innerHTML = `<div class="sub-muted">No data yet.</div>`;
         return;
       }
       el.innerHTML = entries.slice(0, 6).map(([label, count]) => {
@@ -3354,6 +3443,146 @@
       const s = String(val ?? "").replace(/"/g, '""');
       return `"${s}"`;
     }
+
+    /* HR requests visible inside the IT portal (with analytics) */
+    let cachedItHr = [];
+    const hrreqBody = document.querySelector("#hrreq-body");
+    const hrreqMsg = document.querySelector("#hrreq-msg");
+    const hrreqSearch = document.querySelector("#hrreq-search");
+    const hrreqStatus = document.querySelector("#hrreq-status");
+    const hrreqCount = document.querySelector("#hrreq-count");
+
+    async function loadItHrRequests(silent = false) {
+      if (!sbClient || !currentUser || activePortalMode !== "it") return;
+      if (!silent) hrreqMsg.textContent = "Syncing HR requests…";
+      const { data, error } = await sbClient
+        .from("hr_it_requests")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) {
+        // Always show the error so permission (RLS) problems are visible, even on background loads.
+        hrreqMsg.textContent = "Could not load HR requests: " + error.message;
+        hrreqBody.innerHTML = `<tr><td colspan="6">Could not load HR requests (${escapeHtml(error.message)}). Run the IT access SQL in Supabase.</td></tr>`;
+        return;
+      }
+      hrreqMsg.textContent = "";
+      cachedItHr = Array.isArray(data) ? data : [];
+      renderItHrRequests();
+    }
+
+    /* HR analytics: KPI cards + breakdown bars (reuses renderBars / countBy) */
+    function renderHrAnalytics() {
+      const all = cachedItHr;
+      const total = all.length;
+      const statusOf = (r) => r.status || "Pending IT";
+
+      const pending  = all.filter((r) => statusOf(r) === "Pending IT").length;
+      const progress = all.filter((r) => statusOf(r) === "In Progress").length;
+      const done     = all.filter((r) => statusOf(r) === "Completed").length;
+
+      // Not completed AND effective date within the next 7 days (or already passed)
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const limit = new Date(today); limit.setDate(limit.getDate() + 7);
+      let overdue = 0;
+      const due = all.filter((r) => {
+        if (statusOf(r) === "Completed" || !r.effective_date) return false;
+        const d = new Date(r.effective_date + "T00:00:00");
+        if (Number.isNaN(d.getTime())) return false;
+        if (d < today) overdue++;
+        return d <= limit;
+      }).length;
+
+      document.querySelector("#hk-total").textContent = String(total);
+      document.querySelector("#hk-pending").textContent = String(pending);
+      document.querySelector("#hk-progress").textContent = String(progress);
+      document.querySelector("#hk-due").textContent = String(due);
+      document.querySelector("#hk-due-sub").textContent = overdue ? `${overdue} already overdue` : "Not completed";
+      document.querySelector("#hk-done").textContent = String(done);
+      document.querySelector("#hk-rate").textContent = `${total ? Math.round((done / total) * 100) : 0}% completed`;
+
+      renderBars("#hk-action-breakdown", countBy(all, (r) => r.action_type || "Unspecified"), total, "");
+      renderBars("#hk-dept-breakdown", countBy(all, (r) => r.new_department || r.current_department || "Unspecified"), total, "blue");
+      renderBars("#hk-status-breakdown", countBy(all, statusOf), total, "alt");
+    }
+
+    function renderItHrRequests() {
+      renderHrAnalytics();
+
+      const pending = cachedItHr.filter((r) => (r.status || "Pending IT") !== "Completed").length;
+      document.querySelector("#tab-hrreq-label").textContent = pending ? `HR Requests (${pending})` : "HR Requests";
+
+      const q = (hrreqSearch.value || "").trim().toLowerCase();
+      const st = hrreqStatus.value;
+      const rows = cachedItHr.filter((r) => {
+        if (st !== "ALL" && (r.status || "Pending IT") !== st) return false;
+        if (!q) return true;
+        return [r.reference, r.action_type, r.employee_name, r.employee_email, r.current_email, r.new_email,
+          r.current_department, r.new_department, r.job_title, r.manager_name, r.submitted_by]
+          .filter(Boolean).join(" ").toLowerCase().includes(q);
+      });
+      hrreqCount.textContent = `${rows.length} of ${cachedItHr.length} shown`;
+
+      if (!rows.length) {
+        hrreqBody.innerHTML = `<tr><td colspan="6">No HR requests found.</td></tr>`;
+        return;
+      }
+      const statuses = ["Pending IT", "In Progress", "Completed"];
+      hrreqBody.innerHTML = rows.map((r) => {
+        const deptRoute = r.current_department === r.new_department
+          ? (r.current_department || "—") : `${r.current_department || "—"} → ${r.new_department || "—"}`;
+        const locRoute = r.current_location === r.new_location
+          ? (r.current_location || "—") : `${r.current_location || "—"} → ${r.new_location || "—"}`;
+        const st2 = r.status || "Pending IT";
+        const notes = [r.manager_name ? `Manager: ${r.manager_name}` : "", r.systems_needed || ""].filter(Boolean).join("\n");
+        return `
+          <tr>
+            <td>
+              <span class="ref-code">${escapeHtml(r.reference)}</span>
+              <div style="margin-top:4px;"><span class="${actionPillClass(r.action_type)}">${escapeHtml(r.action_type)}</span></div>
+            </td>
+            <td>
+              <strong>${escapeHtml(r.employee_name)}</strong>
+              <span class="sub-muted">${escapeHtml(r.job_title || "")}</span>
+              <span class="sub-muted">Current: ${escapeHtml(r.current_email || r.employee_email || "none")}</span>
+              ${r.new_email ? `<span class="pill pill-open" style="margin-top:4px;">Create: ${escapeHtml(r.new_email)}</span>` : ""}
+            </td>
+            <td>
+              <strong>${escapeHtml(deptRoute)}</strong>
+              <span class="sub-muted">${escapeHtml(locRoute)}</span>
+            </td>
+            <td>
+              <span class="sub-muted tabular-nums" style="margin:0;">${escapeHtml(r.effective_date || "—")}</span>
+              <span class="sub-muted">By ${escapeHtml(r.submitted_by || "HR")}</span>
+            </td>
+            <td><span class="sub-muted" style="white-space:pre-wrap;max-width:240px;margin:0;">${escapeHtml(notes || "—")}</span></td>
+            <td>
+              <select class="hrreq-status-select" data-hrreq-ref="${escapeHtml(r.reference)}" style="width:auto;padding:5px 8px;font-size:10.5px;">
+                ${statuses.map((s) => `<option value="${s}" ${st2 === s ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    hrreqBody.addEventListener("change", async (event) => {
+      const sel = event.target.closest(".hrreq-status-select");
+      if (!sel || !sbClient) return;
+      const ref = sel.dataset.hrreqRef;
+      const next = sel.value;
+      sel.disabled = true;
+      try {
+        const { error } = await sbClient.from("hr_it_requests").update({ status: next }).eq("reference", ref);
+        if (error) { hrreqMsg.textContent = "Status update failed: " + error.message; return; }
+        const item = cachedItHr.find((x) => x.reference === ref);
+        if (item) item.status = next;
+        renderItHrRequests();
+        hrreqMsg.textContent = `Updated ${ref} to ${next}.`;
+      } finally { sel.disabled = false; }
+    });
+    hrreqSearch.addEventListener("input", renderItHrRequests);
+    hrreqStatus.addEventListener("change", renderItHrRequests);
+    document.querySelector("#hrreq-sync").addEventListener("click", (e) => runGuardedAction(e.currentTarget, () => loadItHrRequests()));
 
     /* Activity log: who changed which ticket (recorded by a database trigger) */
     let cachedActivity = [];
